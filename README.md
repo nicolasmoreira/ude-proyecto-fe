@@ -1,11 +1,12 @@
 ## Proyecto UDE fe
 
-This is a Phaser game
+## This is a Phaser game
 
+Main doc: https://photonstorm.github.io/phaser3-docs/index.html
 
 ## Requiremntes
 
-([https://nodejs.org/en/download/current/] NodeJS 15 with npm 7.5)
+NodeJS 15 with npm 7.5: https://nodejs.org/en/download/current/
 
 ## Install
 
