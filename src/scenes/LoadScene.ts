@@ -43,7 +43,10 @@ export class LoadScene extends Phaser.Scene{
             this.loadImages();
             this.loadAudio();
             this.loadSprites();
-            this.load.spritesheet("gato","cat.png",16, 16);
+            this.load.spritesheet("gato","cat.png", {
+                frameHeight: 32,
+                frameWidth: 32
+            });
 
             //this.load.image("fondo","./assets/imagenes/cielo.png");
 
