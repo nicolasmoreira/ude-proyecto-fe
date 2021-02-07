@@ -4,7 +4,7 @@
 
 Main doc: https://photonstorm.github.io/phaser3-docs/index.html
 
-## Requiremntes
+## Requirements
 
 NodeJS 15 with npm 7.5: https://nodejs.org/en/download/current/
 
@@ -14,4 +14,4 @@ npm install
 
 ## Run
 
-npm start
+npm run start
