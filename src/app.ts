@@ -1,21 +1,23 @@
 import "phaser";
-import { WelcomeScene } from "./welcomeScene";
-import { GameScene } from "./gameScene";
-import { ScoreScene } from "./scoreScene";
+import {LoadScene} from "./scenes/LoadScene"
+import {MenuScene} from "./scenes/MenuScene"
+import { PlayScene } from "./scenes/PlayScene";
 
 const config: Phaser.Types.Core.GameConfig = {
   title: "Starfall",
   width: 800,
   height: 600,
   parent: "game",
-  scene: [WelcomeScene, GameScene, ScoreScene],
+  scene: [LoadScene,MenuScene,PlayScene],
   physics: {
     default: "arcade",
     arcade: {
-      debug: false
+      debug: true
     }
   },
-  backgroundColor: "#18216D"
+  render:{
+    pixelArt: true
+  } 
 };
 
 export class StarfallGame extends Phaser.Game {
