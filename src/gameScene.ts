@@ -38,7 +38,7 @@ export class GameScene extends Phaser.Scene {
     this.sand.refresh();
 
     this.info = this.add.text(10, 10, '',
-      { font: '24px Arial Bold', fill: '#FBFBAC' });
+      { font: '24px Arial Bold' });
   }
 
   update(time: number): void {
