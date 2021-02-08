@@ -17,7 +17,7 @@ export const CST = {
   },
 
   AUDIO: {
-      TITLE: "Doom Theme 8 bit version.mp3"
+      TITLE: "doom-version.mp3"
 
   },
   
