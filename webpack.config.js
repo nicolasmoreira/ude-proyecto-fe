@@ -44,7 +44,10 @@ module.exports = {
           to: path.resolve(__dirname, 'dist'),
         },
         {
-          from: path.resolve(__dirname, 'assets', '**', '*'),
+          from: path.posix.join(
+            path.resolve(__dirname, "assets").replace(/\\/g, "/"),
+            '**', '*'
+          ),
           to: path.resolve(__dirname, 'dist'),
           noErrorOnMissing: true
         },
