@@ -48,38 +48,21 @@ export class LoadScene extends Phaser.Scene{
                 frameWidth: 32
             });
 
-            //this.load.image("fondo","./assets/imagenes/cielo.png");
-
-            //this.load.image("options_button","./assets/options_button.png");
-
-            //this.load.image("play_button","./assets/jugar.png");
-
-            //this.load.image("titulo","./assets/titulo.png");
-
-            //this.load.image("fondoplay","./assets/fondoplay.png")
+           
             /*
             this.load.spritesheet("cat","./assets/cat.png",{
                 frameHeight: 32,
                 frameWidth: 32
             });
             */
-           //this.load.image("avionmenu","./assets/avionmenu.png")
-            //this.load.audio("title_music","./assets/Doom Theme 8 bit version.mp3");
+    
 
             let loadingBar = this.add.graphics({
                 fillStyle: {
                     color: 0xffffff
                 }
             })
-            /*
-            //simular la barra
-            for (let i= 0; i <100;i++){
-                this.load.spritesheet("cat" +i,"./assets/cat.png",{
-                    frameHeight: 32,
-                    frameWidth: 32
-                });
-            }
-            */
+           
            
             this.load.on("progress",(percent: number)=>{
                 loadingBar.fillRect(0,this.game.renderer.height/2,this.game.renderer.width*percent,50)
