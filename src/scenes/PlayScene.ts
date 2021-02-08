@@ -1,6 +1,7 @@
 function chocaron(){
     console.log("holas!");
     
+    
 }
 
 import { CST } from "../CST";
@@ -33,10 +34,10 @@ export class PlayScene extends Phaser.Scene{
         this.base= this.add.image(500,400,CST.IMAGENES.BASE).setDepth(3);
         this.avion = this.physics.add.image(100,100,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
         this.avion.setCollideWorldBounds();
-        this.avion2 = this.physics.add.image(100,500,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
+        this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
         this.avion2.setCollideWorldBounds();
         this.cursorkeys = this.input.keyboard.createCursorKeys();
-
+        
         this.physics.world.setBounds(0, 0,800,600);
         this.physics.world.setBoundsCollision()
 
@@ -59,7 +60,7 @@ export class PlayScene extends Phaser.Scene{
         this.avion.setAccelerationY(0)
         this.avion.setAccelerationX(-10000)
         this.avion.setRotation(-1.413717);
-        this.avion.setMaxVelocity(100)
+        this.avion.setMaxVelocity(150);
 
     }
         if (this.cursorkeys.right.isDown)
@@ -67,7 +68,7 @@ export class PlayScene extends Phaser.Scene{
         this.avion.setAccelerationY(0)
         this.avion.setAccelerationX(10000)
         this.avion.setRotation(1.413717);
-        this.avion.setMaxVelocity(100)
+        this.avion.setMaxVelocity(150);
     }
 
         if (this.cursorkeys.up.isDown)
@@ -75,14 +76,14 @@ export class PlayScene extends Phaser.Scene{
         this.avion.setAccelerationX(0)
         this.avion.setAccelerationY(-10000)
         this.avion.setRotation(0);
-        this.avion.setMaxVelocity(100)
+        this.avion.setMaxVelocity(150);
     }
         if (this.cursorkeys.down.isDown)
     {
         this.avion.setAccelerationX(0)
         this.avion.setAccelerationY(10000)
         this.avion.setRotation(2.827433);
-        this.avion.setMaxVelocity(100)
+        this.avion.setMaxVelocity(150);
     }
 
     }
