@@ -9,6 +9,7 @@ export class PlayScene extends Phaser.Scene{
     public avion: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public avion2: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public base: Phaser.GameObjects.Image;
+    private fog: Phaser.GameObjects.Rectangle;
     public cursorkeys: { left: any; right: any; up: any; down: any; space?: Phaser.Input.Keyboard.Key; shift?: Phaser.Input.Keyboard.Key; };
     constructor(){
         super({
