@@ -11,6 +11,7 @@ export const CST = {
       TITULO: "titulo.png",
       FONDOPLAY: "fondoplay.png",
       AVION: "avionmenu.png",
+      ARTILLERIA: "artilleria.png",
       BASE: "base.png",
 
       

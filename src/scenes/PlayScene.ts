@@ -4,6 +4,7 @@ function chocaron(){
     
 }
 
+
 import { CST } from "../CST";
 export class PlayScene extends Phaser.Scene{
     public avion: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
@@ -29,7 +30,11 @@ export class PlayScene extends Phaser.Scene{
 
     create(){
 
+       
 
+            
+        
+        
 
         this.add.image(0,0,CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
         this.base= this.add.image(500,400,CST.IMAGENES.BASE).setDepth(3);
@@ -37,8 +42,13 @@ export class PlayScene extends Phaser.Scene{
         this.avion.setCollideWorldBounds();
         this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
         this.avion2.setCollideWorldBounds();
-        this.cursorkeys = this.input.keyboard.createCursorKeys();
         
+        this.cursorkeys = this.input.keyboard.createCursorKeys();
+        this.add.image(600,500,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(300,450,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(500,500,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(350,550,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(200,450,CST.IMAGENES.ARTILLERIA).setScale(0.25);
         this.physics.world.setBounds(0, 0,800,600);
         this.physics.world.setBoundsCollision()
 
