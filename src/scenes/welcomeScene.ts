@@ -9,7 +9,7 @@ export class WelcomeScene extends Phaser.Scene {
       key: "WelcomeScene"
     });
   }
-
+//hola
   create(): void {
     var titleText: string = "Starfall";
     this.title = this.add.text(150, 200, titleText,
