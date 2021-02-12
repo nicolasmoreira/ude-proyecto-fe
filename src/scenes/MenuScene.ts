@@ -27,20 +27,20 @@ export class MenuScene extends Phaser.Scene{
             })
         })
         */
-        let avion = this.add.image(100,100,CST.IMAGENES.AVION).setDepth(3)
+        let avion = this.add.image(100,100,CST.IMAGENES.AVION).setDepth(3).setScale(2);
         avion.setScale(0.35)
         avion.setVisible(false)
-        
+        /*
         this.sound.play(CST.AUDIO.TITLE,{
             loop :true
                  })
-                 
+        */   
        playButton.setInteractive();
 
        playButton.on("pointerover",()=>{
            console.log("holiiii")
            avion.setVisible(true);
-           avion.x = avion.x +175
+           avion.x = playButton.x -175
            avion.y = playButton.y
            /*
            hoverSprite.setVisible(true);

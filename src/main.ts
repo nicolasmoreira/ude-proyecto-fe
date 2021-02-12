@@ -4,11 +4,12 @@ import {MenuScene} from "./scenes/MenuScene"
 import { PlayScene } from "./scenes/PlayScene";
 
 const config: Phaser.Types.Core.GameConfig = {
-  title: "Starfall",
-  width: 800,
-  height: 600,
+  title: "Juego De Aviones",
+  width: 1920,
+  height: 1080,
   parent: "game",
   scene: [LoadScene,MenuScene,PlayScene],
+  backgroundColor: '0xF4CCA1',
   physics: {
     default: "arcade",
     arcade: {
@@ -20,12 +21,13 @@ const config: Phaser.Types.Core.GameConfig = {
   } 
 };
 
-export class StarfallGame extends Phaser.Game {
+export class Juego extends Phaser.Game {
   constructor(config: Phaser.Types.Core.GameConfig) {
     super(config);
   }
 };
 
+
 window.onload = () => {
-  var game = new StarfallGame(config);
+  var game = new Juego(config);
 };

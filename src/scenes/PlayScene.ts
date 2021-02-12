@@ -1,8 +1,3 @@
-function chocaron(){
-    console.log("holas!");
-    
-    
-}
 
 
 import { CST } from "../CST";
@@ -10,6 +5,7 @@ export class PlayScene extends Phaser.Scene{
     public avion: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public avion2: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public base: Phaser.GameObjects.Image;
+    public base2: Phaser.GameObjects.Image;
     private fog: Phaser.GameObjects.Rectangle;
     public cursorkeys: { left: any; right: any; up: any; down: any; space?: Phaser.Input.Keyboard.Key; shift?: Phaser.Input.Keyboard.Key; };
     constructor(){
@@ -30,26 +26,31 @@ export class PlayScene extends Phaser.Scene{
 
     create(){
 
-       
-
-            
+        
         
         
 
         this.add.image(0,0,CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-        this.base= this.add.image(500,400,CST.IMAGENES.BASE).setDepth(3);
+        this.base= this.add.image(200,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90).setFlipX(true);
+        this.base2= this.add.image(1800,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90);
+        
         this.avion = this.physics.add.image(100,100,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
         this.avion.setCollideWorldBounds();
         this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
         this.avion2.setCollideWorldBounds();
         
         this.cursorkeys = this.input.keyboard.createCursorKeys();
-        this.add.image(600,500,CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(300,450,CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(500,500,CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(350,550,CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(200,450,CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.physics.world.setBounds(0, 0,800,600);
+        this.add.image(800,200,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        this.add.image(800,400,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        this.add.image(800,600,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        this.add.image(800,800,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        this.add.image(800,1000,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        this.add.image(1200,200,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(1200,400,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(1200,600,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(1200,800,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.add.image(1200,1000,CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        this.physics.world.setBounds(0, 0,1920,1080);
         this.physics.world.setBoundsCollision()
 
 
@@ -70,7 +71,7 @@ export class PlayScene extends Phaser.Scene{
     {  
         this.avion.setAccelerationY(0)
         this.avion.setAccelerationX(-10000)
-        this.avion.setRotation(-1.413717);
+        this.avion.setAngle(-90);
         this.avion.setMaxVelocity(150);
 
     }
@@ -78,7 +79,7 @@ export class PlayScene extends Phaser.Scene{
     {   
         this.avion.setAccelerationY(0)
         this.avion.setAccelerationX(10000)
-        this.avion.setRotation(1.413717);
+        this.avion.setAngle(90);
         this.avion.setMaxVelocity(150);
     }
 
@@ -86,14 +87,14 @@ export class PlayScene extends Phaser.Scene{
     {
         this.avion.setAccelerationX(0)
         this.avion.setAccelerationY(-10000)
-        this.avion.setRotation(0);
+        this.avion.setAngle(0);
         this.avion.setMaxVelocity(150);
     }
         if (this.cursorkeys.down.isDown)
     {
         this.avion.setAccelerationX(0)
         this.avion.setAccelerationY(10000)
-        this.avion.setRotation(2.827433);
+        this.avion.setAngle(180);
         this.avion.setMaxVelocity(150);
     }
 
@@ -101,3 +102,10 @@ export class PlayScene extends Phaser.Scene{
 
 
 }
+
+function chocaron(){
+    console.log("holas!");
+    
+    
+}
+
