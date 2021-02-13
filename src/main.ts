@@ -1,7 +1,7 @@
 import "phaser";
-import {LoadScene} from "./scenes/LoadScene"
-import {MenuScene} from "./scenes/MenuScene"
-import { PlayScene } from "./scenes/PlayScene";
+import {LoadScene} from "./app/scenes/LoadScene"
+import {MenuScene} from "./app/scenes/MenuScene"
+import { PlayScene } from "./app/scenes/PlayScene";
 
 const config: Phaser.Types.Core.GameConfig = {
   title: "Juego De Aviones",

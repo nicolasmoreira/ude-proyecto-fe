@@ -1,5 +1,4 @@
-import { MenuScene } from "./MenuScene";
-import { CST } from "../CST";
+import { CST } from "../../CST";
 export class LoadScene extends Phaser.Scene{
     constructor(){
         super({

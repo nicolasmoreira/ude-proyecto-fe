@@ -1,6 +1,4 @@
-
-
-import { CST } from "../CST";
+import { CST } from "../../CST";
 export class PlayScene extends Phaser.Scene{
     public avion: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public avion2: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;

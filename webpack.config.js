@@ -40,12 +40,12 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         {
-          from: path.resolve(__dirname, 'index.html'),
+          from: path.resolve(__dirname, 'src/index.html'),
           to: path.resolve(__dirname, 'dist'),
         },
         {
           from: path.posix.join(
-            path.resolve(__dirname, "assets").replace(/\\/g, "/"),
+            path.resolve(__dirname, "src/assets").replace(/\\/g, "/"),
             '**', '*'
           ),
           to: path.resolve(__dirname, 'dist'),

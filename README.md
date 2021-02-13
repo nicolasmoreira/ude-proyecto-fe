@@ -1,6 +1,6 @@
 ## Proyecto UDE fe
 
-## This is a Phaser game
+This is a Phaser game
 
 Main doc: https://photonstorm.github.io/phaser3-docs/index.html
 
