@@ -1,6 +1,8 @@
 export class Avion extends Phaser.Physics.Arcade.Sprite{
-    this: any;
-    hp: number;
+    private id;
+    private hp: number;
+    private vision: Phaser.GameObjects.Sprite;
+    private spriteLateral: Phaser.GameObjects.Sprite;
 
     constructor(scene:Phaser.Scene,x:number,y:number,texture:string,frame?:string|number){
         super(scene,x,y,texture,frame);
@@ -11,5 +13,13 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
 
     }
 
+    public create()
+    {
 
+    }
+
+    public preUpdate()
+    {
+
+    }
 }
