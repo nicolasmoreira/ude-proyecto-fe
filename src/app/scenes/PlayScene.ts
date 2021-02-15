@@ -38,7 +38,7 @@ export class PlayScene extends Phaser.Scene{
         this.base= this.add.image(200,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90).setFlipX(true);
         this.base2= this.add.image(1800,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90);
         
-        this.aviontest = new Avion(this,500,500,"avion",12).setScale(0.5);
+        this.aviontest = new Avion(this,500,500,"avion",12);
         this.anims.create({
             key: "volar",
             frameRate: 4,
@@ -122,10 +122,11 @@ export class PlayScene extends Phaser.Scene{
         
     }
         if (this.cursorkeys.down.isDown)
-    {
+    {   
+        //this.aviontest.setAccelerationX(100);
         //this.aviontest.y =this.aviontest.y +1
         //this.aviontest.play("volar",true);
-        //this.aviontest.setAngle(90);
+       // this.aviontest.setAngle(90);
         this.avion.setAccelerationX(0)
         this.avion.setAccelerationY(10000)
         this.avion.setAngle(180);

@@ -20,6 +20,57 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
 
     public preUpdate()
     {
+        const cursorkeys = this.scene.input.keyboard.createCursorKeys();
+
+        
+        if (cursorkeys.left.isDown)
+    { 
+        //this.aviontest.x =this.aviontest.x -1
+        //this.play("volar",true);
+        this.setAngle(-180);
+        
+        //this.avion.setAccelerationY(0)
+        //this.avion.setAccelerationX(-10000)
+        //this.avion.setAngle(-90);
+       //this.avion.setMaxVelocity(150);
 
     }
+        if (cursorkeys.right.isDown)
+    {   //this.aviontest.x =this.aviontest.x +1
+        //this.aviontest.play("volar",true);
+        this.setAngle(0);
+        
+        this.setAngle(0);
+        this.setVelocityX(100);
+        //this.setAccelerationX(10000)
+        //this.setAngle(90);
+        //this.setMaxVelocity(150);
+    }
+        /*
+        if (this.cursorkeys.up.isDown)
+    {  // this.aviontest.y =this.aviontest.y -1
+        this.aviontest.play("volar",true);
+        this.aviontest.setAngle(-90);
+        
+    
+        this.avion.setAccelerationX(0)
+        this.avion.setAccelerationY(-10000)
+        this.avion.setAngle(0);
+        this.avion.setMaxVelocity(150);
+        
+    }
+        if (this.cursorkeys.down.isDown)
+    {   
+        this.aviontest.setAccelerationX(100);
+       // this.aviontest.y =this.aviontest.y +1
+        this.aviontest.play("volar",true);
+        this.aviontest.setAngle(90);
+        this.avion.setAccelerationX(0)
+        this.avion.setAccelerationY(10000)
+        this.avion.setAngle(180);
+        this.avion.setMaxVelocity(150);
+    }
+        */
+    }
+    
 }
