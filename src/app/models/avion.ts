@@ -3,14 +3,16 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
     private hp: number;
     private vision: Phaser.GameObjects.Sprite;
     private spriteLateral: Phaser.GameObjects.Sprite;
+    private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(scene:Phaser.Scene,x:number,y:number,texture:string,frame?:string|number){
         super(scene,x,y,texture,frame);
         scene.sys.updateList.add(this);
         scene.sys.displayList.add(this);
-        this.hp =5;
-
-
+        this.hp = 5;
+        this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
+        this.scene.add.existing(this);
+        this.scene.physics.world.enableBody(this, 0);
     }
 
     public create()
@@ -19,12 +21,9 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
     }
 
     public preUpdate()
-    {
-        const cursorkeys = this.scene.input.keyboard.createCursorKeys();
-
-        
-        if (cursorkeys.left.isDown)
-    { 
+    {        
+        if (this.cursorKeys.left.isDown)
+        { 
         //this.aviontest.x =this.aviontest.x -1
         //this.play("volar",true);
         this.setAngle(-180);
@@ -34,18 +33,18 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
         //this.avion.setAngle(-90);
        //this.avion.setMaxVelocity(150);
 
-    }
-        if (cursorkeys.right.isDown)
-    {   //this.aviontest.x =this.aviontest.x +1
+        }
+
+        if (this.cursorKeys.right.isDown)
+        {   
+        //this.aviontest.x =this.aviontest.x +1
         //this.aviontest.play("volar",true);
-        this.setAngle(0);
-        
         this.setAngle(0);
         this.setVelocityX(100);
         //this.setAccelerationX(10000)
         //this.setAngle(90);
         //this.setMaxVelocity(150);
-    }
+        }
         /*
         if (this.cursorkeys.up.isDown)
     {  // this.aviontest.y =this.aviontest.y -1

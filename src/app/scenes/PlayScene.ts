@@ -2,7 +2,7 @@ import { CST } from "../../CST";
 import { Avion } from "../models/avion";
 export class PlayScene extends Phaser.Scene{
     public avion:Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
-    private aviontest: Avion;
+    public aviontest: Avion;
     public avion2: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public base: Phaser.GameObjects.Image;
     public base2: Phaser.GameObjects.Image;
@@ -12,7 +12,9 @@ export class PlayScene extends Phaser.Scene{
         super({
 
             key: CST.SCENES.PLAY
-        })
+        });
+
+        
     }
     init(data: any){
         console.log(data);
@@ -48,10 +50,10 @@ export class PlayScene extends Phaser.Scene{
             })
             
         })
-        this.avion = this.physics.add.image(100,100,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
-        this.avion.setCollideWorldBounds();
-        this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
-        this.avion2.setCollideWorldBounds();
+        ///this.avion = this.physics.add.image(100,100,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
+        //this.avion.setCollideWorldBounds();
+        //this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
+        //this.avion2.setCollideWorldBounds();
        
         this.cursorkeys = this.input.keyboard.createCursorKeys();
         this.add.image(800,200,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
@@ -79,14 +81,14 @@ export class PlayScene extends Phaser.Scene{
     update(){
         //this.aviontest.anims.stop();
         
-        this.physics.add.collider(this.avion,this.avion2,function(avion,avion2){
+        //this.physics.add.collider(this.avion,this.avion2,function(avion,avion2){
         
-               avion2.destroy()
+       //        avion2.destroy()
 
-        })
-        this.avion.setVelocity(0)
+       // })
+        //this.avion.setVelocity(0)
     
-        if (this.cursorkeys.left.isDown)
+        /*if (this.cursorkeys.left.isDown)
     { 
         //this.aviontest.x =this.aviontest.x -1
         //this.aviontest.play("volar",true);
@@ -131,12 +133,9 @@ export class PlayScene extends Phaser.Scene{
         this.avion.setAccelerationY(10000)
         this.avion.setAngle(180);
         this.avion.setMaxVelocity(150);
-    }
+    }*/
 
     }
 
 
 }
-
-
-
