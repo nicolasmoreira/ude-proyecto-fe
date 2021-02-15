@@ -23,6 +23,7 @@ export const CST = {
   },
   
   SPRITES: {
+      AVIONTEST: "aviontest.png"
       
 
   },

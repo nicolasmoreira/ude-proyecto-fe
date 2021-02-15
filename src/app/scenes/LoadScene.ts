@@ -1,4 +1,5 @@
 import { CST } from "../../CST";
+
 export class LoadScene extends Phaser.Scene{
     constructor(){
         super({
@@ -33,7 +34,7 @@ export class LoadScene extends Phaser.Scene{
             
             for(let sprite in CST.SPRITES){
                 //@ts-ignore
-                this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],16, 16);
+               // this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
             }
 
         }
@@ -42,11 +43,27 @@ export class LoadScene extends Phaser.Scene{
             this.loadImages();
             this.loadAudio();
             this.loadSprites();
-            this.load.spritesheet("gato","cat.png", {
-                frameHeight: 32,
-                frameWidth: 32
+            this.load.spritesheet("cat","cat.png", {
+              frameHeight: 32,
+                frameWidth: 32,
             });
 
+            this.loadImages();
+            this.loadAudio();
+            this.loadSprites();
+            this.load.spritesheet({
+                key: 'avion',
+                url: 'aviontest.png',
+                frameConfig: {
+                    frameWidth: 200,
+                    frameHeight: 200,
+                    //startFrame:10,
+                    //endFrame: 65
+                    
+                    
+                }
+            });
+      
            
             /*
             this.load.spritesheet("cat","./assets/cat.png",{
