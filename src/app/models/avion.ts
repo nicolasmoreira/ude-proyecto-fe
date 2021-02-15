@@ -1,3 +1,5 @@
+import { Physics } from "phaser";
+
 export class Avion extends Phaser.Physics.Arcade.Sprite{
     private id;
     private hp: number;
@@ -10,66 +12,65 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
         scene.sys.updateList.add(this);
         scene.sys.displayList.add(this);
         this.hp = 5;
+        this.setData("speed", 200);
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
+        
     }
 
     public create()
     {
+        this.anims.create({
+            key: "volar",
+            frameRate: 4,
+            repeat: -1,
+            frames:this.anims.generateFrameNumbers("avion",{
+                frames: [11,12,13],
+            })
+            
+        })
 
     }
 
     public preUpdate()
-    {        
+    {          
+        this.setVelocity(0)
+
+
+    
         if (this.cursorKeys.left.isDown)
         { 
-        //this.aviontest.x =this.aviontest.x -1
-        //this.play("volar",true);
-        this.setAngle(-180);
         
-        //this.avion.setAccelerationY(0)
-        //this.avion.setAccelerationX(-10000)
-        //this.avion.setAngle(-90);
-       //this.avion.setMaxVelocity(150);
+        
+            this.play("volar",true);
+            this.body.velocity.x = -this.getData("speed");
+            
 
         }
 
         if (this.cursorKeys.right.isDown)
-        {   
-        //this.aviontest.x =this.aviontest.x +1
-        //this.aviontest.play("volar",true);
-        this.setAngle(0);
-        this.setVelocityX(100);
-        //this.setAccelerationX(10000)
-        //this.setAngle(90);
-        //this.setMaxVelocity(150);
+        {   this.play("volar",true);
+           
+            this.body.velocity.x = this.getData("speed");
         }
-        /*
-        if (this.cursorkeys.up.isDown)
-    {  // this.aviontest.y =this.aviontest.y -1
-        this.aviontest.play("volar",true);
-        this.aviontest.setAngle(-90);
+        
+        if (this.cursorKeys.up.isDown)
+    {  
+        this.play("volar",true);
+        
+        this.body.velocity.y =-this.getData("speed");
+
         
     
-        this.avion.setAccelerationX(0)
-        this.avion.setAccelerationY(-10000)
-        this.avion.setAngle(0);
-        this.avion.setMaxVelocity(150);
         
     }
-        if (this.cursorkeys.down.isDown)
-    {   
-        this.aviontest.setAccelerationX(100);
-       // this.aviontest.y =this.aviontest.y +1
-        this.aviontest.play("volar",true);
-        this.aviontest.setAngle(90);
-        this.avion.setAccelerationX(0)
-        this.avion.setAccelerationY(10000)
-        this.avion.setAngle(180);
-        this.avion.setMaxVelocity(150);
+        if (this.cursorKeys.down.isDown)
+    {   this.play("volar",true);
+        this.body.velocity.y = this.getData("speed");
+
     }
-        */
+        
     }
     
 }

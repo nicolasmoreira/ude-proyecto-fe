@@ -40,16 +40,8 @@ export class PlayScene extends Phaser.Scene{
         this.base= this.add.image(200,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90).setFlipX(true);
         this.base2= this.add.image(1800,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90);
         
-        this.aviontest = new Avion(this,500,500,"avion",12);
-        this.anims.create({
-            key: "volar",
-            frameRate: 4,
-            repeat: -1,
-            frames:this.anims.generateFrameNumbers("avion",{
-                frames: [11,12,13],
-            })
-            
-        })
+        this.aviontest = new Avion(this,500,500,"avion",12).setScale(0.5);
+        
         ///this.avion = this.physics.add.image(100,100,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
         //this.avion.setCollideWorldBounds();
         //this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
