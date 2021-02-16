@@ -2,7 +2,7 @@ import { Physics } from "phaser";
 
 export class Avion extends Phaser.Physics.Arcade.Sprite{
     private id;
-    private hp: number;
+    public hp: number;
     private vision: Phaser.GameObjects.Sprite;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -16,11 +16,14 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
+        this.setCircle(200,-100,-100)
         
     }
+   
 
     public create()
     {
+     
         this.anims.create({
             key: "volar",
             frameRate: 4,
@@ -31,13 +34,15 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
             
         })
 
+        
+       
     }
 
     public preUpdate()
     {          
         this.setVelocity(0)
 
-
+        
     
         if (this.cursorKeys.left.isDown)
         { 
@@ -71,6 +76,9 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
 
     }
         
+    }
+    public sethp(x: number) {
+        this.hp = x;
     }
     
 }

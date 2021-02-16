@@ -1,8 +1,10 @@
 import { CST } from "../../CST";
+import { Artilleria } from "../models/artilleria";
 import { Avion } from "../models/avion";
 export class PlayScene extends Phaser.Scene{
     public avion:Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public aviontest: Avion;
+    public artilleriatest: Artilleria;
     public avion2: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public base: Phaser.GameObjects.Image;
     public base2: Phaser.GameObjects.Image;
@@ -25,7 +27,7 @@ export class PlayScene extends Phaser.Scene{
     preload(){
 
     }
-
+    
         
         
         
@@ -34,6 +36,7 @@ export class PlayScene extends Phaser.Scene{
 
         
         
+       
         
 
         this.add.image(0,0,CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
@@ -41,14 +44,11 @@ export class PlayScene extends Phaser.Scene{
         this.base2= this.add.image(1800,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90);
         
         this.aviontest = new Avion(this,500,500,"avion",12).setScale(0.5);
-        
-        ///this.avion = this.physics.add.image(100,100,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
-        //this.avion.setCollideWorldBounds();
-        //this.avion2 = this.physics.add.image(300,300,CST.IMAGENES.AVION).setDepth(2).setScale(0.5);
-        //this.avion2.setCollideWorldBounds();
-       
-        this.cursorkeys = this.input.keyboard.createCursorKeys();
-        this.add.image(800,200,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        this.artilleriatest = new Artilleria(this,800,200,CST.IMAGENES.ARTILLERIA).setScale(0.4);
+    
+  
+
+        //this.add.image(800,200,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
         this.add.image(800,400,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
         this.add.image(800,600,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
         this.add.image(800,800,CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
@@ -69,63 +69,12 @@ export class PlayScene extends Phaser.Scene{
     }
  
 
+    update(time:number,delta:number){//delta 16.666 a 60fps
+        this.physics.collide(this.aviontest,this.artilleriatest,function (aviontest, artilleria) {
+            aviontest.destroy()
+            
 
-    update(){
-        //this.aviontest.anims.stop();
-        
-        //this.physics.add.collider(this.avion,this.avion2,function(avion,avion2){
-        
-       //        avion2.destroy()
-
-       // })
-        //this.avion.setVelocity(0)
-    
-        /*if (this.cursorkeys.left.isDown)
-    { 
-        //this.aviontest.x =this.aviontest.x -1
-        //this.aviontest.play("volar",true);
-        //this.aviontest.setAngle(-180);
-        
-        this.avion.setAccelerationY(0)
-        this.avion.setAccelerationX(-10000)
-        this.avion.setAngle(-90);
-        this.avion.setMaxVelocity(150);
-
-    }
-        if (this.cursorkeys.right.isDown)
-    {   //this.aviontest.x =this.aviontest.x +1
-        //this.aviontest.play("volar",true);
-        //this.aviontest.setAngle(0);
-        
-        this.avion.setAccelerationY(0)
-        this.avion.setAccelerationX(10000)
-        this.avion.setAngle(90);
-        this.avion.setMaxVelocity(150);
-    }
-
-        if (this.cursorkeys.up.isDown)
-    {   //this.aviontest.y =this.aviontest.y -1
-        //this.aviontest.play("volar",true);
-        //this.aviontest.setAngle(-90);
-        
-    
-        this.avion.setAccelerationX(0)
-        this.avion.setAccelerationY(-10000)
-        this.avion.setAngle(0);
-        this.avion.setMaxVelocity(150);
-        
-    }
-        if (this.cursorkeys.down.isDown)
-    {   
-        //this.aviontest.setAccelerationX(100);
-        //this.aviontest.y =this.aviontest.y +1
-        //this.aviontest.play("volar",true);
-       // this.aviontest.setAngle(90);
-        this.avion.setAccelerationX(0)
-        this.avion.setAccelerationY(10000)
-        this.avion.setAngle(180);
-        this.avion.setMaxVelocity(150);
-    }*/
+        })
 
     }
 
