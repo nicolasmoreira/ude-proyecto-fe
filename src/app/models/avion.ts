@@ -1,79 +1,152 @@
 import { Physics } from "phaser";
-
-export class Avion extends Phaser.Physics.Arcade.Sprite{
+import CONFIG from "../common/config";
+export class Avion extends Phaser.Physics.Arcade.Sprite {
     private id;
     public hp: number;
     private vision: Phaser.GameObjects.Sprite;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
+    private alto = false;
 
-    constructor(scene:Phaser.Scene,x:number,y:number,texture:string,frame?:string|number){
-        super(scene,x,y,texture,frame);
+    constructor(scene:Phaser.Scene,x:number,y:number){
+        super(scene,x,y,"avion",12);
         scene.sys.updateList.add(this);
         scene.sys.displayList.add(this);
         this.hp = 5;
         this.setData("speed", 200);
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
-        this.scene.add.existing(this);
-        this.scene.physics.world.enableBody(this, 0);
-        this.setCircle(200,-100,-100)
+        scene.add.existing(this);
+        //fisica
+        scene.physics.world.enableBody(this,Phaser.Physics.Arcade.DYNAMIC_BODY);
+        //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         
-    }
-   
+        
+        //usar this.body para ajustar la hitbox
+        //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
+        this.setCircle(200,-100,-100)
 
-    public create()
-    {
-     
-        this.anims.create({
+
+        
+        scene.anims.create({
             key: "volar",
             frameRate: 4,
             repeat: -1,
-            frames:this.anims.generateFrameNumbers("avion",{
+            frames:scene.anims.generateFrameNumbers("avion",{
                 frames: [11,12,13],
             })
             
         })
+        
+
+        //this.scene.matter.world.on('colision',this.collisionHandler) explota por world
+    }
+
+    collisionHandler = (
+        _event: Phaser.Physics.Matter.Events.CollisionStartEvent,
+        bodyA: any,
+        bodyB: any,
+
+    ) => {
+        if(bodyA.GameObject && bodyB.GameObject)
+        {
+            this.scene.matter.world.removeListener('colision',this.collisionHandler)
+            console.log("chocaron")
+        }
+    }
+   
+    move(x,y){
+        if(Math.abs(x) >0)//se mueve verticalmente
+        {
+            this.anims.play("volar",true);
+        }
+        else//se mueve horizontalmente
+        {
+            if(Math.abs(y)>0)
+            {
+                this.anims.play("volar",true);
+            }
+            else
+            {
+                this.anims.stop()
+            }
+            
+        }
+        
+        this.setVelocity(x*CONFIG.FLY_SPEED,y*CONFIG.FLY_SPEED)
+            
+    }
+
+    public create()
+    {
+     
 
         
        
     }
-
-    public preUpdate()
-    {          
-        this.setVelocity(0)
+//si cambio por UPDATE() andan als animaciones pero no se mueve
+     preUpdate()
+    {        
+       // let direccion = {x:0,y:0 }
+       
 
         
     
         if (this.cursorKeys.left.isDown)
         { 
-        
-        
-            this.play("volar",true);
-            this.body.velocity.x = -this.getData("speed");
+           
+           //if(this.alto=true)
+            this.move(-1,0)
+            this.setAngle(180)
             
 
         }
+      
+        
 
         if (this.cursorKeys.right.isDown)
-        {   this.play("volar",true);
+        {   
+           /* if(this.alto==true)
+            {
+                this.move(2,0)
+
+            }*/
+        
+                this.move(1,0)
+                this.setAngle(0)
+                
+            
+            
            
-            this.body.velocity.x = this.getData("speed");
         }
+     
         
         if (this.cursorKeys.up.isDown)
     {  
-        this.play("volar",true);
         
-        this.body.velocity.y =-this.getData("speed");
+        
+        this.move(0,-1)
+        this.setAngle(-90)
 
         
     
         
     }
-        if (this.cursorKeys.down.isDown)
-    {   this.play("volar",true);
-        this.body.velocity.y = this.getData("speed");
+  
 
+
+
+        if (this.cursorKeys.down.isDown)
+    {   
+        this.move(0,1)
+        this.setAngle(90)
+        
+
+    }
+   
+    if (this.cursorKeys.space.isDown)
+    {
+        this.alto=this.alto!
+        console.log(this.alto)
     }
         
     }
@@ -82,3 +155,4 @@ export class Avion extends Phaser.Physics.Arcade.Sprite{
     }
     
 }
+
