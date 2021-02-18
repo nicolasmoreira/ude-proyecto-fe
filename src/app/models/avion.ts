@@ -2,20 +2,37 @@ import { Physics } from "phaser";
 import CONFIG from "../common/config";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from '../../app/common/events';
+import { Componente } from "./componente";
 
-export class Avion extends Phaser.Physics.Arcade.Sprite {
-    private id;
-    public hp: number;
+
+export class Avion extends Componente {
+    private altitudAlta: boolean;
+    private tieneBomba: boolean;
+    barraCombustible: Float32Array;
+    rangoDisparo: Float32Array;
+    enfocado: boolean;
+    //bomba: proyectil;
+    //municion: proyectil;
+    //private id;
+    //public hp: number;
+    //private idCOmponente: integer;
+    //private tipoComponente: string;
+    //private ubicacionX: integer;
+    //private ubicacionY: integer;
+    //private rotacion: integer;
+    //private vida: integer;
+    //private sprite: string;
+    //private sonido: string;
     private vision: Phaser.GameObjects.Sprite;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
 
-    constructor(scene:Phaser.Scene,x:number,y:number){
-        super(scene,x,y,"avion",12);
+    constructor(scene:Phaser.Scene,idCOmponente: integer,tipoComponente: string,ubicacionX: integer,ubicacionY: integer,rotacion: number,vida: integer,sprite: string,frame:number,sonido: string){
+        super(scene,idCOmponente,tipoComponente,ubicacionX,ubicacionY,rotacion,vida,sprite,sonido,frame);
         scene.sys.updateList.add(this);
         scene.sys.displayList.add(this);
-        this.hp = 5;
+        
         this.setData("speed", 200);
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         scene.add.existing(this);
@@ -181,7 +198,7 @@ export class Avion extends Phaser.Physics.Arcade.Sprite {
       }
 
     public sethp(x: number) {
-        this.hp = x;
+        this.vida= x;
     }
     
 }

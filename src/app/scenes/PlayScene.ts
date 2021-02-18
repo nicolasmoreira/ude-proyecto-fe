@@ -44,9 +44,9 @@ export class PlayScene extends Phaser.Scene{
         this.base= this.add.image(200,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90).setFlipX(true);
         this.base2= this.add.image(1800,400,CST.IMAGENES.BASE).setDepth(3).setScale(0.85).setAngle(90);
         
-        this.aviontest = new Avion(this,500,500).setScale(0.5);
+        this.aviontest = new Avion(this,1,"avion",500,500,0,5,"avion",12,"sonido").setScale(0.5);
         this.aviontest.anims.play("volar");
-        this.artilleriatest = new Artilleria(this,800,200).setScale(0.4);
+        this.artilleriatest = new Artilleria(this,2,"artilleria",800,200,0,10,CST.IMAGENES.ARTILLERIA,"JUAS").setScale(0.4);
     
   
 
