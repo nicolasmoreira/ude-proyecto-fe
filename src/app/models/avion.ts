@@ -1,5 +1,8 @@
 import { Physics } from "phaser";
 import CONFIG from "../common/config";
+import * as WebSocketClient from "../services/web-socket-client";
+import { GAME_EVENTS } from '../../app/common/events';
+
 export class Avion extends Phaser.Physics.Arcade.Sprite {
     private id;
     public hp: number;
@@ -37,6 +40,7 @@ export class Avion extends Phaser.Physics.Arcade.Sprite {
             
         })
         
+        WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.moverAvionHandler);
 
         //this.scene.matter.world.on('colision',this.collisionHandler) explota por world
     }
@@ -72,8 +76,7 @@ export class Avion extends Phaser.Physics.Arcade.Sprite {
             
         }
         
-        this.setVelocity(x*CONFIG.FLY_SPEED,y*CONFIG.FLY_SPEED)
-            
+        this.setVelocity(x*CONFIG.FLY_SPEED,y*CONFIG.FLY_SPEED)            
     }
 
     public create()
@@ -148,8 +151,35 @@ export class Avion extends Phaser.Physics.Arcade.Sprite {
         this.alto=this.alto!
         console.log(this.alto)
     }
+
+    WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION,
+        {
+            "idComponente": 1,
+            "tipoComponente": "avion",
+            "ubicacionX": this.x,
+            "ubicacionY": this.y,	
+            "rotacion": this.rotation,
+            "vida": 100,
+            "sprite": "ASDADASDAD",
+            "sonido": "ASDADASDAD",
+            "altitudAlta": false,
+            "tieneBomba": false,
+            "barraCombustible": 100,
+            "rangoDisparo": 100,
+            "enfocado": true
+        });
         
     }
+
+
+    moverAvionHandler = (data) => {
+        //if (this.getData('nick') === data.nick && this.getData('id') === data.id) {
+          this.x = data.ubicacionX;
+          this.y = data.ubicacionY;
+          this.setRotation(data.rotacion);
+        //}
+      }
+
     public sethp(x: number) {
         this.hp = x;
     }

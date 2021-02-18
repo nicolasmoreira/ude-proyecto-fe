@@ -1,9 +1,7 @@
 import "phaser";
-import { GAME_EVENTS } from "./app/common/events";
 import {LoadScene} from "./app/scenes/LoadScene"
 import {MenuScene} from "./app/scenes/MenuScene"
 import {PlayScene} from "./app/scenes/PlayScene";
-import {notifyServer} from "./app/services/web-scoket-client";
 
 const config: Phaser.Types.Core.GameConfig = {
   title: "Juego De Aviones",
@@ -32,5 +30,4 @@ export class Juego extends Phaser.Game {
 
 window.onload = () => {
   var game = new Juego(config);
-  notifyServer(GAME_EVENTS.MOVIMIENTO_AVION, {x: 1, y: 1})
 };

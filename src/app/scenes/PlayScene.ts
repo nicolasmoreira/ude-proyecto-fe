@@ -1,6 +1,7 @@
 import { CST } from "../../CST";
 import { Artilleria } from "../models/artilleria";
 import { Avion } from "../models/avion";
+import * as WebSocketClient from "../services/web-socket-client";
 export class PlayScene extends Phaser.Scene{
     public avion:Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public aviontest: Avion;
@@ -32,7 +33,7 @@ export class PlayScene extends Phaser.Scene{
         
         
     
-    create(){
+    async create(){
 
         
         
@@ -62,7 +63,8 @@ export class PlayScene extends Phaser.Scene{
         this.physics.world.setBounds(0, 0,1920,1080);
         this.physics.world.setBoundsCollision()
 
-        
+        await WebSocketClient.initWebSocket();  
+
 
 
 
