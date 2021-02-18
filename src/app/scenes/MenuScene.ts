@@ -53,20 +53,13 @@ export class MenuScene extends Phaser.Scene{
 
        playButton.on("pointerout",() =>{
         console.log("chauuu")   
-        
         avion.setVisible(false);
         avion.x = avion.x -175
-
         
         })
         playButton.on("pointerup",() =>{
             this.scene.start(CST.SCENES.PLAY);
             this.sound.stopAll();
-    
             })
-
-            
-        
     }
-
 }

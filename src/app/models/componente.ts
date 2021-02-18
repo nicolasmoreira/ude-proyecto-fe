@@ -10,7 +10,6 @@ export abstract class Componente extends Phaser.Physics.Arcade.Sprite {
     public vida: integer;
     private sprite: string;
     private sonido: string;
-
     
     constructor(scene:Phaser.Scene,idCOmponente: integer,tipoComponente: string,ubicacionX: integer,ubicacionY: integer,rotacion: number,vida: integer,sprite: string,sonido: string,frame?:number){
         super(scene,ubicacionX,ubicacionY,sprite,frame);
@@ -21,7 +20,5 @@ export abstract class Componente extends Phaser.Physics.Arcade.Sprite {
         this.vida=vida
         this.sprite=sprite
         this.sonido=sonido
-        
     }
-
 }
