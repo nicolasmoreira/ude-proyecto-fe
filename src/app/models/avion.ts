@@ -7,10 +7,9 @@ import { Componente } from "./componente";
 export class Avion extends Componente {
     private altitudAlta: boolean;
     private tieneBomba: boolean;
-    private barraCombustible: Float32Array;
-    private rangoDisparo: Float32Array;
+    private barraCombustible: number;
+    private rangoDisparo: number;
     private enfocado: boolean;
-    private vision: Phaser.GameObjects.Sprite;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
@@ -90,43 +89,45 @@ export class Avion extends Componente {
                 this.move(1,0)
                 this.setAngle(0)
         }
+
         if (this.cursorKeys.up.isDown)
         {  
             this.move(0,-1)
             this.setAngle(-90)   
         }
+
         if (this.cursorKeys.down.isDown)
         {   
             this.move(0,1)
             this.setAngle(90)
         }
    
-    if (this.cursorKeys.space.isDown)
-    {
-        this.alto=this.alto!
-        console.log(this.alto)
-    }
-
-    WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION,
+        if (this.cursorKeys.space.isDown)
         {
-            "idComponente": 1,
-            "tipoComponente": "avion",
-            "ubicacionX": this.x,
-            "ubicacionY": this.y,	
-            "rotacion": this.rotation,
-            "vida": 100,
-            "sprite": "ASDADASDAD",
-            "sonido": "ASDADASDAD",
-            "altitudAlta": false,
-            "tieneBomba": false,
-            "barraCombustible": 100,
-            "rangoDisparo": 100,
-            "enfocado": true
-        });
-    }
+            this.alto=this.alto!
+            console.log(this.alto)
+        }
 
-    moverAvionHandler = (data) => {
-        //if (this.getData('nick') === data.nick && this.getData('id') === data.id) {
+        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION,
+            {
+                "idComponente": 1,
+                "tipoComponente": "avion",
+                "ubicacionX": this.x,
+                "ubicacionY": this.y,	
+                "rotacion": this.rotation,
+                "vida": 100,
+                "sprite": "ASDADASDAD",
+                "sonido": "ASDADASDAD",
+                "altitudAlta": false,
+                "tieneBomba": false,
+                "barraCombustible": 100,
+                "rangoDisparo": 100,
+                "enfocado": true
+            });
+        }
+
+        moverAvionHandler = (data) => {
+        //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
           this.x = data.ubicacionX;
           this.y = data.ubicacionY;
           this.setRotation(data.rotacion);
