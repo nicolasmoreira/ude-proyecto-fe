@@ -92,6 +92,7 @@ export class Avion extends Componente {
 
         if (this.cursorKeys.up.isDown)
         {  
+            
             this.move(0,-1)
             this.setAngle(-90)   
         }
@@ -107,6 +108,7 @@ export class Avion extends Componente {
             this.alto=this.alto!
             console.log(this.alto)
         }
+
 
         WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION,
             {
@@ -137,4 +139,9 @@ export class Avion extends Componente {
     public sethp(x: number) {
         this.vida= x;
     }
+    
+   
+        
+        
+    
 }
