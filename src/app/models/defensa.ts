@@ -18,5 +18,6 @@ export class Defensa extends Componente{
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200,-100,-100)
+
     }
 }

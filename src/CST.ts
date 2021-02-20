@@ -13,6 +13,9 @@ export const CST = {
       AVION: "avionmenu.png",
       ARTILLERIA: "artilleria.png",
       BASE: "base.png",
+      COMBUSTIBLE: "combustible.png",
+      EXPLOSIVO: "explosivo.png",
+      TORRETA: "torreta.png",
 
       
   },

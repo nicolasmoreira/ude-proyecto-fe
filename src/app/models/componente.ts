@@ -18,5 +18,6 @@ export abstract class Componente extends Phaser.Physics.Arcade.Sprite {
         this.vida=vida
         this.sprite=sprite
         this.sonido=sonido
+        this.setAngle(rotacion)
     }
 }
