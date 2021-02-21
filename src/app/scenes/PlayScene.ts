@@ -184,6 +184,7 @@ export class PlayScene extends Phaser.Scene {
         } 
     })
     */
+  
         this.physics.collide(this.aviontest, this.artilleria1, function (aviontest, artilleria) {
             aviontest.destroy();
         });
