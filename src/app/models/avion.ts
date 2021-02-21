@@ -27,6 +27,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.altitudAlta=false;
+        this.barraCombustible=1000
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
@@ -83,6 +84,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
     preUpdate() {
         // let direccion = {x:0,y:0 }
+        //console.log(this.barraCombustible)
+        this.barraCombustible= this.barraCombustible-0.1
+        /*if(this.barraCombustible==0)
+            this.destroy()*/
         if (this.cursorKeys.left.isDown) {
             if(this.altitudAlta==true)
             this.move(-2, 0);
