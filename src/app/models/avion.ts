@@ -26,6 +26,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         sonido: string
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
+        this.altitudAlta=false;
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
@@ -37,18 +38,32 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
         this.setCircle(200, -100, -100);
 
-        scene.anims.create({
+       
+        WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
+        //this.scene.matter.world.on('colision',this.collisionHandler) explota por world
+    }
+    create(){
+        this.scene.anims.create({
             key: "volar",
             frameRate: 4,
             repeat: -1,
-            frames: scene.anims.generateFrameNumbers("avion", {
+            frames: this.scene.anims.generateFrameNumbers("avion", {
                 frames: [11, 12, 13],
             }),
         });
 
-        WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
-        //this.scene.matter.world.on('colision',this.collisionHandler) explota por world
+
     }
+    //set
+    public bajarvida(x: number)
+    {
+        this.vida = this.vida- 1;
+    }
+    public setVida(x: number) {
+        this.vida = x;
+    }
+
+
 
     move(x, y) {
         if (Math.abs(x) > 0) {
@@ -69,40 +84,45 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     preUpdate() {
         // let direccion = {x:0,y:0 }
         if (this.cursorKeys.left.isDown) {
-            //if(this.alto=true)
-            this.move(-1, 0);
+            if(this.altitudAlta==true)
+            this.move(-2, 0);
+            else
+                this.move(-1, 0);
             this.setAngle(180);
         }
 
         if (this.cursorKeys.right.isDown) {
-            /* if(this.alto==true)
-            {
+            if(this.altitudAlta==true)
                 this.move(2,0)
-            }*/
-            this.move(1, 0);
+            else
+              this.move(1, 0);
             this.setAngle(0);
         }
 
         if (this.cursorKeys.up.isDown) {
-            this.move(0, -1);
+            if(this.altitudAlta==true)
+                this.move(0, -2);
+            else
+                this.move(0, -1); 
             this.setAngle(-90);
         }
-
         if (this.cursorKeys.down.isDown) {
-            this.move(0, 1);
+            if(this.altitudAlta==true)
+                this.move(0, 2);
+            else
+                this.move(0, 1);
             this.setAngle(90);
         }
-
-        if (this.cursorKeys.space.isDown) {
-            this.alto = !this.alto;
+        
+        if (this.scene.input.keyboard.checkDown(this.cursorKeys.space,600)) {
+            this.altitudAlta = !this.altitudAlta;
+            console.log(this.altitudAlta)
         }
 
         this.notifyPosition();
     }
 
-    public setHP(x: number) {
-        this.vida = x;
-    }
+
 
     public updateLocalPosition = (data): void => {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
