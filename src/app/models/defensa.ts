@@ -15,7 +15,7 @@ export class Defensa extends Componente implements Synchronizable {
 
     constructor(
         scene: Phaser.Scene,
-        idCOmponente: integer,
+        idComponente: integer,
         tipoComponente: string,
         ubicacionX: integer,
         ubicacionY: integer,
@@ -29,7 +29,7 @@ export class Defensa extends Componente implements Synchronizable {
         municion: Proyectil,
         spriteLateral: string
     ) {
-        super(scene, idCOmponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
+        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoDefensa = tipoDefensa;
         this.rangoDisparo = rangoDisparo;
         this.demoraDesplazamiento = demoraDesplazamiento;

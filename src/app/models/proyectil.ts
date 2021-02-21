@@ -11,7 +11,7 @@ export class Proyectil extends Componente implements Synchronizable {
 
     constructor(
         scene: Phaser.Scene,
-        idCOmponente: integer,
+        idComponente: integer,
         tipoComponente: string,
         ubicacionX: integer,
         ubicacionY: integer,
@@ -23,7 +23,7 @@ export class Proyectil extends Componente implements Synchronizable {
         cantidad: integer,
         frame?: number
     ) {
-        super(scene, idCOmponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
+        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.tipoProyectil = tipoProyectil;
         this.cantidad = cantidad;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
