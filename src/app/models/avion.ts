@@ -106,10 +106,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
     public updateLocalPosition = (data): void => {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
+        if (this.idComponente=== data.idComponente) {
         this.setX(data.ubicacionX);
         this.setY(data.ubicacionY);
         this.setRotation(data.rotacion);
-        //}
+        }
     };
 
     public notifyPosition(): void {
