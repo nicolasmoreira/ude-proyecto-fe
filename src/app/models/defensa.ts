@@ -3,6 +3,8 @@ import { Proyectil } from "./proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import CONFIG from "../common/config";
+const TIPO_DEFENSA_TORRETA = "TORRETA";
+const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
 
 export class Defensa extends Componente implements Synchronizable {
     protected tipoDefensa: string;

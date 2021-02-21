@@ -139,6 +139,8 @@ export class PlayScene extends Phaser.Scene {
             "la torreta de costado"
         ).setScale(0.15);
         this.aviontest = new Avion(this, 1, "avion", 500, 500, 0, 5, "avion", 12, "sonido").setScale(0.5);
+        this.aviontest.setInteractive();
+
         this.aviontest.anims.play("volar");
         this.artilleria1 = new Defensa(
             this,
@@ -173,6 +175,15 @@ export class PlayScene extends Phaser.Scene {
 
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
+/*  intento de clicleable
+    this.aviontest.on('pointerdown',function daniar(){
+        this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
+        if (this.aviontest.getData("vida") == 0)
+        {
+            this.aviontest.destroy()
+        } 
+    })
+    */
         this.physics.collide(this.aviontest, this.artilleria1, function (aviontest, artilleria) {
             aviontest.destroy();
         });
