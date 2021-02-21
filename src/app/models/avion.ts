@@ -15,7 +15,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
     constructor(
         scene: Phaser.Scene,
-        idCOmponente: integer,
+        idComponente: integer,
         tipoComponente: string,
         ubicacionX: integer,
         ubicacionY: integer,
@@ -25,7 +25,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         frame: number,
         sonido: string
     ) {
-        super(scene, idCOmponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
+        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
@@ -94,7 +94,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         }
 
         if (this.cursorKeys.space.isDown) {
-            this.alto = this.alto!;
+            this.alto = !this.alto;
         }
 
         this.notifyPosition();

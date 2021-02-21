@@ -6,7 +6,7 @@ export class Provision extends Componente {
 
     constructor(
         scene: Phaser.Scene,
-        idCOmponente: integer,
+        idComponente: integer,
         tipoComponente: string,
         ubicacionX: integer,
         ubicacionY: integer,
@@ -18,7 +18,7 @@ export class Provision extends Componente {
         cantProvision: number,
         frame?: number
     ) {
-        super(scene, idCOmponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
+        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoProvision = tipoProvision;
         this.cantProvision = cantProvision;
         this.scene.add.existing(this);

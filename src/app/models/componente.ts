@@ -1,6 +1,6 @@
 import { Physics } from "phaser";
 export abstract class Componente extends Phaser.Physics.Arcade.Sprite {
-    protected idCOmponente: integer;
+    protected idComponente: integer;
     protected tipoComponente: string;
     protected ubicacionX: integer;
     protected ubicacionY: integer;
@@ -11,7 +11,7 @@ export abstract class Componente extends Phaser.Physics.Arcade.Sprite {
 
     constructor(
         scene: Phaser.Scene,
-        idCOmponente: integer,
+        idComponente: integer,
         tipoComponente: string,
         ubicacionX: integer,
         ubicacionY: integer,
@@ -22,7 +22,7 @@ export abstract class Componente extends Phaser.Physics.Arcade.Sprite {
         frame?: number
     ) {
         super(scene, ubicacionX, ubicacionY, sprite, frame);
-        this.idCOmponente = idCOmponente;
+        this.idComponente = idComponente;
         this.tipoComponente = tipoComponente;
         this.ubicacionX = ubicacionX;
         this.ubicacionX = ubicacionX;
