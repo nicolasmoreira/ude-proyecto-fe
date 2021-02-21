@@ -1,10 +1,9 @@
-import { Physics } from "phaser";
 import CONFIG from "../common/config";
 import * as WebSocketClient from "../services/web-socket-client";
-import { GAME_EVENTS } from '../../app/common/events';
+import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
 
-export class Avion extends Componente {
+export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
     private tieneBomba: boolean;
     private barraCombustible: number;
@@ -14,134 +13,126 @@ export class Avion extends Componente {
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
 
-    constructor(scene:Phaser.Scene,idCOmponente: integer,tipoComponente: string,ubicacionX: integer,ubicacionY: integer,rotacion: number,vida: integer,sprite: string,frame:number,sonido: string){
-        super(scene,idCOmponente,tipoComponente,ubicacionX,ubicacionY,rotacion,vida,sprite,sonido,frame);
-        scene.sys.updateList.add(this);
-        scene.sys.displayList.add(this);
+    constructor(
+        scene: Phaser.Scene,
+        idCOmponente: integer,
+        tipoComponente: string,
+        ubicacionX: integer,
+        ubicacionY: integer,
+        rotacion: number,
+        vida: integer,
+        sprite: string,
+        frame: number,
+        sonido: string
+    ) {
+        super(scene, idCOmponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
+        this.scene.sys.updateList.add(this);
+        this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
-        scene.add.existing(this);
-        scene.physics.world.enableBody(this,Phaser.Physics.Arcade.DYNAMIC_BODY);
+        this.scene.add.existing(this);
+        this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
-        this.setCircle(200,-100,-100)
+        this.setCircle(200, -100, -100);
 
         scene.anims.create({
             key: "volar",
             frameRate: 4,
             repeat: -1,
-            frames:scene.anims.generateFrameNumbers("avion",{
-                frames: [11,12,13],
-            })
-        })
-        WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.moverAvionHandler);
+            frames: scene.anims.generateFrameNumbers("avion", {
+                frames: [11, 12, 13],
+            }),
+        });
+
+        WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
         //this.scene.matter.world.on('colision',this.collisionHandler) explota por world
     }
 
-    collisionHandler = (
-        _event: Phaser.Physics.Matter.Events.CollisionStartEvent,
-        bodyA: any,
-        bodyB: any,
-    ) => {
-        if(bodyA.GameObject && bodyB.GameObject)
-        {
-            this.scene.matter.world.removeListener('colision',this.collisionHandler)
-            console.log("chocaron")
-        }
-    }
-   
-    move(x,y){
-        if(Math.abs(x) >0)//se mueve verticalmente
-        {
-            this.anims.play("volar",true);
-        }
-        else//se mueve horizontalmente
-        {
-            if(Math.abs(y)>0) {
-                this.anims.play("volar",true);
-            }
-            else {
-                this.anims.stop()
+    move(x, y) {
+        if (Math.abs(x) > 0) {
+            //se mueve verticalmente
+            this.anims.play("volar", true);
+        } //se mueve horizontalmente
+        else {
+            if (Math.abs(y) > 0) {
+                this.anims.play("volar", true);
+            } else {
+                this.anims.stop();
             }
         }
-        this.setVelocity(x*CONFIG.FLY_SPEED,y*CONFIG.FLY_SPEED)            
+
+        this.setVelocity(x * CONFIG.FLY_SPEED, y * CONFIG.FLY_SPEED);
     }
 
-    public create() { }
-    //si cambio por UPDATE() andan als animaciones pero no se mueve
-    preUpdate()
-    {        
-       // let direccion = {x:0,y:0 }
-        if (this.cursorKeys.left.isDown)
-        { 
-           //if(this.alto=true)
-            this.move(-1,0)
-            this.setAngle(180)
+    preUpdate() {
+        // let direccion = {x:0,y:0 }
+        if (this.cursorKeys.left.isDown) {
+            //if(this.alto=true)
+            this.move(-1, 0);
+            this.setAngle(180);
         }
 
-        if (this.cursorKeys.right.isDown)
-        {   
-           /* if(this.alto==true)
+        if (this.cursorKeys.right.isDown) {
+            /* if(this.alto==true)
             {
                 this.move(2,0)
             }*/
-                this.move(1,0)
-                this.setAngle(0)
+            this.move(1, 0);
+            this.setAngle(0);
         }
 
-        if (this.cursorKeys.up.isDown)
-        {  
-            
-            this.move(0,-1)
-            this.setAngle(-90)   
+        if (this.cursorKeys.up.isDown) {
+            this.move(0, -1);
+            this.setAngle(-90);
         }
 
-        if (this.cursorKeys.down.isDown)
-        {   
-            this.move(0,1)
-            this.setAngle(90)
-        }
-   
-        if (this.cursorKeys.space.isDown)
-        {
-            this.alto=this.alto!
-            console.log(this.alto)
+        if (this.cursorKeys.down.isDown) {
+            this.move(0, 1);
+            this.setAngle(90);
         }
 
-
-        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION,
-            {
-                "idComponente": 1,
-                "tipoComponente": "avion",
-                "ubicacionX": this.x,
-                "ubicacionY": this.y,	
-                "rotacion": this.rotation,
-                "vida": 100,
-                "sprite": "ASDADASDAD",
-                "sonido": "ASDADASDAD",
-                "altitudAlta": false,
-                "tieneBomba": false,
-                "barraCombustible": 100,
-                "rangoDisparo": 100,
-                "enfocado": true
-            });
+        if (this.cursorKeys.space.isDown) {
+            this.alto = this.alto!;
         }
 
-        moverAvionHandler = (data) => {
-        //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
-          this.x = data.ubicacionX;
-          this.y = data.ubicacionY;
-          this.setRotation(data.rotacion);
-        //}
-      }
-
-    public sethp(x: number) {
-        this.vida= x;
+        this.notifyPosition();
     }
-    
-   
-        
-        
-    
+
+    public setHP(x: number) {
+        this.vida = x;
+    }
+
+    public updateLocalPosition = (data): void => {
+        //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
+        this.setX(data.ubicacionX);
+        this.setY(data.ubicacionY);
+        this.setRotation(data.rotacion);
+        //}
+    };
+
+    public notifyPosition(): void {
+        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION, {
+            idComponente: 1,
+            tipoComponente: "avion",
+            ubicacionX: this.x,
+            ubicacionY: this.y,
+            rotacion: this.rotation,
+            vida: 100,
+            sprite: "ASDADASDAD",
+            sonido: "ASDADASDAD",
+            altitudAlta: false,
+            tieneBomba: false,
+            barraCombustible: 100,
+            rangoDisparo: 100,
+            enfocado: true,
+        });
+    }
+
+    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {
+        if (bodyA.GameObject && bodyB.GameObject) {
+            this.scene.matter.world.removeListener("colision", this.handleCollision);
+        }
+    }
 }

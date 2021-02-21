@@ -1,98 +1,82 @@
 import { CST } from "../../CST";
 
-export class LoadScene extends Phaser.Scene{
-    constructor(){
+export class LoadScene extends Phaser.Scene {
+    constructor() {
         super({
-            key: CST.SCENES.LOAD
+            key: CST.SCENES.LOAD,
+        });
+    }
+    init() {}
+
+    loadImages() {
+        this.load.setPath("./assets/imagenes");
+
+        for (let imagen in CST.IMAGENES) {
+            //@ts-ignore
+            this.load.image(CST.IMAGENES[imagen], CST.IMAGENES[imagen]);
         }
-        )}
-        init(){
-    
+    }
+
+    loadAudio() {
+        this.load.setPath("./assets/audio");
+
+        for (let audio in CST.AUDIO) {
+            //@ts-ignore
+            this.load.audio(CST.AUDIO[audio], CST.AUDIO[audio]);
         }
+    }
+    loadSprites() {
+        this.load.setPath("./assets/sprites");
 
-        loadImages(){
-            this.load.setPath("./assets/imagenes");
-            
-            for(let imagen in CST.IMAGENES){
-                //@ts-ignore
-                this.load.image(CST.IMAGENES[imagen],CST.IMAGENES[imagen]);
-            }
-
+        for (let sprite in CST.SPRITES) {
+            //@ts-ignore
+            // this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
         }
+    }
+    preload() {
+        this.loadImages();
+        this.loadAudio();
+        this.loadSprites();
+        this.load.spritesheet("cat", "cat.png", {
+            frameHeight: 32,
+            frameWidth: 32,
+        });
 
-        loadAudio(){
-            this.load.setPath("./assets/audio");
-            
-            for(let audio in CST.AUDIO){
-                //@ts-ignore
-                this.load.audio(CST.AUDIO[audio],CST.AUDIO[audio]);
-            }
+        this.loadImages();
+        this.loadAudio();
+        this.loadSprites();
+        this.load.spritesheet({
+            key: "avion",
+            url: "aviontest.png",
+            frameConfig: {
+                frameWidth: 200,
+                frameHeight: 200,
+                //startFrame:10,
+                //endFrame: 65
+            },
+        });
 
-        }
-        loadSprites(){
-            this.load.setPath("./assets/sprites");
-            
-            for(let sprite in CST.SPRITES){
-                //@ts-ignore
-               // this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
-            }
-
-        }
-        preload(){
-
-            this.loadImages();
-            this.loadAudio();
-            this.loadSprites();
-            this.load.spritesheet("cat","cat.png", {
-              frameHeight: 32,
-                frameWidth: 32,
-            });
-
-            this.loadImages();
-            this.loadAudio();
-            this.loadSprites();
-            this.load.spritesheet({
-                key: 'avion',
-                url: 'aviontest.png',
-                frameConfig: {
-                    frameWidth: 200,
-                    frameHeight: 200,
-                    //startFrame:10,
-                    //endFrame: 65
-                    
-                    
-                }
-            });
-      
-           
-            /*
+        /*
             this.load.spritesheet("cat","./assets/cat.png",{
                 frameHeight: 32,
                 frameWidth: 32
             });
             */
-    
 
-            let loadingBar = this.add.graphics({
-                fillStyle: {
-                    color: 0xffffff
-                }
-            })
-           
-           
-            this.load.on("progress",(percent: number)=>{
-                loadingBar.fillRect(0,this.game.renderer.height/2,this.game.renderer.width*percent,50)
-                console.log(percent)
-                
-            })
+        let loadingBar = this.add.graphics({
+            fillStyle: {
+                color: 0xffffff,
+            },
+        });
 
-            this.load.on("complete",()=>{
-                console.log("done")
-            })
-            
-        }
+        this.load.on("progress", (percent: number) => {
+            loadingBar.fillRect(0, this.game.renderer.height / 2, this.game.renderer.width * percent, 50);
+        });
 
-        create(){
-            this.scene.start(CST.SCENES.MENU)
-        }
+        this.load.on("complete", () => {});
+    }
+
+    create() {
+        this.scene.start(CST.SCENES.MENU);
+    }
 }
