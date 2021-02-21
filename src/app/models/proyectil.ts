@@ -3,7 +3,7 @@ import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import CONFIG from "../common/config";
 
-export class Proyectil extends Componente implements Synchronizable {
+export class Proyectil extends Componente /*implements Synchronizable*/ {
     protected tipoProyectil: string;
     protected cantidad: integer;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -28,7 +28,7 @@ export class Proyectil extends Componente implements Synchronizable {
         this.cantidad = cantidad;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
-
+    /*
     move(x, y) {
         if (Math.abs(x) > 0) {
             //se mueve verticalmente
@@ -56,7 +56,7 @@ export class Proyectil extends Componente implements Synchronizable {
             /* if(this.alto==true)
             {
                 this.move(2,0)
-            }*/
+            }*/ /*
             this.move(1, 0);
             this.setAngle(0);
         }
@@ -77,6 +77,7 @@ export class Proyectil extends Componente implements Synchronizable {
 
         this.notifyPosition();
     }
+    */
 
     public updateLocalPosition = (data): void => {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
@@ -100,4 +101,5 @@ export class Proyectil extends Componente implements Synchronizable {
             cantidad: 5
         });
     }
+    
 }

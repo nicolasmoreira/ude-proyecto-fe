@@ -40,7 +40,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.setCircle(200, -100, -100);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
-
+/*
     move(x, y) {
         if (Math.abs(x) > 0) {
             //se mueve verticalmente
@@ -68,7 +68,7 @@ export class Defensa extends Componente implements Synchronizable {
             /* if(this.alto==true)
             {
                 this.move(2,0)
-            }*/
+            }*/ /*
             this.move(1, 0);
             this.setAngle(0);
         }
@@ -88,7 +88,7 @@ export class Defensa extends Componente implements Synchronizable {
         }
 
         this.notifyPosition();
-    }
+    } */
 
     public updateLocalPosition = (data): void => {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
