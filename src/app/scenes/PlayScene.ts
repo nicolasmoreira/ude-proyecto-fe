@@ -18,6 +18,7 @@ export class PlayScene extends Phaser.Scene {
     public torreta2: Defensa;
     public proyectil: Proyectil;
     private fog: Phaser.GameObjects.Rectangle;
+    public combustibleRestante: Phaser.GameObjects.Text;
     public cursorkeys: {
         left: any;
         right: any;
@@ -36,6 +37,9 @@ export class PlayScene extends Phaser.Scene {
     preload() {}
 
     async create() {
+       this.combustibleRestante = this.add.text(10, 10, 'HOLA', { font: '32px Courier'}).setDepth(10);
+        this.combustibleRestante.setFill('red')
+        this.combustibleRestante.setBackgroundColor('black')
         this.proyectil = new Proyectil(
             this,
             5,
@@ -175,6 +179,7 @@ export class PlayScene extends Phaser.Scene {
 
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
+    this.combustibleRestante.setText('Combustible Restante '+this.aviontest.getCombustible())
 /*  intento de clicleable
     this.aviontest.on('pointerdown',function daniar(){
         this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
@@ -187,6 +192,12 @@ export class PlayScene extends Phaser.Scene {
   
         this.physics.collide(this.aviontest, this.artilleria1, function (aviontest, artilleria) {
             aviontest.destroy();
+
         });
+        /*
+        this.physics.collide(this.aviontest, this.combustible1, function (aviontest, combustible1b) {
+            this.aviontest.setCombustible()
+            
+        });*/
     }
 }

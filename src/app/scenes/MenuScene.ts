@@ -53,7 +53,7 @@ export class MenuScene extends Phaser.Scene {
             avion.x = avion.x - 175;
         });
         playButton.on("pointerup", () => {
-            this.scene.start(CST.SCENES.PLAY);
+            this.scene.start(CST.SCENES.LOBBY);
             this.sound.stopAll();
         });
     }

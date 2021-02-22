@@ -6,7 +6,7 @@ import { Componente } from "./componente";
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
     private tieneBomba: boolean;
-    private barraCombustible: number;
+    public barraCombustible: number;
     private rangoDisparo: number;
     private enfocado: boolean;
     private spriteLateral: Phaser.GameObjects.Sprite;
@@ -63,8 +63,13 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public setVida(x: number) {
         this.vida = x;
     }
-
-
+    public getCombustible(){
+        return this.barraCombustible
+    }
+    /*public setCombustible(){
+        this.barraCombustible=1000
+    }
+    */
 
     move(x, y) {
         if (Math.abs(x) > 0) {
@@ -85,7 +90,15 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     preUpdate() {
         // let direccion = {x:0,y:0 }
         //console.log(this.barraCombustible)
-        this.barraCombustible= this.barraCombustible-0.1
+        if(this.altitudAlta==true)
+        {
+            this.barraCombustible= this.barraCombustible-0.2
+        }
+        else
+        {
+            this.barraCombustible= this.barraCombustible-0.1
+        }
+        
         /*if(this.barraCombustible==0)
             this.destroy()*/
         if (this.cursorKeys.left.isDown) {

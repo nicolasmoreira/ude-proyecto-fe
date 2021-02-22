@@ -3,6 +3,7 @@ export const CST = {
         LOAD: "LOAD",
         MENU: "MENU",
         PLAY: "PLAY",
+        LOBBY: "LOBBY",
     },
 
     IMAGENES: {
@@ -16,6 +17,7 @@ export const CST = {
         COMBUSTIBLE: "combustible.png",
         EXPLOSIVO: "explosivo.png",
         TORRETA: "torreta.png",
+        TITULO_LOBBY: "lobby.png"
     },
 
     AUDIO: {
