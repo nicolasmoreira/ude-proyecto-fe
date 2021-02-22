@@ -75,6 +75,9 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         if(this.barraCombustible<0)
             return true
     }
+    public getAltura(){
+        return this.altitudAlta
+    }
     
 
     move(x, y) {

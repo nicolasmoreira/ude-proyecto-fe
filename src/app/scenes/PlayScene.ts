@@ -192,8 +192,9 @@ export class PlayScene extends Phaser.Scene {
     })
     */
   
-        this.physics.collide(this.aviontest, this.artilleria1, function (aviontest, artilleria) {
-            aviontest.destroy();
+        this.physics.overlap(this.aviontest, this.artilleria1, function (aviontest:Avion, artilleria) {
+            if(aviontest.getAltura() == false)
+                aviontest.destroy();
 
         });
         
