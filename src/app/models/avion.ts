@@ -11,7 +11,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private enfocado: boolean;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
-    private alto = false;
+    private semueve: boolean
+    
 
     constructor(
         scene: Phaser.Scene,
@@ -27,7 +28,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.altitudAlta=false;
-        this.barraCombustible=1000
+        this.barraCombustible=100
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
@@ -38,6 +39,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
         this.setCircle(200, -100, -100);
+        this.semueve=false;
 
        
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
@@ -66,10 +68,14 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public getCombustible(){
         return this.barraCombustible
     }
-    /*public setCombustible(){
-        this.barraCombustible=1000
+    public setCombustible(){
+        this.barraCombustible=100
     }
-    */
+    public sinNafta(){
+        if(this.barraCombustible<0)
+            return true
+    }
+    
 
     move(x, y) {
         if (Math.abs(x) > 0) {
@@ -88,47 +94,97 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
 
     preUpdate() {
+        
         // let direccion = {x:0,y:0 }
         //console.log(this.barraCombustible)
-        if(this.altitudAlta==true)
+        if(this.semueve==true)
         {
-            this.barraCombustible= this.barraCombustible-0.2
+            if(this.altitudAlta==false)
+        {
+           // this.setScale(0.3)
+           this.barraCombustible= this.barraCombustible-0.0277
         }
         else
         {
-            this.barraCombustible= this.barraCombustible-0.1
+            //this.setScale(0.5)
+            this.barraCombustible= this.barraCombustible-0.0555
+            
         }
+
+        }
+        
         
         /*if(this.barraCombustible==0)
             this.destroy()*/
         if (this.cursorKeys.left.isDown) {
+            this.semueve=true
             if(this.altitudAlta==true)
-            this.move(-2, 0);
-            else
+            {
                 this.move(-1, 0);
+                this.setScale(0.5)
+            }
+            
+            
+            
+            
+            else
+            {
+                this.move(-2, 0);
+                this.setScale(0.3)
+            }
+               
             this.setAngle(180);
         }
 
         if (this.cursorKeys.right.isDown) {
+            this.semueve=true
             if(this.altitudAlta==true)
-                this.move(2,0)
+            {
+                this.move(1, 0);
+                this.setScale(0.5)
+            }
+                
             else
-              this.move(1, 0);
+            {
+                this.setScale(0.3)
+                this.move(2,0)
+            }
+              
             this.setAngle(0);
         }
 
         if (this.cursorKeys.up.isDown) {
+            this.semueve=true
             if(this.altitudAlta==true)
-                this.move(0, -2);
+            {
+                this.move(0, -1);
+                this.setScale(0.5)
+            }
+                
             else
-                this.move(0, -1); 
+            {   
+    
+                this.move(0, -2);
+                this.setScale(0.3)
+            }
+                 
             this.setAngle(-90);
         }
         if (this.cursorKeys.down.isDown) {
+            this.semueve=true
             if(this.altitudAlta==true)
-                this.move(0, 2);
-            else
+            {
+                this.setScale(0.5)
                 this.move(0, 1);
+            }
+                
+            else
+               
+                {
+
+                    this.move(0, 2);
+                    this.setScale(0.3)
+                }
             this.setAngle(90);
         }
         

@@ -142,7 +142,7 @@ export class PlayScene extends Phaser.Scene {
             this.proyectil,
             "la torreta de costado"
         ).setScale(0.15);
-        this.aviontest = new Avion(this, 1, "avion", 500, 500, 0, 5, "avion", 12, "sonido").setScale(0.5);
+        this.aviontest = new Avion(this, 1, "avion", 500, 500, 0, 5, "avion", 12, "sonido").setScale(0.3);
         this.aviontest.setInteractive();
 
         this.aviontest.anims.play("volar");
@@ -180,6 +180,8 @@ export class PlayScene extends Phaser.Scene {
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
     this.combustibleRestante.setText('Combustible Restante '+this.aviontest.getCombustible())
+    if(this.aviontest.sinNafta( ))
+        this.aviontest.destroy()
 /*  intento de clicleable
     this.aviontest.on('pointerdown',function daniar(){
         this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
@@ -194,10 +196,10 @@ export class PlayScene extends Phaser.Scene {
             aviontest.destroy();
 
         });
-        /*
-        this.physics.collide(this.aviontest, this.combustible1, function (aviontest, combustible1b) {
-            this.aviontest.setCombustible()
+        
+        this.physics.overlap(this.aviontest, this.combustible1, function (aviontest:Avion, combustible1b) {
+            aviontest.setCombustible()
             
-        });*/
+        });
     }
 }
