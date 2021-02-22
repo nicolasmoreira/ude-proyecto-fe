@@ -1,10 +1,10 @@
 import { CST } from "../../CST";
 
-export class Lobby extends Phaser.Scene {
+export class LobbyScene extends Phaser.Scene {
 
     constructor() {
         super({
-            key: CST.SCENES.LOBBY,
+            key: CST.SCENES.LobbyScene,
         });
      }
 

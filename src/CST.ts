@@ -3,7 +3,7 @@ export const CST = {
         LOAD: "LOAD",
         MENU: "MENU",
         PLAY: "PLAY",
-        LOBBY: "LOBBY",
+        LobbyScene: "LobbyScene",
     },
 
     IMAGENES: {
