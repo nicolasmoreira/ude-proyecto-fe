@@ -29,6 +29,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.altitudAlta=false;
         this.barraCombustible=100
+        this.vida=100
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
@@ -60,16 +61,24 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     //set
     public bajarvida(x: number)
     {
-        this.vida = this.vida- 1;
+        this.vida = this.vida- x;
     }
     public setVida(x: number) {
         this.vida = x;
     }
+    public getvida(){
+        return this.vida
+
+    }
     public getCombustible(){
         return this.barraCombustible
     }
-    public setCombustible(){
-        this.barraCombustible=100
+    public setCombustible(x:number){
+        this.barraCombustible=x
+    }
+    public setAltitud(x:boolean)
+    {
+        this.altitudAlta=x;
     }
     public sinNafta(){
         if(this.barraCombustible<0)
@@ -78,7 +87,13 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public getAltura(){
         return this.altitudAlta
     }
-    
+    public destruir(){
+        if(this.vida <0  || this.vida==0)
+        {
+            this.vida=0
+            return true
+        }
+    }
 
     move(x, y) {
         if (Math.abs(x) > 0) {
@@ -207,22 +222,25 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.setX(data.ubicacionX);
         this.setY(data.ubicacionY);
         this.setRotation(data.rotacion);
+        this.setVida(data.vida);
+        this.setCombustible(data.barraCombustible)
+        this.setAltitud(data.altitudAlta)
         }
     };
 
     public notifyPosition(): void {
         WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION, {
-            idComponente: 1,
+            idComponente: this.idComponente,
             tipoComponente: "avion",
             ubicacionX: this.x,
             ubicacionY: this.y,
             rotacion: this.rotation,
-            vida: 100,
+            vida: this.vida,
             sprite: "ASDADASDAD",
             sonido: "ASDADASDAD",
-            altitudAlta: false,
+            altitudAlta: this.altitudAlta,
             tieneBomba: false,
-            barraCombustible: 100,
+            barraCombustible: this.barraCombustible,
             rangoDisparo: 100,
             enfocado: true,
         });

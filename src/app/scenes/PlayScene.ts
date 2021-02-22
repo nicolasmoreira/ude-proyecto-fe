@@ -18,7 +18,8 @@ export class PlayScene extends Phaser.Scene {
     public torreta2: Defensa;
     public proyectil: Proyectil;
     private fog: Phaser.GameObjects.Rectangle;
-    public combustibleRestante: Phaser.GameObjects.Text;
+    public combustibleRestante: Phaser.GameObjects.Text;//deberia ir es lateral
+    public vidarestante:Phaser.GameObjects.Text //deberia ir en lateral
     public cursorkeys: {
         left: any;
         right: any;
@@ -40,6 +41,9 @@ export class PlayScene extends Phaser.Scene {
        this.combustibleRestante = this.add.text(10, 10, 'HOLA', { font: '32px Courier'}).setDepth(10);
         this.combustibleRestante.setFill('red')
         this.combustibleRestante.setBackgroundColor('black')
+        this.vidarestante = this.add.text(10, 50, 'HOLA', { font: '32px Courier'}).setDepth(10);
+        this.vidarestante.setFill('red')
+        this.vidarestante.setBackgroundColor('black')
         this.proyectil = new Proyectil(
             this,
             5,
@@ -150,7 +154,7 @@ export class PlayScene extends Phaser.Scene {
             this,
             2,
             "artilleria",
-            800,
+            1200,
             200,
             0,
             10,
@@ -161,16 +165,27 @@ export class PlayScene extends Phaser.Scene {
             5,
             this.proyectil,
             "la artilleria de costado"
-        ).setScale(0.4);
-        this.add.image(800, 400, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
-        this.add.image(800, 600, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
-        this.add.image(800, 800, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
-        this.add.image(800, 1000, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
-        this.add.image(1200, 200, CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(1200, 400, CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(1200, 600, CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(1200, 800, CST.IMAGENES.ARTILLERIA).setScale(0.25);
-        this.add.image(1200, 1000, CST.IMAGENES.ARTILLERIA).setScale(0.25);
+        ).setScale(0.3);
+        this.add.image(800, 400, CST.IMAGENES.ARTILLERIA).setScale(0.3).setFlipX(true);
+        this.add.image(600, 600, CST.IMAGENES.ARTILLERIA).setScale(0.3).setFlipX(true);
+        this.add.image(500, 800, CST.IMAGENES.ARTILLERIA).setScale(0.3).setFlipX(true);
+        this.add.image(950, 1000, CST.IMAGENES.ARTILLERIA).setScale(0.3).setFlipX(true);
+        this.add.image(800, 200, CST.IMAGENES.ARTILLERIA).setScale(0.3).setFlipX(true);
+        this.add.image(1200, 400, CST.IMAGENES.ARTILLERIA).setScale(0.3);
+        this.add.image(1050, 600, CST.IMAGENES.ARTILLERIA).setScale(0.3);
+        this.add.image(1350, 800, CST.IMAGENES.ARTILLERIA).setScale(0.3);
+        this.add.image(1280, 1000, CST.IMAGENES.ARTILLERIA).setScale(0.3);
+        this.add.image(135, 575, "avion",12).setScale(0.3)
+        this.add.image(175, 575, "avion",12).setScale(0.3)
+        this.add.image(215, 575, "avion",12).setScale(0.3)
+        this.add.image(1840, 575, "avion",12).setScale(0.3).setAngle(180)
+        this.add.image(1800, 575, "avion",12).setScale(0.3).setAngle(180)
+        this.add.image(1760, 575, "avion",12).setScale(0.3).setAngle(180)
+        this.add.image(1720, 575, "avion",12).setScale(0.3).setAngle(180)
+        this.add.image(165, 475, CST.IMAGENES.BASE,12).setAngle(90).setScale(1.3)
+        this.add.image(1770, 475, CST.IMAGENES.BASE,12).setAngle(90).setScale(1.3)
+        //this.add.image(800, 400, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
+        //this.add.image(800, 400, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
 
@@ -180,6 +195,7 @@ export class PlayScene extends Phaser.Scene {
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
     this.combustibleRestante.setText('Combustible Restante '+this.aviontest.getCombustible())
+    this.vidarestante.setText('Vida Restante '+this.aviontest.getvida())
     if(this.aviontest.sinNafta( ))
         this.aviontest.destroy()
 /*  intento de clicleable
@@ -194,12 +210,17 @@ export class PlayScene extends Phaser.Scene {
   
         this.physics.overlap(this.aviontest, this.artilleria1, function (aviontest:Avion, artilleria) {
             if(aviontest.getAltura() == false)
-                aviontest.destroy();
+            {
+                aviontest.bajarvida(1)
+                if(aviontest.destruir())
+                    aviontest.destroy()
+            }
+                
 
         });
         
         this.physics.overlap(this.aviontest, this.combustible1, function (aviontest:Avion, combustible1b) {
-            aviontest.setCombustible()
+            aviontest.setCombustible(100)
             
         });
     }
