@@ -44,7 +44,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
        
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
-        //this.scene.matter.world.on('colision',this.collisionHandler) explota por world
+        //this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
+    }
+    collisionHandler(arg0: string, collisionHandler: any) {
+        throw new Error("Method not implemented.");
     }
     create(){
         this.scene.anims.create({

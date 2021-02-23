@@ -146,7 +146,7 @@ export class PlayScene extends Phaser.Scene {
             this.proyectil,
             "la torreta de costado"
         ).setScale(0.15);
-        this.aviontest = new Avion(this, 1, "avion", 500, 500, 0, 5, "avion", 12, "sonido").setScale(0.3);
+        this.aviontest = new Avion(this, 1, "avion", 500, 500, 0, 5, "avion", 12, "sonido").setScale(0.3).setDepth(10);
         this.aviontest.setInteractive();
 
         this.aviontest.anims.play("volar");
