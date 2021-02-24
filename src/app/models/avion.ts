@@ -40,6 +40,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.tieneBomba = tieneBomba;
         this.vida = vida;
         this.enfocado = enfocado;
+        this.idComponente = idComponente
         this.idJugador = idJugador;
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
