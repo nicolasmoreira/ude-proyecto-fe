@@ -1,6 +1,5 @@
 import { CST } from "../../CST";
 import { Avion } from "../models/avion";
-import { Componente } from "../models/componente";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
 import { Proyectil } from "../models/proyectil";
@@ -17,9 +16,10 @@ export class PlayScene extends Phaser.Scene {
     public explosivo2: Provision;
     public torreta2: Defensa;
     public proyectil: Proyectil;
-    private fog: Phaser.GameObjects.Rectangle;
-    public combustibleRestante: Phaser.GameObjects.Text;//deberia ir es lateral
-    public vidarestante:Phaser.GameObjects.Text //deberia ir en lateral
+    public fog: Phaser.GameObjects.Rectangle;
+    public combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
+    public vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
+    public initData: any;
     public cursorkeys: {
         left: any;
         right: any;
@@ -33,17 +33,21 @@ export class PlayScene extends Phaser.Scene {
             key: CST.SCENES.PLAY,
         });
     }
-    init(data: any) {}
+
+    init(data: any) {
+        console.log(data);
+        this.initData = data;
+    }
 
     preload() {}
 
     async create() {
-       this.combustibleRestante = this.add.text(10, 10, 'HOLA', { font: '32px Courier'}).setDepth(10);
-        this.combustibleRestante.setFill('red')
-        this.combustibleRestante.setBackgroundColor('black')
-        this.vidarestante = this.add.text(10, 50, 'HOLA', { font: '32px Courier'}).setDepth(10);
-        this.vidarestante.setFill('red')
-        this.vidarestante.setBackgroundColor('black')
+        this.combustibleRestante = this.add.text(10, 10, "HOLA", { font: "32px Courier" }).setDepth(10);
+        this.combustibleRestante.setFill("red");
+        this.combustibleRestante.setBackgroundColor("black");
+        this.vidarestante = this.add.text(10, 50, "HOLA", { font: "32px Courier" }).setDepth(10);
+        this.vidarestante.setFill("red");
+        this.vidarestante.setBackgroundColor("black");
         this.proyectil = new Proyectil(
             this,
             5,
@@ -175,30 +179,52 @@ export class PlayScene extends Phaser.Scene {
         this.add.image(1050, 600, CST.IMAGENES.ARTILLERIA).setScale(0.3);
         this.add.image(1350, 800, CST.IMAGENES.ARTILLERIA).setScale(0.3);
         this.add.image(1280, 1000, CST.IMAGENES.ARTILLERIA).setScale(0.3);
-        this.add.image(135, 575, "avion",12).setScale(0.3)
-        this.add.image(175, 575, "avion",12).setScale(0.3)
-        this.add.image(215, 575, "avion",12).setScale(0.3)
-        this.add.image(1840, 575, "avion",12).setScale(0.3).setAngle(180)
-        this.add.image(1800, 575, "avion",12).setScale(0.3).setAngle(180)
-        this.add.image(1760, 575, "avion",12).setScale(0.3).setAngle(180)
-        this.add.image(1720, 575, "avion",12).setScale(0.3).setAngle(180)
-        this.add.image(165, 475, CST.IMAGENES.BASE,12).setAngle(90).setScale(1.3)
-        this.add.image(1770, 475, CST.IMAGENES.BASE,12).setAngle(90).setScale(1.3)
+        this.add.image(135, 575, "avion", 12).setScale(0.3);
+        this.add.image(175, 575, "avion", 12).setScale(0.3);
+        this.add.image(215, 575, "avion", 12).setScale(0.3);
+        this.add.image(1840, 575, "avion", 12).setScale(0.3).setAngle(180);
+        this.add.image(1800, 575, "avion", 12).setScale(0.3).setAngle(180);
+        this.add.image(1760, 575, "avion", 12).setScale(0.3).setAngle(180);
+        this.add.image(1720, 575, "avion", 12).setScale(0.3).setAngle(180);
+        this.add.image(165, 475, CST.IMAGENES.BASE, 12).setAngle(90).setScale(1.3);
+        this.add.image(1770, 475, CST.IMAGENES.BASE, 12).setAngle(90).setScale(1.3);
         //this.add.image(800, 400, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
         //this.add.image(800, 400, CST.IMAGENES.ARTILLERIA).setScale(0.25).setFlipX(true);
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
 
-        await WebSocketClient.initWebSocket();
+        this.initData.jugadores.forEach((jugador) => {
+            console.log(jugador);
+            /*p.vehiculos.forEach((v, i) => {
+                const data = {
+                    ...v,
+                    nick: p.nick,
+                    jugadorLocal: this.jugadorLocal,
+                    sendToServer: p.nick === this.jugadorLocal.nick,
+                    canBeSelected: p.nick === this.jugadorLocal.nick,
+                    selected: i === 0 && p.nick === this.jugadorLocal.nick,
+                    millaLimite: this.sceneConfig.millaLimite,
+                };
+                if (v.tipo === "patruya") data.muelle = muelle;
+
+                // eslint-disable-next-line no-new
+                const ve = v.tipo === "pesquero" ? new GOPesquero(this, v, data) : new GOPatrulla(this, v, data);
+                if (data.selected) {
+                    this.cameras.main.startFollow(ve);
+                }
+                if (p.nick === this.jugadorLocal.nick) {
+                    this.jugadorLocal.vehiculos.push(<any>ve);
+                }
+            });*/
+        });
     }
 
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
-    this.combustibleRestante.setText('Combustible Restante '+this.aviontest.getCombustible())
-    this.vidarestante.setText('Vida Restante '+this.aviontest.getvida())
-    if(this.aviontest.sinNafta( ))
-        this.aviontest.destroy()
-/*  intento de clicleable
+        this.combustibleRestante.setText("Combustible Restante " + this.aviontest.getCombustible());
+        this.vidarestante.setText("Vida Restante " + this.aviontest.getvida());
+        if (this.aviontest.sinNafta()) this.aviontest.destroy();
+        /*  intento de clicleable
     this.aviontest.on('pointerdown',function daniar(){
         this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
         if (this.aviontest.getData("vida") == 0)
@@ -207,21 +233,16 @@ export class PlayScene extends Phaser.Scene {
         } 
     })
     */
-  
-        this.physics.overlap(this.aviontest, this.artilleria1, function (aviontest:Avion, artilleria) {
-            if(aviontest.getAltura() == false)
-            {
-                aviontest.bajarvida(1)
-                if(aviontest.destruir())
-                    aviontest.destroy()
-            }
-                
 
+        this.physics.overlap(this.aviontest, this.artilleria1, function (aviontest: Avion, artilleria) {
+            if (aviontest.getAltura() == false) {
+                aviontest.bajarvida(1);
+                if (aviontest.destruir()) aviontest.destroy();
+            }
         });
-        
-        this.physics.overlap(this.aviontest, this.combustible1, function (aviontest:Avion, combustible1b) {
-            aviontest.setCombustible(100)
-            
+
+        this.physics.overlap(this.aviontest, this.combustible1, function (aviontest: Avion, combustible1b) {
+            aviontest.setCombustible(100);
         });
     }
 }
