@@ -1,5 +1,6 @@
 const CONFIG = {
-    FLY_SPEED: 100,
+    FLY_SPEED: 75,
+    SPRITE_SIZE: 1,
 };
 
 export default CONFIG;
