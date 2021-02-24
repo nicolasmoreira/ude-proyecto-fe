@@ -13,6 +13,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
+    private cono: Phaser.GameObjects.Sprite;
+    private hola: { setAngularVelocity: () => void };
 
     constructor(
         scene: Phaser.Scene,
@@ -44,9 +46,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
+
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
+
         this.setCircle(200, -100, -100);
         this.semueve = false;
 
@@ -97,11 +101,16 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             return true;
         }
     }
+
     public getTieneBomba() {
         return this.tieneBomba;
     }
     public setTieneBomba(tieneBomba: boolean) {
         return (this.tieneBomba = tieneBomba);
+    }
+
+    public getRotation() {
+        return this.rotation;
     }
 
     move(x, y) {
@@ -121,73 +130,50 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
 
     preUpdate() {
-        // let direccion = {x:0,y:0 }
-        //console.log(this.barraCombustible)
         if (this.semueve == true) {
             if (this.altitudAlta == false) {
-                // this.setScale(0.3)
-                this.barraCombustible = this.barraCombustible - 0.0277;
+                this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
+                this.barraCombustible = this.barraCombustible - 0.01388;
+                this.setScale(0.3 * CONFIG.SPRITE_SIZE);
             } else {
-                //this.setScale(0.5)
-                this.barraCombustible = this.barraCombustible - 0.0555;
+                this.scene.physics.velocityFromRotation(this.rotation, 1 * CONFIG.FLY_SPEED, this.body.velocity);
+                this.barraCombustible = this.barraCombustible - 0.0277;
+                this.setScale(0.5 * CONFIG.SPRITE_SIZE);
             }
         }
 
-        /*if(this.barraCombustible==0)
-            this.destroy()*/
         if (this.cursorKeys.left.isDown) {
             this.semueve = true;
             if (this.altitudAlta == true) {
-                this.move(-1, 0);
-                this.setScale(0.5);
+                this.setAngularVelocity(-CONFIG.FLY_SPEED);
             } else {
-                this.move(-2, 0);
-                this.setScale(0.3);
+                this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
             }
-
-            this.setAngle(180);
         }
 
         if (this.cursorKeys.right.isDown) {
             this.semueve = true;
             if (this.altitudAlta == true) {
-                this.move(1, 0);
-                this.setScale(0.5);
+                this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
             } else {
-                this.setScale(0.3);
-                this.move(2, 0);
+                this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
             }
-
-            this.setAngle(0);
         }
 
         if (this.cursorKeys.up.isDown) {
             this.semueve = true;
-            if (this.altitudAlta == true) {
-                this.move(0, -1);
-                this.setScale(0.5);
-            } else {
-                this.move(0, -2);
-                this.setScale(0.3);
-            }
-
-            this.setAngle(-90);
+            this.altitudAlta = true;
         }
         if (this.cursorKeys.down.isDown) {
             this.semueve = true;
-            if (this.altitudAlta == true) {
-                this.setScale(0.5);
-                this.move(0, 1);
-            } else {
-                this.move(0, 2);
-                this.setScale(0.3);
-            }
-            this.setAngle(90);
+            this.altitudAlta = false;
+        }
+
+        if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
+            this.setAngularVelocity(0);
         }
 
         if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
-            this.altitudAlta = !this.altitudAlta;
-            console.log(this.altitudAlta);
         }
 
         this.notifyPosition();

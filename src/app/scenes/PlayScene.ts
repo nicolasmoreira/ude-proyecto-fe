@@ -6,6 +6,7 @@ import { Proyectil } from "../models/proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 
 export class PlayScene extends Phaser.Scene {
+    public initData: any;
     public localPlayer: {
         idJugador: integer;
         aviones: Avion[];
@@ -15,10 +16,10 @@ export class PlayScene extends Phaser.Scene {
     } = { idJugador: 1, aviones: [], depositoCombustible: null, depositoExplosivos: null, torreta: null };
     public artilleria1: Defensa;
     public proyectil: Proyectil;
-    public fog: Phaser.GameObjects.Rectangle;
+    private fog: Phaser.GameObjects.Rectangle;
+    private cono: Phaser.GameObjects.Sprite;
     public combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
     public vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
-    public initData: any;
     public cursorkeys: {
         left: any;
         right: any;
@@ -41,6 +42,8 @@ export class PlayScene extends Phaser.Scene {
     preload() {}
 
     async create() {
+        //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
+
         this.combustibleRestante = this.add.text(10, 10, "HOLA", { font: "32px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("red");
         this.combustibleRestante.setBackgroundColor("black");
@@ -202,8 +205,9 @@ export class PlayScene extends Phaser.Scene {
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
         //this.combustibleRestante.setText("Combustible Restante " + this.aviontest.getCombustible());
-        //this.vidarestante.setText("Vida Restante " + this.aviontest.getvida());
-        //if (this.aviontest.sinNafta()) this.aviontest.destroy();
+        //this.vidarestante.setText('Vida Restante '+this.aviontest.getvida())
+        //if(this.aviontest.sinNafta( ))
+        //  this.aviontest.destroy()
         /*  intento de clicleable
     this.aviontest.on('pointerdown',function daniar(){
         this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
@@ -220,9 +224,17 @@ export class PlayScene extends Phaser.Scene {
                 if (aviontest.destruir()) aviontest.destroy();
             }
         });
-
-        this.physics.overlap(this.aviontest, this.combustible1, function (aviontest: Avion, combustible1b) {
-            aviontest.setCombustible(100);
-        }); */
+        
+        this.physics.overlap(this.aviontest, this.combustible1, function (aviontest:Avion, combustible1b) {
+            aviontest.setCombustible(100)
+            
+        });
+        /*
+        this.cono.x=this.aviontest.x +50
+        this.cono.y=this.aviontest.y
+        let rotacionactual=this.aviontest.getRotation()
+        //console.log(rotacionactual)
+        this.cono.setRotation(rotacionactual)
+        */
     }
 }
