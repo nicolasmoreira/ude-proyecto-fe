@@ -47,7 +47,7 @@ export class LoadScene extends Phaser.Scene {
         this.loadSprites();
         this.load.spritesheet({
             key: "avion",
-            url: "aviontest.png",
+            url: "avion.png",
             frameConfig: {
                 frameWidth: 200,
                 frameHeight: 200,

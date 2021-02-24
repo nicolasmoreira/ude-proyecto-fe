@@ -1,11 +1,9 @@
 import { Componente } from "./componente";
-const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE" ;
-const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
+export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
+export const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
 export class Provision extends Componente {
     protected tipoProvision: string;
     protected cantProvision: number;
-    
-    
 
     constructor(
         scene: Phaser.Scene,

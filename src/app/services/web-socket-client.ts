@@ -41,7 +41,6 @@ export async function initWebSocket() {
             .onMessage((i, msg) => {
                 try {
                     const data = JSON.parse(msg.data);
-                    console.log(msg);
                     events[data.event].forEach((h) => h(data.data));
                 } catch (e) {
                     console.log(msg, e);
