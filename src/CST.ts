@@ -4,6 +4,7 @@ export const CST = {
         MENU: "MENU",
         PLAY: "PLAY",
         LobbyScene: "LobbyScene",
+        LateralScene: "LateralScene"
     },
 
     IMAGENES: {

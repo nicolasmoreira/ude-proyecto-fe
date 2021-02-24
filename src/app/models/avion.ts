@@ -72,6 +72,9 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         });
     }
     //set
+    public getIdComponente(){
+        return this.idComponente
+    }
     public bajarVida(x: number) {
         this.vida = this.vida - x;
     }
@@ -187,6 +190,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
             if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
             }
+        }
+        else
+        {
+            this.setAngularAcceleration(0)
+            this.scene.physics.velocityFromRotation(this.rotation,0, this.body.velocity);
         }
         this.notifyPosition();
     }
