@@ -9,10 +9,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public barraCombustible: number;
     private rangoDisparo: number;
     private enfocado: boolean;
+    private idJugador: integer;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
-    private semueve: boolean
-    
+    private semueve: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -24,12 +24,20 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         vida: integer,
         sprite: string,
         frame: number,
-        sonido: string
+        sonido: string,
+        barraCombustible: number,
+        altitudAlta: boolean,
+        tieneBomba: boolean,
+        enfocado: boolean,
+        idJugador: integer
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
-        this.altitudAlta=false;
-        this.barraCombustible=100
-        this.vida=100
+        this.altitudAlta = altitudAlta;
+        this.barraCombustible = barraCombustible;
+        this.tieneBomba = tieneBomba;
+        this.vida = vida;
+        this.enfocado = enfocado;
+        this.idJugador = idJugador;
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
@@ -40,16 +48,15 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
         this.setCircle(200, -100, -100);
-        this.semueve=false;
+        this.semueve = false;
 
-       
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
         //this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
     }
     collisionHandler(arg0: string, collisionHandler: any) {
         throw new Error("Method not implemented.");
     }
-    create(){
+    create() {
         this.scene.anims.create({
             key: "volar",
             frameRate: 4,
@@ -58,44 +65,43 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 frames: [11, 12, 13],
             }),
         });
-
-
     }
     //set
-    public bajarvida(x: number)
-    {
-        this.vida = this.vida- x;
+    public bajarvida(x: number) {
+        this.vida = this.vida - x;
     }
     public setVida(x: number) {
         this.vida = x;
     }
-    public getvida(){
-        return this.vida
-
+    public getVida() {
+        return this.vida;
     }
-    public getCombustible(){
-        return this.barraCombustible
+    public getBarraCombustible() {
+        return this.barraCombustible;
     }
-    public setCombustible(x:number){
-        this.barraCombustible=x
+    public setBarraCombustible(x: number) {
+        this.barraCombustible = x;
     }
-    public setAltitud(x:boolean)
-    {
-        this.altitudAlta=x;
+    public setAltitudAlta(altitudAlta: boolean) {
+        this.altitudAlta = altitudAlta;
     }
-    public sinNafta(){
-        if(this.barraCombustible<0)
-            return true
+    public sinNafta() {
+        if (this.barraCombustible < 0) return true;
     }
-    public getAltura(){
-        return this.altitudAlta
+    public getAltitudAlta() {
+        return this.altitudAlta;
     }
-    public destruir(){
-        if(this.vida <0  || this.vida==0)
-        {
-            this.vida=0
-            return true
+    public destruir() {
+        if (this.vida < 0 || this.vida == 0) {
+            this.vida = 0;
+            return true;
         }
+    }
+    public getTieneBomba() {
+        return this.tieneBomba;
+    }
+    public setTieneBomba(tieneBomba: boolean) {
+        return (this.tieneBomba = tieneBomba);
     }
 
     move(x, y) {
@@ -115,137 +121,105 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
 
     preUpdate() {
-        
         // let direccion = {x:0,y:0 }
         //console.log(this.barraCombustible)
-        if(this.semueve==true)
-        {
-            if(this.altitudAlta==false)
-        {
-           // this.setScale(0.3)
-           this.barraCombustible= this.barraCombustible-0.0277
-        }
-        else
-        {
-            //this.setScale(0.5)
-            this.barraCombustible= this.barraCombustible-0.0555
-            
+        if (this.semueve == true) {
+            if (this.altitudAlta == false) {
+                // this.setScale(0.3)
+                this.barraCombustible = this.barraCombustible - 0.0277;
+            } else {
+                //this.setScale(0.5)
+                this.barraCombustible = this.barraCombustible - 0.0555;
+            }
         }
 
-        }
-        
-        
         /*if(this.barraCombustible==0)
             this.destroy()*/
         if (this.cursorKeys.left.isDown) {
-            this.semueve=true
-            if(this.altitudAlta==true)
-            {
+            this.semueve = true;
+            if (this.altitudAlta == true) {
                 this.move(-1, 0);
-                this.setScale(0.5)
-            }
-            
-            
-            
-            
-            else
-            {
+                this.setScale(0.5);
+            } else {
                 this.move(-2, 0);
-                this.setScale(0.3)
+                this.setScale(0.3);
             }
-               
+
             this.setAngle(180);
         }
 
         if (this.cursorKeys.right.isDown) {
-            this.semueve=true
-            if(this.altitudAlta==true)
-            {
+            this.semueve = true;
+            if (this.altitudAlta == true) {
                 this.move(1, 0);
-                this.setScale(0.5)
+                this.setScale(0.5);
+            } else {
+                this.setScale(0.3);
+                this.move(2, 0);
             }
-                
-            else
-            {
-                this.setScale(0.3)
-                this.move(2,0)
-            }
-              
+
             this.setAngle(0);
         }
 
         if (this.cursorKeys.up.isDown) {
-            this.semueve=true
-            if(this.altitudAlta==true)
-            {
+            this.semueve = true;
+            if (this.altitudAlta == true) {
                 this.move(0, -1);
-                this.setScale(0.5)
-            }
-                
-            else
-            {   
-    
+                this.setScale(0.5);
+            } else {
                 this.move(0, -2);
-                this.setScale(0.3)
+                this.setScale(0.3);
             }
-                 
+
             this.setAngle(-90);
         }
         if (this.cursorKeys.down.isDown) {
-            this.semueve=true
-            if(this.altitudAlta==true)
-            {
-                this.setScale(0.5)
+            this.semueve = true;
+            if (this.altitudAlta == true) {
+                this.setScale(0.5);
                 this.move(0, 1);
+            } else {
+                this.move(0, 2);
+                this.setScale(0.3);
             }
-                
-            else
-               
-                {
-
-                    this.move(0, 2);
-                    this.setScale(0.3)
-                }
             this.setAngle(90);
         }
-        
-        if (this.scene.input.keyboard.checkDown(this.cursorKeys.space,600)) {
+
+        if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
             this.altitudAlta = !this.altitudAlta;
-            console.log(this.altitudAlta)
+            console.log(this.altitudAlta);
         }
 
         this.notifyPosition();
     }
 
-
-
     public updateLocalPosition = (data): void => {
-        //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
-        if (this.idComponente=== data.idComponente) {
-        this.setX(data.ubicacionX);
-        this.setY(data.ubicacionY);
-        this.setRotation(data.rotacion);
-        this.setVida(data.vida);
-        this.setCombustible(data.barraCombustible)
-        this.setAltitud(data.altitudAlta)
+        if (this.idComponente == data.idComponente) {
+            this.setX(data.ubicacionX);
+            this.setY(data.ubicacionY);
+            this.setRotation(data.rotacion);
+            this.setVida(data.vida);
+            this.setBarraCombustible(data.barraCombustible);
+            this.setAltitudAlta(data.altitudAlta);
+            this.setTieneBomba(data.tieneBomba);
         }
     };
 
     public notifyPosition(): void {
         WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_AVION, {
+            idJugador: this.idJugador,
             idComponente: this.idComponente,
-            tipoComponente: "avion",
+            tipoComponente: this.tipoComponente,
             ubicacionX: this.x,
             ubicacionY: this.y,
             rotacion: this.rotation,
             vida: this.vida,
-            sprite: "ASDADASDAD",
-            sonido: "ASDADASDAD",
+            sprite: this.sprite,
+            sonido: this.sonido,
             altitudAlta: this.altitudAlta,
             tieneBomba: false,
             barraCombustible: this.barraCombustible,
-            rangoDisparo: 100,
-            enfocado: true,
+            rangoDisparo: this.rangoDisparo,
         });
     }
 
