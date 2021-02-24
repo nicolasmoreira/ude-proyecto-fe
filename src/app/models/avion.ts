@@ -51,7 +51,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
 
-        this.setCircle(200, -100, -100);
+        this.setCircle(200, -90, -100);
         this.semueve = false;
 
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
@@ -71,7 +71,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         });
     }
     //set
-    public bajarvida(x: number) {
+    public bajarVida(x: number) {
         this.vida = this.vida - x;
     }
     public setVida(x: number) {

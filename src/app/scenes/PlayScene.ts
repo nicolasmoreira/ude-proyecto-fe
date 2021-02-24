@@ -13,7 +13,15 @@ export class PlayScene extends Phaser.Scene {
         depositoCombustible: Provision;
         depositoExplosivos: Provision;
         torreta: Defensa;
-    } = { idJugador: 1, aviones: [], depositoCombustible: null, depositoExplosivos: null, torreta: null };
+        artillerias: Defensa[];
+    } = {
+        idJugador: 1,
+        aviones: [],
+        depositoCombustible: null,
+        depositoExplosivos: null,
+        torreta: null,
+        artillerias: [],
+    };
     public artilleria1: Defensa;
     public proyectil: Proyectil;
     private fog: Phaser.GameObjects.Rectangle;
@@ -64,23 +72,6 @@ export class PlayScene extends Phaser.Scene {
             100
         );
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-
-        this.artilleria1 = new Defensa(
-            this,
-            2,
-            "artilleria",
-            1200,
-            200,
-            0,
-            10,
-            CST.IMAGENES.ARTILLERIA,
-            "JUAS",
-            "Artilleria",
-            10,
-            5,
-            this.proyectil,
-            "la artilleria de costado"
-        ).setScale(0.3);
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
 
@@ -146,7 +137,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.sonido,
                 infoDepositoCombustible.tipoProvision,
                 infoDepositoCombustible.cantProvision
-            ).setScale(0.1);
+            );
+            depositoCombustible.setScale(0.1);
             this.localPlayer.depositoCombustible = depositoCombustible;
 
             //Depositos de explosivos
@@ -169,9 +161,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.sonido,
                 infoDepositoExplosivos.tipoProvision,
                 infoDepositoExplosivos.cantProvision
-            )
-                .setDepth(10)
-                .setScale(0.38);
+            );
+            depositoExplosivos.setDepth(10).setScale(0.38);
             this.localPlayer.depositoExplosivos = depositoExplosivos;
 
             //Torretas
@@ -197,8 +188,46 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.demoraDesplazamiento,
                 this.proyectil,
                 "spriteLteral"
-            ).setScale(0.15);
+            );
+            torreta.setScale(0.15);
             this.localPlayer.torreta = torreta;
+
+            //Artillerias
+            j.artillerias.forEach((ar, i) => {
+                let infoAr = {
+                    ...ar,
+                    idJugador: j.idJugador,
+                    localPlayer: this.localPlayer,
+                    notifyServer: j.idJugador === this.localPlayer.idJugador,
+                    selectable: j.idJugador === this.localPlayer.idJugador,
+                    enfocado: i === 0 && j.idJugador === this.localPlayer.idJugador,
+                };
+                let artilleria = new Defensa(
+                    this,
+                    infoAr.idComponente,
+                    infoAr.tipoComponente,
+                    infoAr.ubicacionX,
+                    infoAr.ubicacionY,
+                    infoAr.rotacion,
+                    infoAr.vida,
+                    infoAr.sprite,
+                    infoAr.sonido,
+                    infoAr.tipoDefensa,
+                    infoAr.rangoDisparo,
+                    infoAr.demoraDesplazamiento,
+                    this.proyectil,
+                    "spriteLteral"
+                );
+
+                artilleria.setScale(0.3);
+
+                if (infoAr.enfocado) {
+                    //this.cameras.main.startFollow(avion);
+                }
+                if (j.idJugador === this.localPlayer.idJugador) {
+                    this.localPlayer.artillerias.push(<Defensa>artilleria);
+                }
+            });
         });
     }
 
