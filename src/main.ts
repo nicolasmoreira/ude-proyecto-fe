@@ -30,4 +30,5 @@ export class Juego extends Phaser.Game {
 
 window.onload = () => {
     var game = new Juego(config);
+    
 };
