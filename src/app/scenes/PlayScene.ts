@@ -18,6 +18,7 @@ export class PlayScene extends Phaser.Scene {
     public torreta2: Defensa;
     public proyectil: Proyectil;
     private fog: Phaser.GameObjects.Rectangle;
+    private cono: Phaser.GameObjects.Sprite;
     public combustibleRestante: Phaser.GameObjects.Text;//deberia ir es lateral
     public vidarestante:Phaser.GameObjects.Text //deberia ir en lateral
     public cursorkeys: {
@@ -38,6 +39,8 @@ export class PlayScene extends Phaser.Scene {
     preload() {}
 
     async create() {
+        //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
+       
        this.combustibleRestante = this.add.text(10, 10, 'HOLA', { font: '32px Courier'}).setDepth(10);
         this.combustibleRestante.setFill('red')
         this.combustibleRestante.setBackgroundColor('black')
@@ -194,6 +197,8 @@ export class PlayScene extends Phaser.Scene {
 
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
+
+        
     this.combustibleRestante.setText('Combustible Restante '+this.aviontest.getCombustible())
     this.vidarestante.setText('Vida Restante '+this.aviontest.getvida())
     if(this.aviontest.sinNafta( ))
@@ -223,5 +228,14 @@ export class PlayScene extends Phaser.Scene {
             aviontest.setCombustible(100)
             
         });
+        /*
+        this.cono.x=this.aviontest.x +50
+        this.cono.y=this.aviontest.y
+        let rotacionactual=this.aviontest.getRotation()
+        //console.log(rotacionactual)
+        this.cono.setRotation(rotacionactual)
+        */
+
     }
+
 }

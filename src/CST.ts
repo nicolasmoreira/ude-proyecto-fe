@@ -17,7 +17,8 @@ export const CST = {
         COMBUSTIBLE: "combustible.png",
         EXPLOSIVO: "explosivo.png",
         TORRETA: "torreta.png",
-        TITULO_LOBBY: "lobby.png"
+        TITULO_LOBBY: "lobby.png",
+        CONO: "cono.png"
     },
 
     AUDIO: {

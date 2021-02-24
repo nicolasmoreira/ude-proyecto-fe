@@ -12,6 +12,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean
+    private cono:Phaser.GameObjects.Sprite
+    private hola: { setAngularVelocity: () => void; };
     
 
     constructor(
@@ -36,10 +38,12 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
+    
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
         this.setCircle(200, -100, -100);
+
         this.semueve=false;
 
        
@@ -97,7 +101,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             return true
         }
     }
-
+    public getRotation(){
+        return this.rotation
+    }
+    
     move(x, y) {
         if (Math.abs(x) > 0) {
             //se mueve verticalmente
@@ -113,6 +120,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
         this.setVelocity(x * CONFIG.FLY_SPEED, y * CONFIG.FLY_SPEED);
     }
+    
+    
 
     preUpdate() {
         
@@ -141,6 +150,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             this.semueve=true
             if(this.altitudAlta==true)
             {
+                //this.setVelocityX(-CONFIG.FLY_SPEED)
+                
+               // this.scene.physics.velocityFromRotation(this.rotation,100,this.body.velocity)
+                
                 this.move(-1, 0);
                 this.setScale(0.5)
             }
@@ -162,6 +175,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             if(this.altitudAlta==true)
             {
                 this.move(1, 0);
+               //this.setVelocityX(CONFIG.FLY_SPEED)
                 this.setScale(0.5)
             }
                 
@@ -178,6 +192,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             this.semueve=true
             if(this.altitudAlta==true)
             {
+                //this.setVelocityY(-CONFIG.FLY_SPEED)
                 this.move(0, -1);
                 this.setScale(0.5)
             }
@@ -195,6 +210,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             this.semueve=true
             if(this.altitudAlta==true)
             {
+               // this.setVelocityY(CONFIG.FLY_SPEED)
                 this.setScale(0.5)
                 this.move(0, 1);
             }
@@ -207,6 +223,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                     this.setScale(0.3)
                 }
             this.setAngle(90);
+        }
+
+        if(this.cursorKeys.left.isDown && this.cursorKeys.up.isDown)
+        {
+
         }
         
         if (this.scene.input.keyboard.checkDown(this.cursorKeys.space,600)) {
