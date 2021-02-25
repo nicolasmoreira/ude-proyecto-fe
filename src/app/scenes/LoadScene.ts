@@ -77,6 +77,7 @@ export class LoadScene extends Phaser.Scene {
     }
 
     create() {
-        this.scene.start(CST.SCENES.MENU);
+        //this.scene.start(CST.SCENES.MENU);
+        this.scene.start(CST.SCENES.MENU)
     }
 }

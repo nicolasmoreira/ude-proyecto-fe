@@ -2,6 +2,7 @@ import CONFIG from "../common/config";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
+import { Game } from "phaser";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
@@ -14,7 +15,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
     private cono: Phaser.GameObjects.Sprite;
-    private hola: { setAngularVelocity: () => void };
+
 
     constructor(
         scene: Phaser.Scene,
@@ -39,6 +40,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.tieneBomba = tieneBomba;
         this.vida = vida;
         this.enfocado = enfocado;
+        this.idComponente = idComponente
         this.idJugador = idJugador;
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
@@ -71,6 +73,9 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         });
     }
     //set
+    public getIdComponente(){
+        return this.idComponente
+    }
     public bajarVida(x: number) {
         this.vida = this.vida - x;
     }
@@ -113,6 +118,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         return this.rotation;
     }
 
+
     move(x, y) {
         if (Math.abs(x) > 0) {
             //se mueve verticalmente
@@ -142,46 +148,61 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             }
         }
 
-        if (this.cursorKeys.left.isDown) {
-            this.semueve = true;
-            if (this.altitudAlta == true) {
-                this.setAngularVelocity(-CONFIG.FLY_SPEED);
-            } else {
-                this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
+        this.on('pointerdown',function seleccionar(){
+            CONFIG.avionEnfocado=this.idComponente
+        })
+
+        
+       
+        if(CONFIG.avionEnfocado==this.idComponente)
+        {
+
+            
+            if (this.cursorKeys.left.isDown) {
+                this.semueve = true;
+                if (this.altitudAlta == true) {
+                    this.setAngularVelocity(-CONFIG.FLY_SPEED);
+                } else {
+                    this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
+                }
+            }
+
+            if (this.cursorKeys.right.isDown) {
+                this.semueve = true;
+                if (this.altitudAlta == true) {
+                    this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
+                } else {
+                    this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
+                }
+            }
+
+            if (this.cursorKeys.up.isDown) {
+                this.semueve = true;
+                this.altitudAlta = true;
+            }
+            if (this.cursorKeys.down.isDown) {
+                this.semueve = true;
+                this.altitudAlta = false;
+            }
+
+            if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
+                this.setAngularVelocity(0);
+            }
+
+            if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
             }
         }
-
-        if (this.cursorKeys.right.isDown) {
-            this.semueve = true;
-            if (this.altitudAlta == true) {
-                this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
-            } else {
-                this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
-            }
+        else
+        {
+            this.setAngularAcceleration(0)
+            this.scene.physics.velocityFromRotation(this.rotation,0, this.body.velocity);
         }
-
-        if (this.cursorKeys.up.isDown) {
-            this.semueve = true;
-            this.altitudAlta = true;
-        }
-        if (this.cursorKeys.down.isDown) {
-            this.semueve = true;
-            this.altitudAlta = false;
-        }
-
-        if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
-            this.setAngularVelocity(0);
-        }
-
-        if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
-        }
-
         this.notifyPosition();
     }
 
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
-            console.log("tro");
+            //console.log("tro");
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setRotation(data.rotacion);
@@ -208,6 +229,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             barraCombustible: this.barraCombustible,
             rangoDisparo: this.rangoDisparo,
         });
+
+        
     }
 
     public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {

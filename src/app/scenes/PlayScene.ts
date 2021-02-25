@@ -1,4 +1,5 @@
 import { CST } from "../../CST";
+import CONFIG from "../common/config";
 import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
@@ -28,6 +29,7 @@ export class PlayScene extends Phaser.Scene {
     private cono: Phaser.GameObjects.Sprite;
     public combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
     public vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
+    public avionActual: Avion
     public cursorkeys: {
         left: any;
         right: any;
@@ -51,11 +53,11 @@ export class PlayScene extends Phaser.Scene {
 
     async create() {
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
-
-        this.combustibleRestante = this.add.text(10, 10, "HOLA", { font: "32px Courier" }).setDepth(10);
+        //this.scene.run('LateralScene')
+        this.combustibleRestante = this.add.text(10, 10, "Combustible", { font: "16px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("red");
         this.combustibleRestante.setBackgroundColor("black");
-        this.vidarestante = this.add.text(10, 50, "HOLA", { font: "32px Courier" }).setDepth(10);
+        this.vidarestante = this.add.text(10, 50, "Vida", { font: "16px Courier" }).setDepth(10);
         this.vidarestante.setFill("red");
         this.vidarestante.setBackgroundColor("black");
         this.proyectil = new Proyectil(
@@ -233,8 +235,17 @@ export class PlayScene extends Phaser.Scene {
 
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
-        //this.combustibleRestante.setText("Combustible Restante " + this.aviontest.getCombustible());
-        //this.vidarestante.setText('Vida Restante '+this.aviontest.getvida())
+        let seleccionado = CONFIG.avionEnfocado
+        if(seleccionado != -1){
+
+            this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
+            console.log(this.avionActual.getBarraCombustible())
+            this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
+            this.vidarestante.setText('Vida Restante '+this.avionActual.getVida())
+        }
+        
+       // 
+        
         //if(this.aviontest.sinNafta( ))
         //  this.aviontest.destroy()
         /*  intento de clicleable
