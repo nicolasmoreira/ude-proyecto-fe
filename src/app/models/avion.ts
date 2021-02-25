@@ -206,7 +206,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             {
                 if(this.enfocado==false && this.semueve)
                 {
-                    this.setAngularVelocity(90)
+                    this.setAngularVelocity(45)
                     this.scene.physics.velocityFromRotation(this.rotation,20, this.body.velocity);
     
                 }
