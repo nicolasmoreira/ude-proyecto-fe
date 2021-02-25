@@ -54,18 +54,18 @@ export class Defensa extends Componente implements Synchronizable {
     public notifyPosition(): void {
         //if(this.tipoDefensa==)
         WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA,{
-            idComponente: 1,
-            tipoComponente: "Defensa", //Para otro vamos a usar el if del principio si lo necesito
+            idComponente: this.idComponente,
+            tipoComponente: this.tipoComponente,
             ubicacionX: this.x,
             ubicacionY: this.y,
             rotacion: this.rotation,
-            vida: 100,
-            sprite: "ASDADASDAD",
-            sonido: "ASDADASDAD",
-            tipoDefensa: "Torreta", //Para artilleria vamos a usar el if del principio si lo necesito
-            rangoDisparo: 2,
-            demoraDesplazamiento: 5,
-            municion: "Proyectil",
+            vida: this.vida,
+            sprite: this.sprite,
+            sonido: this.sonido,
+            tipoDefensa: this.tipoDefensa,
+            rangoDisparo: this.rangoDisparo,
+            demoraDesplazamiento: this.demoraDesplazamiento,
+            municion: this.municion,
             spriteLateral: "ASDADASDAD"
         });
     }

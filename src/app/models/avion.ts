@@ -225,7 +225,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             sprite: this.sprite,
             sonido: this.sonido,
             altitudAlta: this.altitudAlta,
-            tieneBomba: this.tieneBomba, //false
+            tieneBomba: this.tieneBomba,
             barraCombustible: this.barraCombustible,
             rangoDisparo: this.rangoDisparo,
         });

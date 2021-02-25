@@ -45,8 +45,8 @@ export class Proyectil extends Componente /*implements Synchronizable*/ {
             ubicacionY: this.y,
             rotacion: this.rotation,
             vida: this.vida,
-            sprite: "ASDADASDAD",
-            sonido: "ASDADASDAD",
+            sprite: this.sprite,
+            sonido: this.sonido,
             tipoProyectil: this.tipoProyectil,
             cantidad: this.cantidad
         });
