@@ -6,8 +6,10 @@ let ws: any = null;
 let events: Set<any>;
 let retry: boolean = true;
 
-const initListeners = () => {
-    events = Object.values(GAME_EVENTS).reduce((pa: any, ca: any) => {
+const initListeners = () => 
+{
+    events = Object.values(GAME_EVENTS).reduce((pa: any, ca: any) => 
+    {
         pa[ca] = new Set();
         return pa;
     }, {});
@@ -15,52 +17,71 @@ const initListeners = () => {
 
 initListeners();
 
-export const addObjecthandler = (event, handler) => {
+
+export const addObjecthandler = (event, handler) => 
+{
     events[event].add(handler);
 };
 
-export async function initWebSocket() {
-    retry = true;
-    return new Promise((resolve) => {
-        ws = new WebsocketBuilder(environment.WS_BASE_URL);
 
+export async function initWebSocket() 
+{
+    retry = true;
+    return new Promise((resolve) => 
+    {
+        ws = new WebsocketBuilder(environment.WS_BASE_URL);
         ws = new WebsocketBuilder(environment.WS_BASE_URL)
-            .onOpen((i, ev) => {
+            .onOpen((i, ev) => 
+            {
                 console.log("WebSocket is connected");
                 resolve(true);
             })
-            .onClose((i, ev) => {
+            .onClose((i, ev) =>
+            {
                 console.log("WebSocket failed to connect!");
-                if (retry) {
+                if (retry) 
+                {
                     resolve(initWebSocket());
                 }
             })
-            .onError((i, ev) => {
+            .onError((i, ev) =>
+            {
                 console.log("error");
             })
-            .onMessage((i, msg) => {
-                try {
+            .onMessage((i, msg) =>
+            {
+                try 
+                {
                     const data = JSON.parse(msg.data);
                     events[data.event].forEach((h) => h(data.data));
-                } catch (e) {
+                } 
+                catch (e) 
+                {
                     console.log(msg, e);
                 }
             })
-            .onRetry((i, ev) => {
+            .onRetry((i, ev) => 
+            {
                 console.log("retry");
             })
             .build();
     });
 }
 
-export const disconnectWs = () => {
+
+export const disconnectWs = () =>
+{
     retry = false;
     ws.close();
 };
 
-export const notifyServer = (event: GAME_EVENTS, data: any) => {
-    ws.send(
-        JSON.stringify({
+
+export const notifyServer = (event: GAME_EVENTS, data: any) =>
+{
+    ws.send
+    (
+        JSON.stringify
+        ({
             event: event,
             data: data,
         })

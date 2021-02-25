@@ -6,31 +6,39 @@ import { LobbyScene } from "./app/scenes/LobbyScene";
 import LateralScene from "./app/scenes/LateralScene";
 
 
-const config: Phaser.Types.Core.GameConfig = {
+const config: Phaser.Types.Core.GameConfig = 
+{
     title: "Juego de Aviones",
     width: 1024,
     height: 768,
     parent: "game",
     scene: [LoadScene, MenuScene, LobbyScene, PlayScene,LateralScene],
     backgroundColor: "0xF4CCA1",
-    physics: {
+    physics: 
+    {
         default: "arcade",
-        arcade: {
+        arcade: 
+        {
             debug: true,
         },
     },
-    render: {
+    render: 
+    {
         pixelArt: true,
     },
 };
 
-export class Juego extends Phaser.Game {
-    constructor(config: Phaser.Types.Core.GameConfig) {
+
+export class Juego extends Phaser.Game
+{
+    constructor(config: Phaser.Types.Core.GameConfig)
+    {
         super(config);
     }
 }
 
-window.onload = () => {
+
+window.onload = () => 
+{
     var game = new Juego(config);
-    
 };

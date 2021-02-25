@@ -3,10 +3,12 @@ import { Proyectil } from "./proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import CONFIG from "../common/config";
+
 const TIPO_DEFENSA_TORRETA = "TORRETA";
 const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
 
-export class Defensa extends Componente implements Synchronizable {
+export class Defensa extends Componente implements Synchronizable
+{
     protected tipoDefensa: string;
     protected rangoDisparo: number;
     protected demoraDesplazamiento: number;
@@ -15,7 +17,8 @@ export class Defensa extends Componente implements Synchronizable {
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
 
-    constructor(
+    constructor
+    (
         scene: Phaser.Scene,
         idComponente: integer,
         tipoComponente: string,
@@ -30,7 +33,8 @@ export class Defensa extends Componente implements Synchronizable {
         demoraDesplazamiento: number,
         municion: Proyectil,
         spriteLateral: string
-    ) {
+    )
+    {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoDefensa = tipoDefensa;
         this.rangoDisparo = rangoDisparo;
@@ -43,7 +47,9 @@ export class Defensa extends Componente implements Synchronizable {
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
 
-    public updateLocalPosition = (data): void => {
+
+    public updateLocalPosition = (data): void =>
+    {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
         this.setX(data.ubicacionX);
         this.setY(data.ubicacionY);
@@ -51,9 +57,12 @@ export class Defensa extends Componente implements Synchronizable {
         //}
     };
 
-    public notifyPosition(): void {
+
+    public notifyPosition(): void 
+    {
         //if(this.tipoDefensa==)
-        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA,{
+        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA,
+        {
             idComponente: this.idComponente,
             tipoComponente: this.tipoComponente,
             ubicacionX: this.x,
@@ -70,8 +79,11 @@ export class Defensa extends Componente implements Synchronizable {
         });
     }
 
-    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {
-        if (bodyA.GameObject && bodyB.GameObject) {
+
+    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void 
+    {
+        if (bodyA.GameObject && bodyB.GameObject)
+        {
             this.scene.matter.world.removeListener("colision", this.handleCollision);
         }
     }

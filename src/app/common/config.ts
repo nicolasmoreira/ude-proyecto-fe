@@ -6,6 +6,5 @@ var CONFIG = {
     avionEnfocado: -1,
 };
 
-    
 
 export default CONFIG;
