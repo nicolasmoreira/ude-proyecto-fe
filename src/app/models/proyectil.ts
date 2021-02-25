@@ -28,56 +28,6 @@ export class Proyectil extends Componente /*implements Synchronizable*/ {
         this.cantidad = cantidad;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
-    /*
-    move(x, y) {
-        if (Math.abs(x) > 0) {
-            //se mueve verticalmente
-            this.anims.play("volar", true);
-        } //se mueve horizontalmente
-        else {
-            if (Math.abs(y) > 0) {
-                this.anims.play("volar", true);
-            } else {
-                this.anims.stop();
-            }
-        }
-        this.setVelocity(x * CONFIG.FLY_SPEED, y * CONFIG.FLY_SPEED);
-    }
-
-    preUpdate() {
-        // let direccion = {x:0,y:0 }
-        if (this.cursorKeys.left.isDown) {
-            //if(this.alto=true)
-            this.move(-1, 0);
-            this.setAngle(180);
-        }
-
-        if (this.cursorKeys.right.isDown) {
-            /* if(this.alto==true)
-            {
-                this.move(2,0)
-            }*/ /*
-            this.move(1, 0);
-            this.setAngle(0);
-        }
-
-        if (this.cursorKeys.up.isDown) {
-            this.move(0, -1);
-            this.setAngle(-90);
-        }
-
-        if (this.cursorKeys.down.isDown) {
-            this.move(0, 1);
-            this.setAngle(90);
-        }
-
-        if (this.cursorKeys.space.isDown) {
-            this.alto = this.alto!;
-        }
-
-        this.notifyPosition();
-    }
-    */
 
     public updateLocalPosition = (data): void => {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
@@ -89,17 +39,23 @@ export class Proyectil extends Componente /*implements Synchronizable*/ {
 
     public notifyPosition(): void {
         WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA,{
-            idComponente: 1,
-            tipoComponente: "Proyectil",
+            idComponente: this.idComponente,
+            tipoComponente: this.tipoComponente,
             ubicacionX: this.x,
             ubicacionY: this.y,
             rotacion: this.rotation,
-            vida: 100,
+            vida: this.vida,
             sprite: "ASDADASDAD",
             sonido: "ASDADASDAD",
-            tipoProyectil: "Bomba",
-            cantidad: 5
+            tipoProyectil: this.tipoProyectil,
+            cantidad: this.cantidad
         });
+    }
+
+    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {
+        if (bodyA.GameObject && bodyB.GameObject) {
+            this.scene.matter.world.removeListener("colision", this.handleCollision);
+        }
     }
     
 }

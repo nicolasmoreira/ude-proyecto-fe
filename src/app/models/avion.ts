@@ -225,12 +225,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             sprite: this.sprite,
             sonido: this.sonido,
             altitudAlta: this.altitudAlta,
-            tieneBomba: false,
+            tieneBomba: this.tieneBomba, //false
             barraCombustible: this.barraCombustible,
             rangoDisparo: this.rangoDisparo,
         });
-
-        
     }
 
     public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {

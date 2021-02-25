@@ -29,6 +29,7 @@ export class PlayScene extends Phaser.Scene {
     private cono: Phaser.GameObjects.Sprite;
     public combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
     public vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
+    public TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
     public avionActual: Avion
     public cursorkeys: {
         left: any;
@@ -52,6 +53,7 @@ export class PlayScene extends Phaser.Scene {
     preload() {}
 
     async create() {
+        this.physics.world.setBoundsCollision()
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
         //this.scene.run('LateralScene')
         this.combustibleRestante = this.add.text(10, 10, "Combustible", { font: "16px Courier" }).setDepth(10);
@@ -60,6 +62,9 @@ export class PlayScene extends Phaser.Scene {
         this.vidarestante = this.add.text(10, 50, "Vida", { font: "16px Courier" }).setDepth(10);
         this.vidarestante.setFill("red");
         this.vidarestante.setBackgroundColor("black");
+        this.TieneBombaAvion = this.add.text(10, 90, "Tiene bomba", { font: "16px Courier" }).setDepth(10);
+        this.TieneBombaAvion.setFill("red");
+        this.TieneBombaAvion.setBackgroundColor("black");
         this.proyectil = new Proyectil(
             this,
             5,
@@ -232,18 +237,32 @@ export class PlayScene extends Phaser.Scene {
             });
         });
     }
+    
 
     update(time: number, delta: number) {
         //delta 16.666 a 60fps
         let seleccionado = CONFIG.avionEnfocado
         if(seleccionado != -1){
-
             this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
-            console.log(this.avionActual.getBarraCombustible())
+            //console.log(this.avionActual.getBarraCombustible())
             this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
             this.vidarestante.setText('Vida Restante '+this.avionActual.getVida())
+            console.log(this.avionActual.getTieneBomba())
+            console.log(this.avionActual.getIdComponente())
+            this.TieneBombaAvion.setText('Tiene bomba: ' + this.avionActual.getTieneBomba())
+            
+            this.physics.overlap(this.avionActual,this.localPlayer.depositoCombustible, 
+                function (avionActual:Avion, depositoCombustible) {
+                avionActual.setBarraCombustible(100);
+            });
+
+            this.physics.overlap(this.avionActual,this.localPlayer.depositoExplosivos, 
+                function (avionActual:Avion, depositoExplosivos) {
+                avionActual.setTieneBomba(true)
+                
+            });
         }
-        
+    }
        // 
         
         //if(this.aviontest.sinNafta( ))
@@ -265,10 +284,6 @@ export class PlayScene extends Phaser.Scene {
             }
         });
         
-        this.physics.overlap(this.aviontest, this.combustible1, function (aviontest:Avion, combustible1b) {
-            aviontest.setCombustible(100)
-            
-        });
         /*
         this.cono.x=this.aviontest.x +50
         this.cono.y=this.aviontest.y
@@ -276,5 +291,4 @@ export class PlayScene extends Phaser.Scene {
         //console.log(rotacionactual)
         this.cono.setRotation(rotacionactual)
         */
-    }
 }
