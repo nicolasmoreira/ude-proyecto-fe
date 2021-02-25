@@ -62,6 +62,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         throw new Error("Method not implemented.");
     }
     create() {
+        /*
         this.scene.anims.create({
             key: "volar",
             frameRate: 4,
@@ -69,7 +70,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             frames: this.scene.anims.generateFrameNumbers("avion", {
                 frames: [11, 12, 13],
             }),
-        });
+        });*/
     }
     //set
     public getIdComponente(){
@@ -98,6 +99,12 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
     public getAltitudAlta() {
         return this.altitudAlta;
+    }
+    public getEnfocado() {
+        return this.enfocado
+    }
+    public setEnfocado(x:boolean){
+        this.enfocado=x
     }
     public destruir() {
         if (this.vida < 0 || this.vida == 0) {
@@ -134,70 +141,90 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
 
     preUpdate() {
-        if (this.semueve == true) {
-            if (this.altitudAlta == false) {
-                this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
-                this.barraCombustible = this.barraCombustible - 0.01388;
-                this.setScale(0.3 * CONFIG.SPRITE_SIZE);
-            } else {
-                this.scene.physics.velocityFromRotation(this.rotation, 1 * CONFIG.FLY_SPEED, this.body.velocity);
-                this.barraCombustible = this.barraCombustible - 0.0277;
-                this.setScale(0.5 * CONFIG.SPRITE_SIZE);
-            }
-        }
 
-        this.on('pointerdown',function seleccionar(){
-            CONFIG.avionEnfocado=this.idComponente
-        })
-
-        
-       
-        if(CONFIG.avionEnfocado==this.idComponente)
+        if(this.vida>0 && this.barraCombustible>0)
         {
-
-            
-            if (this.cursorKeys.left.isDown) {
-                this.semueve = true;
-                if (this.altitudAlta == true) {
-                    this.setAngularVelocity(-CONFIG.FLY_SPEED);
+            if (this.semueve == true) {
+                if (this.altitudAlta == false) {
+                    this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
+                    this.barraCombustible = this.barraCombustible - 0.01388;
+                    this.setScale(0.3 * CONFIG.SPRITE_SIZE);
                 } else {
-                    this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
+                    this.scene.physics.velocityFromRotation(this.rotation, 1 * CONFIG.FLY_SPEED, this.body.velocity);
+                    this.barraCombustible = this.barraCombustible - 0.0277;
+                    this.setScale(0.5 * CONFIG.SPRITE_SIZE);
                 }
             }
-
-            if (this.cursorKeys.right.isDown) {
-                this.semueve = true;
-                if (this.altitudAlta == true) {
-                    this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
-                } else {
-                    this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
+    
+            this.on('pointerdown',function seleccionar(){
+                CONFIG.avionEnfocado=this.idComponente
+            })
+    
+           
+            if(CONFIG.avionEnfocado==this.idComponente)
+            {
+    
+                
+                if (this.cursorKeys.left.isDown) {
+                    this.semueve = true;
+                    if (this.altitudAlta == true) {
+                        this.setAngularVelocity(-CONFIG.FLY_SPEED);
+                    } else {
+                        this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
+                    }
                 }
-            }
+    
+                if (this.cursorKeys.right.isDown) {
+                    this.semueve = true;
+                    if (this.altitudAlta == true) {
+                        this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
+                    } else {
+                        this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
+                    }
+                }
+    
+                if (this.cursorKeys.up.isDown) {
+                    this.semueve = true;
+                    this.altitudAlta = true;
+                }
+                if (this.cursorKeys.down.isDown) {
+                    this.semueve = true;
+                    this.altitudAlta = false;
+                }
+    
+                if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
+                    this.setAngularVelocity(0);
+                }
+    
+                if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
+                }
 
-            if (this.cursorKeys.up.isDown) {
-                this.semueve = true;
-                this.altitudAlta = true;
-            }
-            if (this.cursorKeys.down.isDown) {
-                this.semueve = true;
-                this.altitudAlta = false;
-            }
+                 
 
-            if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
-                this.setAngularVelocity(0);
             }
+            else
+            {
+                if(this.enfocado==false && this.semueve)
+                {
+                    this.setAngularVelocity(90)
+                    this.scene.physics.velocityFromRotation(this.rotation,20, this.body.velocity);
+    
+                }
+                
+            }
+            this.notifyPosition();
 
-            if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
-            }
         }
         else
-        {
-            this.setAngularAcceleration(0)
-            this.scene.physics.velocityFromRotation(this.rotation,0, this.body.velocity);
+        {   
+            this.sinNafta()
+            this.destroy()
+
         }
-        this.notifyPosition();
+        
     }
 
+    
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
             //console.log("tro");

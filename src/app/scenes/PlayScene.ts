@@ -244,12 +244,21 @@ export class PlayScene extends Phaser.Scene {
         let seleccionado = CONFIG.avionEnfocado
         if(seleccionado != -1){
             this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
-            //console.log(this.avionActual.getBarraCombustible())
+            this.avionActual.setEnfocado(true)
+            this.localPlayer.aviones.forEach(
+                (av)=>{
+                        if(av.getIdComponente() != seleccionado)
+                        {
+                            av.setEnfocado(false)
+
+                        }
+
+                    })
             this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
             this.vidarestante.setText('Vida Restante '+this.avionActual.getVida())
-            console.log(this.avionActual.getTieneBomba())
-            console.log(this.avionActual.getIdComponente())
             this.TieneBombaAvion.setText('Tiene bomba: ' + this.avionActual.getTieneBomba())
+            
+
             
             this.physics.overlap(this.avionActual,this.localPlayer.depositoCombustible, 
                 function (avionActual:Avion, depositoCombustible) {
@@ -262,11 +271,12 @@ export class PlayScene extends Phaser.Scene {
                 
             });
         }
+        this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
+        
     }
        // 
         
-        //if(this.aviontest.sinNafta( ))
-        //  this.aviontest.destroy()
+      
         /*  intento de clicleable
     this.aviontest.on('pointerdown',function daniar(){
         this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
