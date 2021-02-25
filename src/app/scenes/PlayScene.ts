@@ -145,7 +145,7 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.tipoProvision,
                 infoDepositoCombustible.cantProvision
             );
-            depositoCombustible.setScale(0.1);
+            depositoCombustible.setScale(0.9);
             this.localPlayer.depositoCombustible = depositoCombustible;
 
             //Depositos de explosivos

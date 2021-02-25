@@ -16,7 +16,6 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private semueve: boolean;
     private cono: Phaser.GameObjects.Sprite;
 
-
     constructor(
         scene: Phaser.Scene,
         idComponente: integer,
@@ -117,7 +116,6 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public getRotation() {
         return this.rotation;
     }
-
 
     move(x, y) {
         if (Math.abs(x) > 0) {
