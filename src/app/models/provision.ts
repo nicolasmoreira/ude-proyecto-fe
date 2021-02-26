@@ -1,11 +1,14 @@
 import { Componente } from "./componente";
+
 export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
 export const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
-export class Provision extends Componente {
+export class Provision extends Componente
+{
     protected tipoProvision: string;
     protected cantProvision: number;
 
-    constructor(
+    constructor
+    (
         scene: Phaser.Scene,
         idComponente: integer,
         tipoComponente: string,
@@ -18,7 +21,8 @@ export class Provision extends Componente {
         tipoProvision: string,
         cantProvision: number,
         frame?: number
-    ) {
+    )
+    {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoProvision = tipoProvision;
         this.cantProvision = cantProvision;

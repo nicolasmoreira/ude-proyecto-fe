@@ -1,5 +1,7 @@
-export const CST = {
-    SCENES: {
+export const CST = 
+{
+    SCENES: 
+    {
         LOAD: "LOAD",
         MENU: "MENU",
         PLAY: "PLAY",
@@ -7,7 +9,8 @@ export const CST = {
         LateralScene: "LateralScene"
     },
 
-    IMAGENES: {
+    IMAGENES:
+    {
         FONDO: "cielo.png",
         PLAY: "jugar.png",
         TITULO: "titulo.png",
@@ -22,11 +25,13 @@ export const CST = {
         CONO: "cono.png"
     },
 
-    AUDIO: {
+    AUDIO: 
+    {
         TITLE: "doom-version.mp3",
     },
 
-    SPRITES: {
+    SPRITES: 
+    {
         AVIONTEST: "aviontest.png",
     },
 };

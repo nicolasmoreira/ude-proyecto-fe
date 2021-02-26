@@ -1,13 +1,19 @@
 import { CST } from "./../../CST";
-export class MenuScene extends Phaser.Scene {
-    constructor() {
-        super({
+export class MenuScene extends Phaser.Scene
+{
+    constructor()
+    {
+        super
+        ({
             key: CST.SCENES.MENU,
         });
     }
+
     init(data: any) {}
 
-    create() {
+
+    create()
+    {
         this.add.image(this.game.renderer.width / 2, this.game.renderer.height * 0.2, CST.IMAGENES.TITULO).setDepth(1);
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
         let playButton = this.add
@@ -35,8 +41,8 @@ export class MenuScene extends Phaser.Scene {
                  })
         */
         playButton.setInteractive();
-
-        playButton.on("pointerover", () => {
+        playButton.on("pointerover", () => 
+        {
             avion.setVisible(true);
             avion.x = playButton.x - 175;
             avion.y = playButton.y;
@@ -48,11 +54,14 @@ export class MenuScene extends Phaser.Scene {
            */
         });
 
-        playButton.on("pointerout", () => {
+        playButton.on("pointerout", () => 
+        {
             avion.setVisible(false);
             avion.x = avion.x - 175;
         });
-        playButton.on("pointerup", () => {
+        
+        playButton.on("pointerup", () => 
+        {
             this.scene.start(CST.SCENES.LobbyScene);
             this.sound.stopAll();
         });
