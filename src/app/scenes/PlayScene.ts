@@ -1,3 +1,4 @@
+import { join } from "path";
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
 import { Avion } from "../models/avion";
@@ -82,7 +83,9 @@ export class PlayScene extends Phaser.Scene
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => 
         {
+            //intentar crear el objeto jugador 1 y jugador 2
             //Aviones
+        
             j.aviones.forEach((a, i) => 
             {
                 let info = 
@@ -123,6 +126,7 @@ export class PlayScene extends Phaser.Scene
                 if (j.idJugador === this.localPlayer.idJugador)
                 {
                     this.localPlayer.aviones.push(<Avion>avion);
+            
                 }
             });
 
@@ -255,37 +259,54 @@ export class PlayScene extends Phaser.Scene
 
     update(time: number, delta: number)
     {
+        //if(this.localPlayer.idJugador==)
         //delta 16.666 a 60fps
         let seleccionado = CONFIG.avionEnfocado
-        if(seleccionado != -1)
+        if(CONFIG.avionEnfocado!=-1)
         {
             this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
-            this.avionActual.setEnfocado(true)
-            this.localPlayer.aviones.forEach
+        //console.log(this.avionActual.getIdJugador())
+        //console.log("--------")
+        //console.log(this.localPlayer.idJugador)
+        if(this.avionActual!=null && this.avionActual.getIdJugador()==this.localPlayer.idJugador)
+        {
+
+                this.avionActual.setEnfocado(true)
+                this.localPlayer.aviones.forEach
             (
-                (av)=>
+            (av)=>
+            {
+                if(av.getIdComponente() != seleccionado)
                 {
-                    if(av.getIdComponente() != seleccionado)
-                    {
-                        av.setEnfocado(false)
-                    }
+                    av.setEnfocado(false)
                 }
-            )
+            }
+         )
             this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
             this.vidarestante.setText('Vida Restante '+this.avionActual.getVida())
             this.TieneBombaAvion.setText('Tiene bomba: ' + this.avionActual.getTieneBomba())    
             this.physics.overlap(this.avionActual,this.localPlayer.depositoCombustible, 
-                function (avionActual:Avion, depositoCombustible)
+                function (avionActual:Avion, depositoCombustible:Provision)
                 {
-                    avionActual.setBarraCombustible(100);
+                    avionActual.setBarraCombustible(depositoCombustible.getCantidadProvidion());
                 });
-            this.physics.overlap(this.avionActual,this.localPlayer.depositoExplosivos, 
+                    this.physics.overlap(this.avionActual,this.localPlayer.depositoExplosivos, 
                 function (avionActual:Avion, depositoExplosivos) 
                 {
                     avionActual.setTieneBomba(true)
                 });
+
+
         }
-        this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
+            
+    
+        
+        
+
+        }
+    
+        
+        //this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
     }
        // 
         

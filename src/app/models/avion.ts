@@ -140,6 +140,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable
     public setEnfocado(x:boolean)
     {
         this.enfocado=x;
+        
     }
 
 
@@ -168,6 +169,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable
     public getRotation()
     {
         return this.rotation;
+    }
+    
+    public getIdJugador()
+    {
+        return this.idJugador
     }
 
     move(x, y) 
@@ -215,7 +221,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable
             {
                 CONFIG.avionEnfocado=this.idComponente
             })
-            if(CONFIG.avionEnfocado==this.idComponente)
+            if(CONFIG.avionEnfocado==this.idComponente && this.enfocado)
             {
                 if (this.cursorKeys.left.isDown)
                 {
