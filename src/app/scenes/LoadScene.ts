@@ -42,7 +42,8 @@ export class LoadScene extends Phaser.Scene
         for (let sprite in CST.SPRITES)
         {
             //@ts-ignore
-            // this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
+            //this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
+            //this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite]);
         }
     }
 
@@ -62,8 +63,8 @@ export class LoadScene extends Phaser.Scene
         this.loadSprites();
         this.load.spritesheet
         ({
-            key: "avion",
-            url: "avion.png",
+            key: "avionROJO",
+            url: "avionROJO.png",
             frameConfig:
             {
                 frameWidth: 200,

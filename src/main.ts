@@ -9,8 +9,8 @@ import LateralScene from "./app/scenes/LateralScene";
 const config: Phaser.Types.Core.GameConfig = 
 {
     title: "Juego de Aviones",
-    width: 1024,
-    height: 768,
+    width: 1280,
+    height: 720,
     parent: "game",
     scene: [LoadScene, MenuScene, LobbyScene, PlayScene,LateralScene],
     backgroundColor: "0xF4CCA1",
