@@ -108,7 +108,7 @@ export class PlayScene extends Phaser.Scene
                     info.vida,
                     info.sprite,
                     //info.frame,
-                    12,
+                    1,
                     info.sonido,
                     info.barraCombustible,
                     info.altitudAlta,

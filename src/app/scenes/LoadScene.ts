@@ -61,24 +61,58 @@ export class LoadScene extends Phaser.Scene
         this.loadImages();
         this.loadAudio();
         this.loadSprites();
+
         this.load.spritesheet
         ({
             key: "avionROJO",
             url: "avionROJO.png",
             frameConfig:
             {
-                frameWidth: 200,
-                frameHeight: 200,
+                frameWidth: 250,
+                frameHeight: 250,
                 //startFrame:10,
                 //endFrame: 65
             },
+
+            
         });
+        
+        this.load.spritesheet
+        ({
+            key: "avionAZUL",
+            url: "avionAZUL.png",
+            frameConfig:
+            {
+                frameWidth: 250,
+                frameHeight: 250,
+                //startFrame:10,
+                //endFrame: 65
+            },
+
+            
+        });
+
+
+
+        
+     
+
+        
         /*
             this.load.spritesheet("cat","./assets/cat.png",{
                 frameHeight: 32,
                 frameWidth: 32
             });
             */
+
+
+
+
+
+            
+
+
+
 
         let loadingBar = this.add.graphics
         ({
