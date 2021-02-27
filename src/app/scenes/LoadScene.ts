@@ -53,14 +53,10 @@ export class LoadScene extends Phaser.Scene
         this.loadImages();
         this.loadAudio();
         this.loadSprites();
-        this.load.spritesheet("cat", "cat.png",
-        {
-            frameHeight: 32,
-            frameWidth: 32,
-        });
-        this.loadImages();
-        this.loadAudio();
-        this.loadSprites();
+       
+        //this.loadImages();
+        //this.loadAudio();
+        //this.loadSprites();
 
         this.load.spritesheet
         ({
@@ -85,6 +81,38 @@ export class LoadScene extends Phaser.Scene
             {
                 frameWidth: 250,
                 frameHeight: 250,
+                //startFrame:10,
+                //endFrame: 65
+            },
+
+            
+        });
+
+        
+        this.load.spritesheet
+        ({
+            key: "gas",
+            url: "gas.png",
+            frameConfig:
+            {
+                frameWidth: 50,
+                frameHeight: 50,
+                //startFrame:10,
+                //endFrame: 65
+            },
+
+            
+        });
+
+
+        this.load.spritesheet
+        ({
+            key: "explosivos",
+            url: "explosivos.png",
+            frameConfig:
+            {
+                frameWidth: 50,
+                frameHeight: 50,
                 //startFrame:10,
                 //endFrame: 65
             },

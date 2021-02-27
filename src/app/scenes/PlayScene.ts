@@ -117,7 +117,8 @@ export class PlayScene extends Phaser.Scene
                     j.idJugador
                 );
                 avion.setScale(0.3);
-                avion.setInteractive();
+                if(avion.getIdJugador()==this.localPlayer.idJugador)
+                    avion.setInteractive();
                 avion.anims.play("volar");
                 if (info.enfocado)
                 {
@@ -129,6 +130,8 @@ export class PlayScene extends Phaser.Scene
             
                 }
             });
+
+
 
             //Depositos de combustible
             let infoDepositoCombustible = 
@@ -180,7 +183,7 @@ export class PlayScene extends Phaser.Scene
                 infoDepositoExplosivos.tipoProvision,
                 infoDepositoExplosivos.cantProvision
             );
-            depositoExplosivos.setDepth(10).setScale(0.38);
+            depositoExplosivos.setDepth(10);
             this.localPlayer.depositoExplosivos = depositoExplosivos;
 
             //Torretas
@@ -243,6 +246,10 @@ export class PlayScene extends Phaser.Scene
                     this.proyectil,
                     "spriteLteral"
                 );
+
+                /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)
+                    artilleria.setInteractive();
+                */
                 artilleria.setScale(0.3);
                 if (infoAr.enfocado)
                 {

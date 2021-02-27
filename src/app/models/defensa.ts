@@ -34,6 +34,10 @@ export class Defensa extends Componente implements Synchronizable
         municion: Proyectil,
         spriteLateral: string
     )
+
+    
+
+
     {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoDefensa = tipoDefensa;
@@ -48,6 +52,10 @@ export class Defensa extends Componente implements Synchronizable
     }
 
 
+    public getIdJugador()
+    {
+       // return this.idJugador
+    }
     public updateLocalPosition = (data): void =>
     {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {

@@ -33,6 +33,7 @@ export const CST =
     SPRITES: 
     {
         AVIONTEST: "aviontest.png",
-        avionROJO: "avionROJO.png"
+        avionROJO: "avionROJO.png",
+        gas:"gas.png"
     },
 };

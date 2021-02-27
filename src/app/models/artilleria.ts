@@ -19,6 +19,7 @@ export class Artilleria extends Phaser.Physics.Arcade.Sprite
     }
 
 
+  
     public create()
     {
 
