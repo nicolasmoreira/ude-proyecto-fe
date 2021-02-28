@@ -18,3 +18,4 @@ out/
 dist
 src/environments/environment.ts
 package-lock.json
+src/environments/environment.ts
