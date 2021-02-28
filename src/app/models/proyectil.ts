@@ -33,6 +33,17 @@ export class Proyectil extends Componente /*implements Synchronizable*/
     }
 
 
+    public fire (x, y,rotation)
+    {
+        this.body.reset(x, y);
+
+        this.setActive(true);
+        this.setVisible(true);
+        this.scene.physics.velocityFromRotation(rotation, 4 * CONFIG.FLY_SPEED, this.body.velocity);
+
+            
+     }
+
     public updateLocalPosition = (data): void =>
     {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {

@@ -3,6 +3,8 @@ import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
 import { Game } from "phaser";
+import { Proyectil } from "./proyectil";
+import { Balas } from "./Balas";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
@@ -16,7 +18,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
-    private cono: Phaser.GameObjects.Sprite;
+    private cuerpo: Phaser.GameObjects.Sprite;
+    private balas: Balas
 
     constructor(
         scene: Phaser.Scene,
@@ -53,18 +56,30 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
+        this.balas = new Balas(this.scene).setDepth(10);
+        if (this.idJugador==2)
+        {
+            this.setAngle(180)
+        }
+        //this.setBodySize(100,100)
+       // this.body.setOffset(115,60)
+        //this.body.setCircle(50,115,60)
+
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
-        this.setCircle(200, -90, -100);
+        //this.setCircle(200, -90, -100);
+       // this.cuerpo = this.setCircle(50,125,125)
+       
         this.semueve = false;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
-        //this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
+       // this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
     }
     collisionHandler(arg0: string, collisionHandler: any) {
         throw new Error("Method not implemented.");
     }
     create() {
+       
         /*
         this.scene.anims.create({
             key: "volar",
@@ -167,8 +182,43 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.setVelocity(x * CONFIG.FLY_SPEED, y * CONFIG.FLY_SPEED);
     }
 
-    preUpdate() {
+    disparar(x,y,rotation)
+    {
+        this.balas.fireBullet(x,y,rotation);
+    }
+    /*recibirDanio()
+    {
+        this.scene.physics.overlap(
+            this,Balas,this.choca);
+    }
+    choca()
+    {
+        console.log("choca")
+    }
+*/
+    
+   
+    preUpdate(time,delta) {
+        delta=1000
+        var objectos= this.scene.physics.overlapCirc(this.x,this.y,70,true,false)
+        objectos.forEach((ob)=> {
+            if(ob.gameObject.name=="bala")
+               
+                console.log(ob)
+            // if(ob.gameObject.type =="Bala")
+        })
+        
+
+        /*
+        this.localPlayer.aviones.forEach((av) => {
+                    if (av.getIdComponente() != seleccionado) {
+                        av.setEnfocado(false);
+                    }
+                });
+        */
+        
         if (this.vida > 0 && this.barraCombustible > 0) {
+            
             if (this.semueve == true) {
                 if (this.altitudAlta == false) {
                     this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
@@ -211,9 +261,16 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
                     this.setAngularVelocity(0);
                 }
-                if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
-                    //tirar bomba
+                if(this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)){
+                    this.disparar(this.x,this.y,this.rotation)
+                    if(this.cursorKeys.space.getDuration()>600)
+                     this.disparar(this.x,this.y,this.rotation)
+
                 }
+            
+                /*if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
+                    //tirar bomba
+                }*/
             } else {
                 if (this.enfocado == false && this.semueve) {
                     this.setAngularVelocity(45);
