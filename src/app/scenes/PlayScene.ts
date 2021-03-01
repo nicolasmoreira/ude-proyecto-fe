@@ -8,8 +8,8 @@ import { Proyectil } from "../models/proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 
 export class PlayScene extends Phaser.Scene {
-    public initData: any;
-    public localPlayer: {
+    protected initData: any;
+    protected localPlayer: {
         idJugador: integer;
         aviones: Avion[];
         depositoCombustible: Provision;
@@ -24,15 +24,15 @@ export class PlayScene extends Phaser.Scene {
         torreta: null,
         artillerias: [],
     };
-    public artilleria1: Defensa;
-    public proyectil: Proyectil;
+    protected artilleria1: Defensa;
+    protected proyectil: Proyectil;
     private fog: Phaser.GameObjects.Rectangle;
     private cono: Phaser.GameObjects.Sprite;
-    public combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
-    public vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
-    public TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
-    public avionActual: Avion;
-    public cursorkeys: {
+    protected combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
+    protected vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
+    protected TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
+    protected avionActual: Avion;
+    protected cursorkeys: {
         left: any;
         right: any;
         up: any;
