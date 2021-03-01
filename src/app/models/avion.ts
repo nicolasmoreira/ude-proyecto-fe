@@ -18,7 +18,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
-    private cuerpo: Phaser.GameObjects.Sprite;
+    public name ="avion";
     private balas: Balas
 
     constructor(
@@ -56,7 +56,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
-        this.balas = new Balas(this.scene).setDepth(10);
+        this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
         if (this.idJugador==2)
         {
             this.setAngle(180)
@@ -184,7 +184,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
     disparar(x,y,rotation)
     {
-        this.balas.fireBullet(x,y,rotation);
+        this.balas.disparoAvion(x,y,rotation,this.idJugador,this.altitudAlta);
     }
     /*recibirDanio()
     {
@@ -199,14 +199,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     
    
     preUpdate(time,delta) {
-        delta=1000
-        var objectos= this.scene.physics.overlapCirc(this.x,this.y,70,true,false)
-        objectos.forEach((ob)=> {
-            if(ob.gameObject.name=="bala")
-               
-                console.log(ob)
-            // if(ob.gameObject.type =="Bala")
-        })
+       
         
 
         /*
@@ -219,7 +212,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         
         if (this.vida > 0 && this.barraCombustible > 0) {
             
+            
             if (this.semueve == true) {
+                
+                console.log(this.rotation)
                 if (this.altitudAlta == false) {
                     this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
                     this.barraCombustible = this.barraCombustible - 0.01388;
@@ -253,10 +249,12 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 if (this.cursorKeys.up.isDown) {
                     this.semueve = true;
                     this.altitudAlta = true;
+                    this.setDepth(2)
                 }
                 if (this.cursorKeys.down.isDown) {
                     this.semueve = true;
                     this.altitudAlta = false;
+                    this.setDepth(1)
                 }
                 if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
                     this.setAngularVelocity(0);
@@ -278,8 +276,51 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 }
             }
             this.notifyPosition();
+
+
+            var objectos= this.scene.physics.overlapCirc(this.x,this.y,15,true,false)
+            objectos.forEach((ob)=> {
+                if(ob.gameObject.name=="bala")
+                {
+                    if(ob.gameObject.idJugador!=this.idJugador)
+                    {
+
+                        if(ob.gameObject.altitudAlta==this.altitudAlta)
+                        {
+                            this.bajarVida(1)
+                            console.log("DISPARO")
+                            ob.gameObject.x=2720
+                            ob.gameObject.y=1720
+
+                        }
+                    
+    
+                    }
+    
+                }
+                else
+                {
+                    if(ob.gameObject.name=="avion" && ob.gameObject.idJugador!=this.idJugador)
+                    {
+                        if(ob.gameObject.altitudAlta==this.altitudAlta)
+                        {
+                            console.log("chocaron")
+                            this.destroy()
+
+                        }
+                        
+                    }
+    
+                }
+                
+                   
+                    
+                   
+                        //console.log(ob)
+                // if(ob.gameObject.type =="Bala")
+            })
         } else {
-            this.sinNafta();
+           // this.sinNafta();
             this.destroy();
         }
     }

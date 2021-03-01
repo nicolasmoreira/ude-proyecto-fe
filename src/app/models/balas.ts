@@ -3,12 +3,12 @@ import { Bala } from "./bala";
 
 export class Balas extends Phaser.Physics.Arcade.Group
 {
-    constructor (scene)
+    constructor (scene,idJugador,balas)
     {
         super(scene.physics.world, scene);
 
         this.createMultiple({
-            frameQuantity: 3,
+            frameQuantity: balas,
             key: CST.IMAGENES.PROYECTIL,
             active: false,
             visible: false,
@@ -17,14 +17,26 @@ export class Balas extends Phaser.Physics.Arcade.Group
         });
     }
 
-    public fireBullet (x, y,rotacion)
+    public disparoAvion (x, y,rotacion,idJugador,altitudAlta)
     {
         let bala = this.getFirstDead(false);
 
         if (bala)
         {
 
-            bala.fire(x, y,rotacion);
+            bala.fireAvion(x, y,rotacion,idJugador,altitudAlta);
+        }
+    }
+
+    
+    public disparoArtilleria (x, y,rotacion,idJugador,altitudAlta)
+    {
+        let bala = this.getFirstDead(false);
+
+        if (bala)
+        {
+
+            bala.fireArtilleria(x, y,rotacion,idJugador,altitudAlta);
         }
     }
 }
