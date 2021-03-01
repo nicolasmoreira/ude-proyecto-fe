@@ -285,10 +285,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                     if(ob.gameObject.idJugador!=this.idJugador)
                     {
 
+                        
                         if(ob.gameObject.altitudAlta==this.altitudAlta)
                         {
                             this.bajarVida(1)
-                            console.log("DISPARO")
+                            //console.log("DISPARO")
                             ob.gameObject.x=2720
                             ob.gameObject.y=1720
 

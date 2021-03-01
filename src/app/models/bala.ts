@@ -3,7 +3,7 @@ import CONFIG from "../common/config";
 export class Bala extends Phaser.Physics.Arcade.Sprite
 {
     private tiempo =400
-    public idJugador
+    public idJugador:integer
     public name ="bala"
     public altitudAlta
     private idbala =Phaser.Math.RandomXYZ
@@ -24,7 +24,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite
         this.idJugador=idJugador
         this.altitudAlta=altitudAlta
         this.body.reset(x, y);
-        this.tiempo=600
+        this.tiempo=300
         this.setScale(0.3)
         this.setActive(true);
         this.setVisible(true);

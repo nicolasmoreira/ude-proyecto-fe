@@ -16,7 +16,7 @@ export class Defensa extends Componente implements Synchronizable {
     protected spriteLateral: string;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
-    private idJugador: integer;
+    public idJugador: integer;
     private balas: Balas;
     public name = "artilleria";
 
@@ -47,7 +47,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200, -100, -100);
-        this.balas = new Balas(this.scene, 2, 1).setDepth(10);
+        this.balas = new Balas(this.scene, idJugador, 1).setDepth(10);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
 
@@ -84,8 +84,8 @@ export class Defensa extends Componente implements Synchronizable {
             if (ob.gameObject.name == "avion") {
                 //if(ob.gameObject.idJugador!=this.idJugador)
 
-                console.log("te veo");
-                if (ob.gameObject.altitudAlta == false) {
+                //console.log("te veo");
+                if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador!= this.idJugador) {
                     this.balas.disparoArtilleria(
                         this.x,
                         this.y,
