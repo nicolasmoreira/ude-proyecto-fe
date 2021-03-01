@@ -17,7 +17,7 @@ export class PlayScene extends Phaser.Scene {
         torreta: Defensa;
         artillerias: Defensa[];
     } = {
-        idJugador: 1,
+        idJugador: null,
         aviones: [],
         depositoCombustible: null,
         depositoExplosivos: null,
@@ -200,7 +200,8 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.rangoDisparo,
                 infoTorreta.demoraDesplazamiento,
                 this.proyectil,
-                "spriteLteral"
+                "spriteLteral",
+                infoTorreta.idJugador
             );
             torreta.setScale(0.15);
             this.localPlayer.torreta = torreta;
@@ -273,7 +274,7 @@ export class PlayScene extends Phaser.Scene {
                         avionActual.setBarraCombustible(depositoCombustible.getCantidadProvidion());
                     }
                 );
-                
+
                 this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoExplosivos,
