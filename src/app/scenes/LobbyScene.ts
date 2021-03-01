@@ -4,7 +4,9 @@ import * as WebSocketClient from "../services/web-socket-client";
 import * as RestClient from "../services/rest-client";
 
 export class LobbyScene extends Phaser.Scene {
-    private idJugador: integer;
+    protected idJugador: integer;
+    protected color: string;
+    protected partida: any;
 
     constructor() {
         super({
@@ -12,8 +14,10 @@ export class LobbyScene extends Phaser.Scene {
         });
     }
 
-    init(data: any) {
+    async init(data: any) {
         this.idJugador = data.idJugador;
+        this.color = data.color;
+        this.partida = await RestClient.crearUObtenerPartida(this.color);
     }
 
     async create() {
@@ -25,12 +29,12 @@ export class LobbyScene extends Phaser.Scene {
         playButton.on("pointerup", () => {
             this.scene.start(CST.SCENES.PLAY);
         });*/
-        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_INICIADA, this.crearPartidaHandler);
+        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_INICIADA, this.iniciarPartidaHandler);
         await WebSocketClient.initWebSocket();
     }
 
-    crearPartidaHandler = async () => {
-        const partida = await RestClient.crearPartida();
-        this.scene.start(CST.SCENES.PLAY, { ...partida.data.partida, idJugador: this.idJugador });
+    iniciarPartidaHandler = async () => {
+        this.partida = await RestClient.crearUObtenerPartida(this.color);
+        this.scene.start(CST.SCENES.PLAY, { ...this.partida.data.partida, idJugador: this.idJugador });
     };
 }

@@ -17,7 +17,7 @@ export class PlayScene extends Phaser.Scene {
         torreta: Defensa;
         artillerias: Defensa[];
     } = {
-        idJugador: 1,
+        idJugador: null,
         aviones: [],
         depositoCombustible: null,
         depositoExplosivos: null,
@@ -81,6 +81,7 @@ export class PlayScene extends Phaser.Scene {
             100
         );
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
+        //this.load.image('proyectil', 'assets/imagenes/proyectil.png');
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
@@ -199,7 +200,8 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.rangoDisparo,
                 infoTorreta.demoraDesplazamiento,
                 this.proyectil,
-                "spriteLteral"
+                "spriteLteral",
+                infoTorreta.idJugador
             );
             torreta.setScale(0.15);
             this.localPlayer.torreta = torreta;
@@ -229,7 +231,8 @@ export class PlayScene extends Phaser.Scene {
                     infoAr.rangoDisparo,
                     infoAr.demoraDesplazamiento,
                     this.proyectil,
-                    "spriteLteral"
+                    "spriteLteral",
+                    infoAr.idJugador
                 );
 
                 /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)
@@ -272,6 +275,7 @@ export class PlayScene extends Phaser.Scene {
                         avionActual.setBarraCombustible(depositoCombustible.getCantidadProvidion());
                     }
                 );
+
                 this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoExplosivos,

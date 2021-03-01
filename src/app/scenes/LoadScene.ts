@@ -64,8 +64,8 @@ export class LoadScene extends Phaser.Scene
             url: "avionROJO.png",
             frameConfig:
             {
-                frameWidth: 250,
-                frameHeight: 250,
+                frameWidth: 147,
+                frameHeight: 171,
                 //startFrame:10,
                 //endFrame: 65
             },
@@ -79,8 +79,8 @@ export class LoadScene extends Phaser.Scene
             url: "avionAZUL.png",
             frameConfig:
             {
-                frameWidth: 250,
-                frameHeight: 250,
+                frameWidth: 147,
+                frameHeight: 171,
                 //startFrame:10,
                 //endFrame: 65
             },

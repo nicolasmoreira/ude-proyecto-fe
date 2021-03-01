@@ -22,7 +22,8 @@ export const CST =
         EXPLOSIVO: "explosivo.png",
         TORRETA: "torreta.png",
         TITULO_LOBBY: "lobby.png",
-        CONO: "cono.png"
+        CONO: "cono.png",
+        PROYECTIL: "proyectil.png",
     },
 
     AUDIO: 
