@@ -231,7 +231,8 @@ export class PlayScene extends Phaser.Scene {
                     infoAr.rangoDisparo,
                     infoAr.demoraDesplazamiento,
                     this.proyectil,
-                    "spriteLteral"
+                    "spriteLteral",
+                    infoAr.idJugador
                 );
 
                 /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)
