@@ -3,7 +3,7 @@ import { Proyectil } from "./proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import CONFIG from "../common/config";
-import { Balas } from "./Balas";
+import { Bala } from "./bala";
 
 const TIPO_DEFENSA_TORRETA = "TORRETA";
 const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
@@ -17,7 +17,7 @@ export class Defensa extends Componente implements Synchronizable {
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
     public idJugador: integer;
-    private balas: Balas;
+    public bala: Bala
     public name = "artilleria";
 
     constructor(
@@ -47,7 +47,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200, -100, -100);
-        this.balas = new Balas(this.scene, idJugador,1).setDepth(10);
+        this.bala = new Bala(this.scene,2280,1720,this.idComponente+100,this.idJugador)
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
 
@@ -82,11 +82,8 @@ export class Defensa extends Componente implements Synchronizable {
         var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
         objectos.forEach((ob) => {
             if (ob.gameObject.name == "avion") {
-                //if(ob.gameObject.idJugador!=this.idJugador)
-
-                //console.log("te veo");
                 if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador!= this.idJugador) {
-                    this.balas.disparoArtilleria(
+                    this.bala.disparoArtilleria(
                         this.x,
                         this.y,
                         ob.gameObject.x,

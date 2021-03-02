@@ -4,7 +4,7 @@ import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
 import { Game } from "phaser";
 import { Proyectil } from "./proyectil";
-import { Balas } from "./Balas";
+import { Bala } from "./bala";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
@@ -19,7 +19,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
     public name ="avion";
-    private balas: Balas
+    private bala: Bala
+  
 
     
 
@@ -58,8 +59,9 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
-
-        this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
+        this.bala = new Bala(this.scene,2280,1720,this.idComponente+100,this.idJugador)
+        
+        //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
         if (this.idJugador==2)
         {
             this.setAngle(180)
@@ -187,7 +189,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
     disparar(x,y,rotation)
     {
-        this.balas.disparoAvion(x,y,rotation,this.idJugador,this.altitudAlta,this.idComponente);
+        this.bala.disparoAvion(x,y,rotation,this.idJugador,this.altitudAlta);
     }
     /*recibirDanio()
     {
@@ -218,7 +220,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             
             if (this.semueve == true) {
                 
-                console.log(this.rotation)
+               // console.log(this.rotation)
                 if (this.altitudAlta == false) {
                     this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
                     this.barraCombustible = this.barraCombustible - 0.01388;
@@ -264,8 +266,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 }
                 if(this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)){
                     this.disparar(this.x,this.y,this.rotation)
-                    if(this.cursorKeys.space.getDuration()>600)
-                     this.disparar(this.x,this.y,this.rotation)//llamar websocket que envie un true de disparar del id avion
+                   // if(this.cursorKeys.space.getDuration()>600)
+                   //  this.disparar(this.x,this.y,this.rotation)//llamar websocket que envie un true de disparar del id avion
 
                 }
             
