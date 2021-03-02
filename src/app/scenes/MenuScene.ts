@@ -16,11 +16,14 @@ export class MenuScene extends Phaser.Scene {
     init(data: any) {}
 
     async create() {
-        this.add.image(this.game.renderer.width / 2, this.game.renderer.height * 0.1, CST.IMAGENES.TITULO).setDepth(1);
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
+        this.add
+            .text(this.game.renderer.width / 4, 100, "*** BATALLA AEREA WORLD WAR I ***", { fill: "#fff" })
+            .setDepth(1)
+            .setVisible(true);
 
         this.playButtonRojo = this.add
-            .text(this.game.renderer.width / 2, 200, "Crear juego siendo de Los Alieados (rojos)", { fill: "#d20d30" })
+            .text(this.game.renderer.width / 4, 200, "Crear juego siendo de Los Alieados (rojos)", { fill: "#d20d30" })
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -30,7 +33,7 @@ export class MenuScene extends Phaser.Scene {
             });
 
         this.playButtonAzul = this.add
-            .text(this.game.renderer.width / 2, 300, "Crear juego siendo de Tripe Alianza (azules)", {
+            .text(this.game.renderer.width / 4, 300, "Crear juego siendo de Tripe Alianza (azules)", {
                 fill: "#264085",
             })
             .setDepth(1)
