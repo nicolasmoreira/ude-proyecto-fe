@@ -47,7 +47,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200, -100, -100);
-        this.balas = new Balas(this.scene, idJugador, 1).setDepth(10);
+        this.balas = new Balas(this.scene, idJugador,1).setDepth(10);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
 

@@ -21,6 +21,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public name ="avion";
     private balas: Balas
 
+    
+
     constructor(
         scene: Phaser.Scene,
         idComponente: integer,
@@ -56,6 +58,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
+
         this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
         if (this.idJugador==2)
         {
@@ -184,7 +187,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 
     disparar(x,y,rotation)
     {
-        this.balas.disparoAvion(x,y,rotation,this.idJugador,this.altitudAlta);
+        this.balas.disparoAvion(x,y,rotation,this.idJugador,this.altitudAlta,this.idComponente);
     }
     /*recibirDanio()
     {
@@ -262,7 +265,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 if(this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)){
                     this.disparar(this.x,this.y,this.rotation)
                     if(this.cursorKeys.space.getDuration()>600)
-                     this.disparar(this.x,this.y,this.rotation)
+                     this.disparar(this.x,this.y,this.rotation)//llamar websocket que envie un true de disparar del id avion
 
                 }
             

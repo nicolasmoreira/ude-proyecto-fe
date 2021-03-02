@@ -1,11 +1,15 @@
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
+import * as WebSocketClient from "../services/web-socket-client";
+import { GAME_EVENTS } from "../../app/common/events";
 export class Bala extends Phaser.Physics.Arcade.Sprite
 {
     private tiempo =400
     public idJugador:integer
     public name ="bala"
     public altitudAlta
+    public idComponente: integer
+    private notifyServer: boolean;
     private idbala =Phaser.Math.RandomXYZ
     private delay:boolean
     constructor (scene, x, y,rotation,idJugador)
@@ -14,14 +18,45 @@ export class Bala extends Phaser.Physics.Arcade.Sprite
         this.idJugador=idJugador
         this.delay=false
 
-        
+    //WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_BALA, this.updateLocalPosition);
     }
-    
-
-    public fireAvion (x, y,rotation,idJugador,altitudAlta)
+    public notifyPosition(): void {
+        if (this.notifyServer) {
+            WebSocketClient.notifyServer(GAME_EVENTS.DISPARO_BALA, {
+                idJugador: this.idJugador,
+                ubicacionX: this.x,
+                ubicacionY: this.y,
+                tiempo :this.tiempo,
+                name: this.name ,
+                altitudAlta: this.altitudAlta,
+                notifyServer: this.notifyServer,
+                delay: this.delay,
+                rotacion: this.rotation,
+                
+            });
+        }
+    }
+    // precisamos solamente avisar la salida de la bala desde el avion
+    /*
+    public updateLocalPosition = (data): void => {
+        if (this.idComponente == data.idComponente) {
+            //console.log("tro");
+            this.setX(data.ubicacionX);
+            this.setY(data.ubicacionY);
+            this.setRotation(data.rotacion);
+            this.setVida(data.vida);
+            this.setBarraCombustible(data.barraCombustible);
+            this.setAltitudAlta(data.altitudAlta);
+            this.setTieneBomba(data.tieneBomba);
+        }
+    };
+*/
+    public fireAvion (x, y,rotation,idJugador,altitudAlta,idComponente)
     
     { 
         this.idJugador=idJugador
+        this.idComponente=idComponente
+        console.log(this.idComponente)
         this.altitudAlta=altitudAlta
         this.body.reset(x, y);
         this.tiempo=300
@@ -39,7 +74,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite
      public fireArtilleria(x, y,xobj,yobj,rotation,)
      {
          
-        //this.idJugador=idJugador
+       
+        
         this.altitudAlta=false
         if(this.delay==false)
         {
@@ -81,7 +117,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite
             
         }
 
-
+        this.notifyPosition()
         
         /*
         var objectos= this.scene.physics.overlapCirc(this.x,this.y,20,true,false)

@@ -19,7 +19,7 @@ export class Artilleria extends Phaser.Physics.Arcade.Sprite
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200,-100,-100)
-        this.balas = new Balas(this.scene,2,1).setDepth(10);
+       // this.balas = new Balas(this.scene,2,1).setDepth(10);
     }
 
 

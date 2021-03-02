@@ -5,12 +5,15 @@ import { GAME_EVENTS } from "../common/events";
 export class Balas extends Phaser.Physics.Arcade.Group
 {
     public idJugador:integer
+    private idComponente:integer
     private notifyServer: boolean;
     constructor (scene,idJugador,balas)
     {
         super(scene.physics.world, scene);
         this.idJugador=idJugador
+        //crear arreglo
 
+        
         this.createMultiple({
             frameQuantity: balas,
             key: CST.IMAGENES.PROYECTIL,
@@ -21,15 +24,16 @@ export class Balas extends Phaser.Physics.Arcade.Group
         });
     }
 
-    public disparoAvion (x, y,rotacion,idJugador,altitudAlta)
+    public disparoAvion (x, y,rotacion,idJugador,altitudAlta,idComponente)
     {
+        this.idComponente=idComponente
         let Jugador = idJugador
         let bala = this.getFirstDead(false);
 
         if (bala)
         {
 
-            bala.fireAvion(x, y,rotacion,Jugador,altitudAlta);
+            bala.fireAvion(x, y,rotacion,Jugador,altitudAlta,idComponente);
         }
     }
 

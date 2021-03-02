@@ -3,6 +3,7 @@ export enum GAME_EVENTS {
     CARGA_COMBUSTIBLE = "cargaCombustible",
     COLISION_ENTRE_AVIONES = "colisionEntreAviones",
     DISPARO_AVION = "disparoAvion",
+    DISPARO_BALA ="disparoBala",
     DISPARO_TORRETA = "disparoTorreta",
     MOVIMIENTO_AVION = "movimientoAvion",
     MOVIMIENTO_TORRETA = "movimientoTorreta",
