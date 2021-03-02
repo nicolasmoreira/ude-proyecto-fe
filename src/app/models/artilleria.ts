@@ -1,7 +1,7 @@
 
 import { Physics } from "phaser";
 import { CST } from "../../CST";
-import { Balas } from "./Balas";
+import { Bala } from "./bala";
 
 export class Artilleria extends Phaser.Physics.Arcade.Sprite
 {
@@ -9,7 +9,7 @@ export class Artilleria extends Phaser.Physics.Arcade.Sprite
     private vision: Phaser.GameObjects.Sprite;
     private spriteLateral: Phaser.GameObjects.Sprite;
     private idJugador=2;//LO PUSEA A FUEGO POR TESTIN
-    private balas: Balas;
+    private balas: Bala;
     
     constructor(scene:Phaser.Scene,x:number,y:number)
     {
@@ -19,7 +19,7 @@ export class Artilleria extends Phaser.Physics.Arcade.Sprite
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200,-100,-100)
-        this.balas = new Balas(this.scene,2,1).setDepth(10);
+       // this.balas = new Balas(this.scene,2,1).setDepth(10);
     }
 
 

@@ -81,7 +81,6 @@ export class PlayScene extends Phaser.Scene {
             100
         );
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-        //this.load.image('proyectil', 'assets/imagenes/proyectil.png');
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
@@ -201,7 +200,8 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.demoraDesplazamiento,
                 this.proyectil,
                 "spriteLteral",
-                infoTorreta.idJugador
+                infoTorreta.idJugador,
+                infoTorreta.notifyServer
             );
             torreta.setScale(0.15);
             this.localPlayer.torreta = torreta;
@@ -232,7 +232,8 @@ export class PlayScene extends Phaser.Scene {
                     infoAr.demoraDesplazamiento,
                     this.proyectil,
                     "spriteLteral",
-                    infoAr.idJugador
+                    infoAr.idJugador,
+                    infoAr.notifyServer
                 );
 
                 /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)
