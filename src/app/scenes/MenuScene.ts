@@ -18,12 +18,21 @@ export class MenuScene extends Phaser.Scene {
     async create() {
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
         this.add
-            .text(this.game.renderer.width / 4, 100, "*** BATALLA AEREA WORLD WAR I ***", { fill: "#fff" })
+            .text(this.game.renderer.width / 4, 100, "*** BATALLA AEREA WORLD WAR I ***", {
+                font: "32px Arial",
+                color: "#fff",
+                align: "center",
+            })
             .setDepth(1)
             .setVisible(true);
 
         this.playButtonRojo = this.add
-            .text(this.game.renderer.width / 4, 200, "Crear juego siendo de Los Alieados (rojos)", { fill: "#d20d30" })
+            .text(this.game.renderer.width / 4, 200, " Crear juego siendo de Los Alieados (rojos) ", {
+                font: "26px Arial",
+                color: "#d20d30",
+                align: "center",
+                backgroundColor: "#fff",
+            })
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -33,8 +42,11 @@ export class MenuScene extends Phaser.Scene {
             });
 
         this.playButtonAzul = this.add
-            .text(this.game.renderer.width / 4, 300, "Crear juego siendo de Tripe Alianza (azules)", {
-                fill: "#264085",
+            .text(this.game.renderer.width / 4, 300, " Crear juego siendo de Tripe Alianza (azules) ", {
+                font: "26px Arial",
+                color: "#264085",
+                align: "center",
+                backgroundColor: "#fff",
             })
             .setDepth(1)
             .setVisible(false)
@@ -45,7 +57,12 @@ export class MenuScene extends Phaser.Scene {
             });
 
         this.joinButton = this.add
-            .text(this.game.renderer.width / 2, 400, "Unirse a la partida", { fill: "#ffff28" })
+            .text(this.game.renderer.width / 2, 400, " Unirse a la partida ", {
+                font: "26px Arial",
+                color: "#ffff28",
+                align: "center",
+                backgroundColor: "#fff",
+            })
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
