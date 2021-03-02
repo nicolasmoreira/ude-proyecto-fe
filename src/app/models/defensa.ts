@@ -19,6 +19,7 @@ export class Defensa extends Componente implements Synchronizable {
     public idJugador: integer;
     public bala: Bala
     public name = "artilleria";
+    public notifyServer: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -35,7 +36,8 @@ export class Defensa extends Componente implements Synchronizable {
         demoraDesplazamiento: number,
         municion: Proyectil,
         spriteLateral: string,
-        idJugador: integer
+        idJugador: integer,
+        notifyServer: boolean
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoDefensa = tipoDefensa;
@@ -44,10 +46,11 @@ export class Defensa extends Componente implements Synchronizable {
         this.municion = municion;
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
+        this.notifyServer = notifyServer;
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.setCircle(200, -100, -100);
-        this.bala = new Bala(this.scene,2280,1720,this.idComponente+100,this.idJugador)
+        this.bala = new Bala(this.scene,2280,1720,this.idComponente+100,this.idJugador,this.notifyServer)
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
 
@@ -60,22 +63,23 @@ export class Defensa extends Componente implements Synchronizable {
     };
 
     public notifyPosition(): void {
-        //if(this.tipoDefensa==)
-        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
-            idComponente: this.idComponente,
-            tipoComponente: this.tipoComponente,
-            ubicacionX: this.x,
-            ubicacionY: this.y,
-            rotacion: this.rotation,
-            vida: this.vida,
-            sprite: this.sprite,
-            sonido: this.sonido,
-            tipoDefensa: this.tipoDefensa,
-            rangoDisparo: this.rangoDisparo,
-            demoraDesplazamiento: this.demoraDesplazamiento,
-            municion: this.municion,
-            spriteLateral: "ASDADASDAD",
-        });
+        if(this.notifyServer) {
+            WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
+                idComponente: this.idComponente,
+                tipoComponente: this.tipoComponente,
+                ubicacionX: this.x,
+                ubicacionY: this.y,
+                rotacion: this.rotation,
+                vida: this.vida,
+                sprite: this.sprite,
+                sonido: this.sonido,
+                tipoDefensa: this.tipoDefensa,
+                rangoDisparo: this.rangoDisparo,
+                demoraDesplazamiento: this.demoraDesplazamiento,
+                municion: this.municion,
+                spriteLateral: "ASDADASDAD",
+            });
+        }
     }
 
     preUpdate() {
@@ -103,8 +107,6 @@ export class Defensa extends Componente implements Synchronizable {
     }
 
     public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {
-        if (bodyA.GameObject && bodyB.GameObject) {
-            this.scene.matter.world.removeListener("colision", this.handleCollision);
-        }
+       
     }
 }
