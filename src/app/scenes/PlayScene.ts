@@ -1,15 +1,13 @@
-import { join } from "path";
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
 import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
 import { Proyectil } from "../models/proyectil";
-import * as WebSocketClient from "../services/web-socket-client";
 
 export class PlayScene extends Phaser.Scene {
-    public initData: any;
-    public localPlayer: {
+    protected initData: any;
+    protected localPlayer: {
         idJugador: integer;
         aviones: Avion[];
         depositoCombustible: Provision;
@@ -24,15 +22,15 @@ export class PlayScene extends Phaser.Scene {
         torreta: null,
         artillerias: [],
     };
-    public artilleria1: Defensa;
-    public proyectil: Proyectil;
+    protected artilleria1: Defensa;
+    protected proyectil: Proyectil;
     private fog: Phaser.GameObjects.Rectangle;
     private cono: Phaser.GameObjects.Sprite;
-    public combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
-    public vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
-    public TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
-    public avionActual: Avion;
-    public cursorkeys: {
+    protected combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
+    protected vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
+    protected TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
+    protected avionActual: Avion;
+    protected cursorkeys: {
         left: any;
         right: any;
         up: any;
@@ -81,7 +79,6 @@ export class PlayScene extends Phaser.Scene {
             100
         );
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-        //this.load.image('proyectil', 'assets/imagenes/proyectil.png');
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
@@ -148,7 +145,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.sprite,
                 infoDepositoCombustible.sonido,
                 infoDepositoCombustible.tipoProvision,
-                infoDepositoCombustible.cantProvision
+                infoDepositoCombustible.cantProvision,
+                infoDepositoCombustible.idJugador
             );
             depositoCombustible.setScale(0.9);
             this.localPlayer.depositoCombustible = depositoCombustible;
@@ -172,7 +170,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.sprite,
                 infoDepositoExplosivos.sonido,
                 infoDepositoExplosivos.tipoProvision,
-                infoDepositoExplosivos.cantProvision
+                infoDepositoExplosivos.cantProvision,
+                infoDepositoExplosivos.idJugador
             );
             depositoExplosivos.setDepth(10);
             this.localPlayer.depositoExplosivos = depositoExplosivos;
@@ -201,7 +200,8 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.demoraDesplazamiento,
                 this.proyectil,
                 "spriteLteral",
-                infoTorreta.idJugador
+                infoTorreta.idJugador,
+                infoTorreta.notifyServer
             );
             torreta.setScale(0.15);
             this.localPlayer.torreta = torreta;
@@ -232,7 +232,8 @@ export class PlayScene extends Phaser.Scene {
                     infoAr.demoraDesplazamiento,
                     this.proyectil,
                     "spriteLteral",
-                    infoAr.idJugador
+                    infoAr.idJugador,
+                    infoAr.notifyServer
                 );
 
                 /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)
@@ -268,21 +269,21 @@ export class PlayScene extends Phaser.Scene {
                 this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
                 this.vidarestante.setText("Vida Restante " + this.avionActual.getVida());
                 this.TieneBombaAvion.setText("Tiene bomba: " + this.avionActual.getTieneBomba());
-                this.physics.overlap(
+                /*this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoCombustible,
                     function (avionActual: Avion, depositoCombustible: Provision) {
                         avionActual.setBarraCombustible(depositoCombustible.getCantidadProvidion());
                     }
-                );
-
+                );*/
+                /*
                 this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoExplosivos,
                     function (avionActual: Avion, depositoExplosivos) {
                         avionActual.setTieneBomba(true);
                     }
-                );
+                );*/
             }
         }
 

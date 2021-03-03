@@ -4,7 +4,7 @@ import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
 import { Game } from "phaser";
 import { Proyectil } from "./proyectil";
-import { Balas } from "./Balas";
+import { Bala } from "./bala";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
@@ -18,8 +18,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
-    public name ="avion";
-    private balas: Balas
+    public name = "avion";
+    private bala: Bala;
 
     constructor(
         scene: Phaser.Scene,
@@ -56,30 +56,30 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
-        this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
-        if (this.idJugador==2)
-        {
-            this.setAngle(180)
+        this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
+
+        //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
+        if (this.idJugador == 2) {
+            this.setAngle(180);
         }
         //this.setBodySize(100,100)
-       // this.body.setOffset(115,60)
+        // this.body.setOffset(115,60)
         //this.body.setCircle(50,115,60)
 
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
         //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
         //this.setCircle(200, -90, -100);
-       // this.cuerpo = this.setCircle(50,125,125)
-       
+        // this.cuerpo = this.setCircle(50,125,125)
+
         this.semueve = false;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
-       // this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
+        // this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
     }
     collisionHandler(arg0: string, collisionHandler: any) {
         throw new Error("Method not implemented.");
     }
     create() {
-       
         /*
         this.scene.anims.create({
             key: "volar",
@@ -182,9 +182,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.setVelocity(x * CONFIG.FLY_SPEED, y * CONFIG.FLY_SPEED);
     }
 
-    disparar(x,y,rotation)
-    {
-        this.balas.disparoAvion(x,y,rotation,this.idJugador,this.altitudAlta);
+    disparar(x, y, rotation) {
+        this.bala.disparoAvion(x, y, rotation, this.idJugador, this.altitudAlta);
     }
     /*recibirDanio()
     {
@@ -196,26 +195,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         console.log("choca")
     }
 */
-    
-   
-    preUpdate(time,delta) {
-       
-        
 
-        /*
-        this.localPlayer.aviones.forEach((av) => {
-                    if (av.getIdComponente() != seleccionado) {
-                        av.setEnfocado(false);
-                    }
-                });
-        */
-        
+    preUpdate(time, delta) {
         if (this.vida > 0 && this.barraCombustible > 0) {
-            
-            
             if (this.semueve == true) {
-                
-                console.log(this.rotation)
                 if (this.altitudAlta == false) {
                     this.scene.physics.velocityFromRotation(this.rotation, 2 * CONFIG.FLY_SPEED, this.body.velocity);
                     this.barraCombustible = this.barraCombustible - 0.01388;
@@ -249,23 +232,19 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 if (this.cursorKeys.up.isDown) {
                     this.semueve = true;
                     this.altitudAlta = true;
-                    this.setDepth(2)
+                    this.setDepth(2);
                 }
                 if (this.cursorKeys.down.isDown) {
                     this.semueve = true;
                     this.altitudAlta = false;
-                    this.setDepth(1)
+                    this.setDepth(1);
                 }
                 if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
                     this.setAngularVelocity(0);
                 }
-                if(this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)){
-                    this.disparar(this.x,this.y,this.rotation)
-                    if(this.cursorKeys.space.getDuration()>600)
-                     this.disparar(this.x,this.y,this.rotation)
-
+                if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)) {
+                    this.disparar(this.x, this.y, this.rotation);
                 }
-            
                 /*if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
                     //tirar bomba
                 }*/
@@ -276,51 +255,42 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 }
             }
             this.notifyPosition();
-
-
-            var objectos= this.scene.physics.overlapCirc(this.x,this.y,15,true,false)
-            objectos.forEach((ob)=> {
-                if(ob.gameObject.name=="bala")
-                {
-                    if(ob.gameObject.idJugador!=this.idJugador)
-                    {
-
-                        if(ob.gameObject.altitudAlta==this.altitudAlta)
-                        {
-                            this.bajarVida(1)
-                            console.log("DISPARO")
-                            ob.gameObject.x=2720
-                            ob.gameObject.y=1720
-
+            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
+            objectos.forEach((ob) => {
+                if (ob.gameObject.name == "bala") {
+                    if (ob.gameObject.idJugador != this.idJugador) {
+                        if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                            this.bajarVida(1);
+                            //console.log("DISPARO")
+                            ob.gameObject.x = 2720;
+                            ob.gameObject.y = 1720;
                         }
-                    
-    
                     }
-    
-                }
-                else
-                {
-                    if(ob.gameObject.name=="avion" && ob.gameObject.idJugador!=this.idJugador)
-                    {
-                        if(ob.gameObject.altitudAlta==this.altitudAlta)
-                        {
-                            console.log("chocaron")
-                            this.destroy()
-
+                } else {
+                    if (ob.gameObject.name == "avion" && ob.gameObject.idJugador != this.idJugador) {
+                        if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                            console.log("chocaron");
+                            this.setVida(0);
+                            //this.destroy()
                         }
-                        
                     }
-    
                 }
-                
-                   
-                    
-                   
-                        //console.log(ob)
-                // if(ob.gameObject.type =="Bala")
-            })
+                if (
+                    ob.gameObject.tipoProvision == "COMBUSTIBLE" &&
+                    this.altitudAlta == false /* && ob.gameOject.idJugador==this.idJugador*/
+                ) {
+                    console.log("Cargue");
+                    //console.log(ob.gameObject.tipoComponente);
+                    this.setBarraCombustible(260);
+                }
+                if (ob.gameObject.tipoProvision == "EXPLOSIVOS" && this.altitudAlta == false) {
+                    this.tieneBomba = true;
+                }
+            });
         } else {
-           // this.sinNafta();
+            //cero de vida o cero de nafta
+            // this.sinNafta();
+            this.notifyPosition();
             this.destroy();
         }
     }
@@ -335,6 +305,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             this.setBarraCombustible(data.barraCombustible);
             this.setAltitudAlta(data.altitudAlta);
             this.setTieneBomba(data.tieneBomba);
+            this.setScale(data.scale);
         }
     };
 
@@ -354,6 +325,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 tieneBomba: this.tieneBomba,
                 barraCombustible: this.barraCombustible,
                 rangoDisparo: this.rangoDisparo,
+                scale: this.scale,
             });
         }
     }

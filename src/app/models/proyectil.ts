@@ -3,15 +3,14 @@ import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import CONFIG from "../common/config";
 
-export class Proyectil extends Componente /*implements Synchronizable*/ 
-{
+export class Proyectil extends Componente {
+    /*implements Synchronizable*/
     protected tipoProyectil: string;
     protected cantidad: integer;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private alto = false;
 
-    constructor
-    (
+    constructor(
         scene: Phaser.Scene,
         idComponente: integer,
         tipoComponente: string,
@@ -24,28 +23,22 @@ export class Proyectil extends Componente /*implements Synchronizable*/
         tipoProyectil: string,
         cantidad: integer,
         frame?: number
-    )
-    {
+    ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.tipoProyectil = tipoProyectil;
         this.cantidad = cantidad;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
 
-
-    public fire (x, y,rotation)
-    {
+    public fire(x, y, rotation) {
         this.body.reset(x, y);
 
         this.setActive(true);
         this.setVisible(true);
         this.scene.physics.velocityFromRotation(rotation, 4 * CONFIG.FLY_SPEED, this.body.velocity);
+    }
 
-            
-     }
-
-    public updateLocalPosition = (data): void =>
-    {
+    public updateLocalPosition = (data): void => {
         //if (this.getData('nick') === data.nick && this.getData('id') === data.idComponente) {
         this.setX(data.ubicacionX);
         this.setY(data.ubicacionY);
@@ -53,10 +46,8 @@ export class Proyectil extends Componente /*implements Synchronizable*/
         //}
     };
 
-    public notifyPosition(): void
-    {
-        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA,
-        {
+    public notifyPosition(): void {
+        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
             idComponente: this.idComponente,
             tipoComponente: this.tipoComponente,
             ubicacionX: this.x,
@@ -66,15 +57,12 @@ export class Proyectil extends Componente /*implements Synchronizable*/
             sprite: this.sprite,
             sonido: this.sonido,
             tipoProyectil: this.tipoProyectil,
-            cantidad: this.cantidad
+            cantidad: this.cantidad,
         });
     }
 
-
-    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void
-    {
-        if (bodyA.GameObject && bodyB.GameObject)
-        {
+    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {
+        if (bodyA.GameObject && bodyB.GameObject) {
             this.scene.matter.world.removeListener("colision", this.handleCollision);
         }
     }

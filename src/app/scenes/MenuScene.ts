@@ -3,7 +3,8 @@ import * as RestClient from "../services/rest-client";
 const COLOR_ROJO = "ROJO";
 const COLOR_AZUL = "AZUL";
 export class MenuScene extends Phaser.Scene {
-    protected playButton = null;
+    protected playButtonRojo = null;
+    protected playButtonAzul = null;
     protected joinButton = null;
     protected intervalPlayId = null;
     constructor() {
@@ -15,35 +16,71 @@ export class MenuScene extends Phaser.Scene {
     init(data: any) {}
 
     async create() {
-        this.add.image(this.game.renderer.width / 2, this.game.renderer.height * 0.2, CST.IMAGENES.TITULO).setDepth(1);
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
-        this.playButton = this.add
-            .image(this.game.renderer.width / 2, this.renderer.height / 2, CST.IMAGENES.PLAY)
+        this.add
+            .text(this.game.renderer.width / 4, 100, "*** BATALLA AEREA WORLD WAR I ***", {
+                font: "32px Arial",
+                color: "#fff",
+                align: "center",
+            })
+            .setDepth(1)
+            .setVisible(true);
+
+        this.playButtonRojo = this.add
+            .text(this.game.renderer.width / 4, 200, " Crear juego siendo de Los Alieados (rojos) ", {
+                font: "26px Arial",
+                color: "#d20d30",
+                align: "center",
+                backgroundColor: "#fff",
+            })
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
                 clearInterval(this.intervalPlayId);
-                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_ROJO });
+                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_ROJO, desdeCrear: true });
                 this.sound.stopAll();
             });
-        this.joinButton = this.add
-            .image(this.game.renderer.width / 4, this.renderer.height / 4, CST.IMAGENES.PLAY)
+
+        this.playButtonAzul = this.add
+            .text(this.game.renderer.width / 4, 300, " Crear juego siendo de Tripe Alianza (azules) ", {
+                font: "26px Arial",
+                color: "#264085",
+                align: "center",
+                backgroundColor: "#fff",
+            })
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
                 clearInterval(this.intervalPlayId);
-                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 2, color: COLOR_AZUL });
+                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_AZUL, desdeCrear: true });
+                this.sound.stopAll();
+            });
+
+        this.joinButton = this.add
+            .text(this.game.renderer.width / 2, 400, " Unirse a la partida ", {
+                font: "26px Arial",
+                color: "#ffff28",
+                align: "center",
+                backgroundColor: "#fff",
+            })
+            .setDepth(1)
+            .setVisible(false)
+            .on("pointerup", () => {
+                clearInterval(this.intervalPlayId);
+                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 2, color: null, desdeCrear: false });
                 this.sound.stopAll();
             });
 
         this.intervalPlayId = setInterval(async () => {
             let partida = await RestClient.joinPartida();
             if (partida.data.partida == null) {
-                this.playButton.setVisible(true).setInteractive();
+                this.playButtonRojo.setVisible(true).setInteractive();
+                this.playButtonAzul.setVisible(true).setInteractive();
                 this.joinButton.setVisible(false);
             } else {
                 this.joinButton.setVisible(true).setInteractive();
-                this.playButton.setVisible(false);
+                this.playButtonRojo.setVisible(false);
+                this.playButtonAzul.setVisible(false);
             }
         }, 1000);
     }

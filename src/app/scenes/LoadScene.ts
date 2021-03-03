@@ -1,131 +1,93 @@
 import { CST } from "../../CST";
 
-export class LoadScene extends Phaser.Scene
-{
-    constructor()
-    {
-        super
-        ({
+export class LoadScene extends Phaser.Scene {
+    constructor() {
+        super({
             key: CST.SCENES.LOAD,
         });
     }
     init() {}
 
-
-    loadImages()
-    {
+    loadImages() {
         this.load.setPath("./assets/imagenes");
 
-        for (let imagen in CST.IMAGENES)
-        {
+        for (let imagen in CST.IMAGENES) {
             //@ts-ignore
             this.load.image(CST.IMAGENES[imagen], CST.IMAGENES[imagen]);
         }
     }
 
-
-    loadAudio()
-    {
+    loadAudio() {
         this.load.setPath("./assets/audio");
 
-        for (let audio in CST.AUDIO)
-        {
+        for (let audio in CST.AUDIO) {
             //@ts-ignore
             this.load.audio(CST.AUDIO[audio], CST.AUDIO[audio]);
         }
     }
 
-
-    loadSprites()
-    {
+    loadSprites() {
         this.load.setPath("./assets/sprites");
-        for (let sprite in CST.SPRITES)
-        {
+        for (let sprite in CST.SPRITES) {
             //@ts-ignore
             //this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
             //this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite]);
         }
     }
 
-
-    preload()
-    {
+    preload() {
         this.loadImages();
         this.loadAudio();
         this.loadSprites();
-       
+
         //this.loadImages();
         //this.loadAudio();
         //this.loadSprites();
 
-        this.load.spritesheet
-        ({
+        this.load.spritesheet({
             key: "avionROJO",
             url: "avionROJO.png",
-            frameConfig:
-            {
+            frameConfig: {
                 frameWidth: 147,
                 frameHeight: 171,
                 //startFrame:10,
                 //endFrame: 65
             },
-
-            
         });
-        
-        this.load.spritesheet
-        ({
+
+        this.load.spritesheet({
             key: "avionAZUL",
             url: "avionAZUL.png",
-            frameConfig:
-            {
+            frameConfig: {
                 frameWidth: 147,
                 frameHeight: 171,
                 //startFrame:10,
                 //endFrame: 65
             },
-
-            
         });
 
-        
-        this.load.spritesheet
-        ({
+        this.load.spritesheet({
             key: "gas",
             url: "gas.png",
-            frameConfig:
-            {
+            frameConfig: {
                 frameWidth: 50,
                 frameHeight: 50,
                 //startFrame:10,
                 //endFrame: 65
             },
-
-            
         });
 
-
-        this.load.spritesheet
-        ({
+        this.load.spritesheet({
             key: "explosivos",
             url: "explosivos.png",
-            frameConfig:
-            {
+            frameConfig: {
                 frameWidth: 50,
                 frameHeight: 50,
                 //startFrame:10,
                 //endFrame: 65
             },
-
-            
         });
 
-
-
-        
-     
-
-        
         /*
             this.load.spritesheet("cat","./assets/cat.png",{
                 frameHeight: 32,
@@ -133,33 +95,19 @@ export class LoadScene extends Phaser.Scene
             });
             */
 
-
-
-
-
-            
-
-
-
-
-        let loadingBar = this.add.graphics
-        ({
-            fillStyle:
-            {
+        let loadingBar = this.add.graphics({
+            fillStyle: {
                 color: 0xffffff,
             },
         });
-        this.load.on("progress", (percent: number) => 
-        {
+        this.load.on("progress", (percent: number) => {
             loadingBar.fillRect(0, this.game.renderer.height / 2, this.game.renderer.width * percent, 50);
         });
         this.load.on("complete", () => {});
     }
 
-
-    create() 
-    {
+    create() {
         //this.scene.start(CST.SCENES.MENU);
-        this.scene.start(CST.SCENES.MENU)
+        this.scene.start(CST.SCENES.MENU);
     }
 }

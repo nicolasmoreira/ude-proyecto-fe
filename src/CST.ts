@@ -1,19 +1,16 @@
-export const CST = 
-{
-    SCENES: 
-    {
+export const CST = {
+    SCENES: {
         LOAD: "LOAD",
         MENU: "MENU",
         PLAY: "PLAY",
         LobbyScene: "LobbyScene",
-        LateralScene: "LateralScene"
+        LateralScene: "LateralScene",
     },
 
-    IMAGENES:
-    {
-        FONDO: "cielo.png",
+    IMAGENES: {
+        FONDO: "cielo.jpg",
         PLAY: "jugar.png",
-        TITULO: "titulo.png",
+        TITULO: "titulo.jpg",
         FONDOPLAY: "fondoplay.jpg",
         AVION: "avionmenu.png",
         ARTILLERIA: "artilleria.png",
@@ -26,15 +23,13 @@ export const CST =
         PROYECTIL: "proyectil.png",
     },
 
-    AUDIO: 
-    {
+    AUDIO: {
         TITLE: "doom-version.mp3",
     },
 
-    SPRITES: 
-    {
+    SPRITES: {
         AVIONTEST: "aviontest.png",
         avionROJO: "avionROJO.png",
-        gas:"gas.png"
+        gas: "gas.png",
     },
 };
