@@ -147,7 +147,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.sprite,
                 infoDepositoCombustible.sonido,
                 infoDepositoCombustible.tipoProvision,
-                infoDepositoCombustible.cantProvision
+                infoDepositoCombustible.cantProvision,
+                infoDepositoCombustible.idJugador
             );
             depositoCombustible.setScale(0.9);
             this.localPlayer.depositoCombustible = depositoCombustible;
@@ -171,7 +172,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.sprite,
                 infoDepositoExplosivos.sonido,
                 infoDepositoExplosivos.tipoProvision,
-                infoDepositoExplosivos.cantProvision
+                infoDepositoExplosivos.cantProvision,
+                infoDepositoExplosivos.idJugador
             );
             depositoExplosivos.setDepth(10);
             this.localPlayer.depositoExplosivos = depositoExplosivos;
