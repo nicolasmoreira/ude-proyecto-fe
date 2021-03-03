@@ -1,11 +1,9 @@
-import { join } from "path";
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
 import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
 import { Proyectil } from "../models/proyectil";
-import * as WebSocketClient from "../services/web-socket-client";
 
 export class PlayScene extends Phaser.Scene {
     protected initData: any;
@@ -271,21 +269,21 @@ export class PlayScene extends Phaser.Scene {
                 this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
                 this.vidarestante.setText("Vida Restante " + this.avionActual.getVida());
                 this.TieneBombaAvion.setText("Tiene bomba: " + this.avionActual.getTieneBomba());
-                this.physics.overlap(
+                /*this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoCombustible,
                     function (avionActual: Avion, depositoCombustible: Provision) {
                         avionActual.setBarraCombustible(depositoCombustible.getCantidadProvidion());
                     }
-                );
-
+                );*/
+                /*
                 this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoExplosivos,
                     function (avionActual: Avion, depositoExplosivos) {
                         avionActual.setTieneBomba(true);
                     }
-                );
+                );*/
             }
         }
 
