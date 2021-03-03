@@ -2,13 +2,11 @@ import { Componente } from "./componente";
 
 export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
 export const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
-export class Provision extends Componente
-{
-    protected tipoProvision: string;
+export class Provision extends Componente {
+    public tipoProvision: string;
     protected cantProvision: number;
 
-    constructor
-    (
+    constructor(
         scene: Phaser.Scene,
         idComponente: integer,
         tipoComponente: string,
@@ -21,8 +19,7 @@ export class Provision extends Componente
         tipoProvision: string,
         cantProvision: number,
         frame?: number
-    )
-    {
+    ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoProvision = tipoProvision;
         this.cantProvision = cantProvision;
@@ -30,8 +27,7 @@ export class Provision extends Componente
         this.scene.physics.world.enableBody(this, 0);
     }
 
-    public getCantidadProvidion()
-    {
-        return this.cantProvision
+    public getCantidadProvidion() {
+        return this.cantProvision;
     }
 }
