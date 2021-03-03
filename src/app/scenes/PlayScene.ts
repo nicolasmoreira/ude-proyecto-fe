@@ -173,7 +173,7 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.cantProvision,
                 infoDepositoExplosivos.idJugador
             );
-            depositoExplosivos.setDepth(10);
+
             this.localPlayer.depositoExplosivos = depositoExplosivos;
 
             //Torretas

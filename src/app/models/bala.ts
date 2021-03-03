@@ -8,6 +8,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     protected notifyServer: boolean;
     protected altitudAlta: boolean;
     protected tiempo: number;
+    public name = "bala";
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {
         super(scene, x, y, CST.IMAGENES.PROYECTIL);
@@ -37,17 +38,20 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         if (this.active == false) {
             this.idJugador = idJugador;
             this.altitudAlta = altitudAlta;
-            this.tiempo = 1000;
+            this.tiempo = 450;
             this.body.reset(x, y);
             this.setActive(true);
             this.setVisible(true);
             this.setRotation(rotation);
             var desvio = Phaser.Math.Between(10, rotation - 10);
             desvio = desvio / 150;
-            this.scene.physics.velocityFromRotation(rotation + desvio, 6.5 * CONFIG.FLY_SPEED, this.body.velocity);
+            this.scene.physics.velocityFromRotation(rotation + desvio, 9 * CONFIG.FLY_SPEED, this.body.velocity);
         }
     }
 
+    public getAltitudAlta() {
+        return this.altitudAlta;
+    }
     public disparoArtilleria(x, y, xobj, yobj, rotation) {
         if (this.active == false) {
             this.altitudAlta = false;
@@ -56,7 +60,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setActive(true);
             this.setVisible(true);
             this.setRotation(rotation);
-            var desvio = Phaser.Math.Between(-50, 50);
+            var desvio = Phaser.Math.Between(-30, 30);
             //desvio=desvio
             this.scene.physics.moveTo(this, xobj + desvio, yobj + desvio, 4 * CONFIG.FLY_SPEED);
         }
