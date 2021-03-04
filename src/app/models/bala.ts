@@ -73,12 +73,25 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setActive(false);
             this.setVisible(false);
         }
+
+        /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 0.1, true, false);
+        objectos.forEach((ob) => {
+            if (ob.gameObject.name == "avion") {
+                if (ob.gameObject.idJugador != this.idJugador) {
+                    if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                        this.x = 2780;
+                        this.y = 1240;
+                    }
+                }
+            }
+        });*/
+
         this.notifyPosition();
     }
 
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
-            console.log("entro");
+            //console.log("entro");
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setVisible(data.visible);
