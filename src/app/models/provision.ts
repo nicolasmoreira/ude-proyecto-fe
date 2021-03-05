@@ -10,9 +10,9 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     protected tipoProvision: string;
     protected cantProvision: number;
     protected selectable: boolean;
-    private notifyServer: boolean;
-    public idJugador: number;
-    public vivo: boolean;
+    protected notifyServer: boolean;
+    protected idJugador: number;
+    protected vivo: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -60,8 +60,11 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
         this.vida = x;
     }
 
-    preUpdate() {
-        // this.notifyPosition(); // descomentar una vez solucionado el websocket
+    preUpdate(time, delta) {
+       // if (this.vida > 0){
+
+        this.notifyPosition(); // descomentar una vez solucionado el websocket
+        //}
     }
 
     public destruir() {
@@ -76,7 +79,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
 
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
-            console.log("entro");
+            //console.log("entro");
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setTexture(data.texture);
@@ -95,7 +98,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
                 vida: this.vida,
                 sprite: this.sprite,
                 sonido: this.sonido,
-                texture: this.texture,
+                //texture: this.texture,                
             });
         }
     }
