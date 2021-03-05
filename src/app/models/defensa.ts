@@ -3,6 +3,7 @@ import { Proyectil } from "./proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Bala } from "./bala";
+import CONFIG from "../common/config";
 
 const TIPO_DEFENSA_TORRETA = "TORRETA";
 const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
@@ -18,6 +19,7 @@ export class Defensa extends Componente implements Synchronizable {
     protected notifyServer: boolean;
     protected vivo: boolean;
     protected selectable: boolean;
+    protected enfocado: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -48,6 +50,9 @@ export class Defensa extends Componente implements Synchronizable {
         this.notifyServer = notifyServer;
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
+        this.setInteractive();
+        this.enfocado = false;
+        //this.visible = false;
         this.setCircle(200, -100, -100);
         this.vida = 5;
         this.vivo = true;
@@ -105,6 +110,30 @@ export class Defensa extends Componente implements Synchronizable {
     }
 
     preUpdate() {
+        /*
+        this.on("pointerdown", function seleccionar() {
+            if (this.selectable) {
+                CONFIG.artilleriaEnfocada = this.idComponente;
+                console.log("me seleccionarion" + this.idComponente);
+            }
+        });
+
+        if (CONFIG.artilleriaEnfocada == this.idComponente) {
+            this.scene.input.on(
+                "pointerdown",
+                function (pointer) {
+                    var target = new Phaser.Math.Vector2();
+                    target.x = pointer.x;
+                    target.y = pointer.y;
+                    console.log(target);
+
+                    // Move at 200 px/s:
+                    this.scene.physics.moveToObject(this, target, 200);
+                    console.log("me movieorn a " + target);
+                },
+                this
+            );
+        }*/
         /* if (this.vivo == false) {
             this.destruir();
         }*/
@@ -112,6 +141,7 @@ export class Defensa extends Componente implements Synchronizable {
             var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
             objectos.forEach((ob) => {
                 if (ob.gameObject.name == "avion") {
+                    this.visible = true;
                     if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                         this.bala.disparoArtilleria(
                             this.x,
@@ -121,7 +151,12 @@ export class Defensa extends Componente implements Synchronizable {
                             ob.gameObject.rotation
                         );
                     }
-                }
+                } /*else {
+                    
+                    if (!this.selectable) {
+                        this.visible = false;
+                    }
+                }*/
             });
 
             var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
