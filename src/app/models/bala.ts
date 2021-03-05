@@ -9,6 +9,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     protected altitudAlta: boolean;
     protected tiempo: number;
     public name = "bala";
+    //public impacto: boolean;
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {
         super(scene, x, y, CST.IMAGENES.PROYECTIL);
@@ -22,6 +23,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.notifyServer = notifyServer;
         this.setScale(0.3);
         this.setDepth(10);
+        // this.impacto = false;
         WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_AVION, this.updateLocalPosition);
     }
 
@@ -29,6 +31,10 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.tiempo = t;
     }
 
+    /*public setPosition(x:number,y:number)
+    {
+        this.x=
+    }*/
     public setAltitudAlta(a: boolean) {
         this.altitudAlta = a;
     }
@@ -49,6 +55,14 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         }
     }
 
+    public test(x, y) {
+        this.x = x;
+        this.y = y;
+        console.log("porque no se va");
+    }
+    /*public setImpacto(x: boolean) {
+        this.impacto = x;
+    }*/
     public getAltitudAlta() {
         return this.altitudAlta;
     }
@@ -67,6 +81,12 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     }
     preUpdate(time, delta) {
         this.tiempo = this.tiempo - delta;
+        /*if (this.impacto) {
+            this.x = 2280;
+            this.y = 1720;
+            this.setActive(false);
+            this.setVisible(false);
+        }*/
         if (this.tiempo < 0) {
             this.x = 2280;
             this.y = 1720;
@@ -74,13 +94,14 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setVisible(false);
         }
 
-        /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 0.1, true, false);
+        /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 1, true, false);
         objectos.forEach((ob) => {
             if (ob.gameObject.name == "avion") {
                 if (ob.gameObject.idJugador != this.idJugador) {
                     if (ob.gameObject.altitudAlta == this.altitudAlta) {
                         this.x = 2780;
                         this.y = 1240;
+                        ob.gameObject.bajarVida(1);
                     }
                 }
             }
@@ -99,6 +120,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setTiempo(data.tiempo);
             this.setAltitudAlta(data.altitudAlta);
             this.setRotation(data.rotation);
+            // this.setImpacto(data.impacto);
         }
     };
 
@@ -114,6 +136,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
                 tiempo: this.tiempo,
                 altitudAlta: this.altitudAlta,
                 rotation: this.rotation,
+                // impacto: this.impacto,
             });
         }
     }

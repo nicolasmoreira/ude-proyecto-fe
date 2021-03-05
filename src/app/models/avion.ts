@@ -2,7 +2,7 @@ import CONFIG from "../common/config";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
-import { Game } from "phaser";
+import { Game, GameObjects } from "phaser";
 import { Proyectil } from "./proyectil";
 import { Bala } from "./bala";
 
@@ -285,7 +285,9 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                     this.setAngularVelocity(0);
                 }
                 if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)) {
-                    this.disparar(this.x, this.y, this.rotation);
+                    if (this.selectable) {
+                        this.disparar(this.x, this.y, this.rotation);
+                    }
                 }
                 /*
                 if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 100)) {
@@ -334,11 +336,12 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                                 if (this.imunidad < 0) {
                                     this.bajarVida(1);
                                     this.imunidad = 25;
+                                    ob.gameObject.x = 2720;
+                                    ob.gameObject.y = 1720;
                                 }
-
-                                ob.gameObject.x = 2720;
-                                ob.gameObject.y = 1720;
-
+                                //ob.gameObject.test(2720, 1720);
+                                //ob.gameObject.setVisible(false);
+                                //ob.gameObject.setImpacto(true);
                                 /*if (this.vida == 0) {
                                     this.x = 2720;
                                     this.y = 1720;
@@ -353,8 +356,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                                 //ob.gameObject.bajarVida(5);
                                 /*this.x = 2720;
                                 this.y = 1720;*/
-                                ob.gameObject.x = 2720;
-                                ob.gameObject.y = 1720;
+                                //ob.gameObject.x = 2720;
+                                //ob.gameObject.y = 1720;
                                 //this.destroy()
                             }
                         }

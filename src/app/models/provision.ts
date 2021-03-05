@@ -1,11 +1,16 @@
 import { CST } from "../../CST";
 import { Componente } from "./componente";
+import * as WebSocketClient from "../services/web-socket-client";
+import { GAME_EVENTS } from "../common/events";
+import { Juego } from "../../main";
 
 export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
 export const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
-export class Provision extends Componente {
+export class Provision extends Componente implements Synchronizable, Colisionable {
     protected tipoProvision: string;
     protected cantProvision: number;
+    protected selectable: boolean;
+    private notifyServer: boolean;
     public idJugador: number;
     public vivo: boolean;
 
@@ -22,6 +27,8 @@ export class Provision extends Componente {
         tipoProvision: string,
         cantProvision: number,
         idJugador: integer,
+        notifyServer: boolean,
+        selectable: boolean,
         frame?: number
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
@@ -31,6 +38,9 @@ export class Provision extends Componente {
         this.vivo = true;
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
+        this.notifyServer = notifyServer;
+        this.selectable = selectable;
+        WebSocketClient.addObjecthandler(GAME_EVENTS.DESTRUCCION_PROVISION, this.updateLocalPosition);
     }
 
     public setEstado(x: boolean) {
@@ -46,6 +56,13 @@ export class Provision extends Componente {
     public getEstado() {
         return this.vivo;
     }
+    public setVida(x: number) {
+        this.vida = x;
+    }
+
+    preUpdate() {
+        // this.notifyPosition(); // descomentar una vez solucionado el websocket
+    }
 
     public destruir() {
         if (this.tipoProvision == "EXPLOSIVOS") {
@@ -56,4 +73,32 @@ export class Provision extends Componente {
             this.setTexture("gas", 1);
         }
     }
+
+    public updateLocalPosition = (data): void => {
+        if (this.idComponente == data.idComponente) {
+            console.log("entro");
+            this.setX(data.ubicacionX);
+            this.setY(data.ubicacionY);
+            this.setTexture(data.texture);
+            this.setVida(data.vida);
+        }
+    };
+    public notifyPosition(): void {
+        if (this.notifyServer) {
+            WebSocketClient.notifyServer(GAME_EVENTS.DESTRUCCION_PROVISION, {
+                idJugador: this.idJugador,
+                idComponente: this.idComponente,
+                tipoComponente: this.tipoComponente,
+                ubicacionX: this.x,
+                ubicacionY: this.y,
+                rotacion: this.rotation,
+                vida: this.vida,
+                sprite: this.sprite,
+                sonido: this.sonido,
+                texture: this.texture,
+            });
+        }
+    }
+
+    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {}
 }
