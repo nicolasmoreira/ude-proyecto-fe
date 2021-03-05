@@ -201,7 +201,8 @@ export class PlayScene extends Phaser.Scene {
                 this.proyectil,
                 "spriteLteral",
                 infoTorreta.idJugador,
-                infoTorreta.notifyServer
+                infoTorreta.notifyServer,
+                infoTorreta.selectable
             );
             torreta.setScale(0.15);
             this.localPlayer.torreta = torreta;
@@ -233,7 +234,8 @@ export class PlayScene extends Phaser.Scene {
                     this.proyectil,
                     "spriteLteral",
                     infoAr.idJugador,
-                    infoAr.notifyServer
+                    infoAr.notifyServer,
+                    infoAr.selectable
                 );
 
                 /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)

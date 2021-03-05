@@ -16,7 +16,8 @@ export class Defensa extends Componente implements Synchronizable {
     protected idJugador: integer;
     protected bala: Bala;
     protected notifyServer: boolean;
-    public vivo: boolean;
+    protected vivo: boolean;
+    protected selectable: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -34,7 +35,8 @@ export class Defensa extends Componente implements Synchronizable {
         municion: Proyectil,
         spriteLateral: string,
         idJugador: integer,
-        notifyServer: boolean
+        notifyServer: boolean,
+        selectable: boolean
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
         this.tipoDefensa = tipoDefensa;
@@ -49,6 +51,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.setCircle(200, -100, -100);
         this.vida = 5;
         this.vivo = true;
+        this.selectable = selectable;
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
     }
