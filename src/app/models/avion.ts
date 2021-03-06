@@ -215,84 +215,169 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 */
 
     preUpdate(time, delta) {
-        this.imunidad = this.imunidad - 1;
-        if (this.vida > 0 && this.barraCombustible > 0 && this.vivo) {
-            if (this.semueve == true) {
-                if (this.altitudAlta == false) {
-                    if (this.tieneBomba) {
-                        this.scene.physics.velocityFromRotation(
-                            this.rotation,
-                            1 * CONFIG.FLY_SPEED,
-                            this.body.velocity
-                        );
-                        this.barraCombustible = this.barraCombustible - 0.0277;
-                        this.setScale(0.3 * CONFIG.SPRITE_SIZE);
+        if (!CONFIG.PAUSADO) {
+            this.imunidad = this.imunidad - 1;
+            if (this.vida > 0 && this.barraCombustible > 0 && this.vivo) {
+                if (this.semueve == true) {
+                    if (this.altitudAlta == false) {
+                        if (this.tieneBomba) {
+                            this.scene.physics.velocityFromRotation(
+                                this.rotation,
+                                1 * CONFIG.FLY_SPEED,
+                                this.body.velocity
+                            );
+                            this.barraCombustible = this.barraCombustible - 0.0277;
+                            this.setScale(0.3 * CONFIG.SPRITE_SIZE);
+                        } else {
+                            this.scene.physics.velocityFromRotation(
+                                this.rotation,
+                                2 * CONFIG.FLY_SPEED,
+                                this.body.velocity
+                            );
+                            this.barraCombustible = this.barraCombustible - 0.01388;
+                            this.setScale(0.3 * CONFIG.SPRITE_SIZE);
+                        }
                     } else {
-                        this.scene.physics.velocityFromRotation(
-                            this.rotation,
-                            2 * CONFIG.FLY_SPEED,
-                            this.body.velocity
-                        );
-                        this.barraCombustible = this.barraCombustible - 0.01388;
-                        this.setScale(0.3 * CONFIG.SPRITE_SIZE);
-                    }
-                } else {
-                    if (this.tieneBomba == false) {
-                        this.scene.physics.velocityFromRotation(
-                            this.rotation,
-                            1 * CONFIG.FLY_SPEED,
-                            this.body.velocity
-                        );
-                        this.barraCombustible = this.barraCombustible - 0.0277;
-                        this.setScale(0.5 * CONFIG.SPRITE_SIZE);
+                        if (this.tieneBomba == false) {
+                            this.scene.physics.velocityFromRotation(
+                                this.rotation,
+                                1 * CONFIG.FLY_SPEED,
+                                this.body.velocity
+                            );
+                            this.barraCombustible = this.barraCombustible - 0.0277;
+                            this.setScale(0.5 * CONFIG.SPRITE_SIZE);
+                        }
                     }
                 }
-            }
-            this.on("pointerdown", function seleccionar() {
-                CONFIG.avionEnfocado = this.idComponente;
-                this.semueve = true;
-            });
-            if (CONFIG.avionEnfocado == this.idComponente && this.enfocado) {
-                if (this.cursorKeys.left.isDown) {
+                this.on("pointerdown", function seleccionar() {
+                    CONFIG.avionEnfocado = this.idComponente;
                     this.semueve = true;
-                    if (this.altitudAlta == true) {
-                        this.setAngularVelocity(-CONFIG.FLY_SPEED);
-                    } else {
-                        this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
-                    }
-                }
-                if (this.cursorKeys.right.isDown) {
-                    this.semueve = true;
-                    if (this.altitudAlta == true) {
-                        this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
-                    } else {
-                        this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
-                    }
-                }
-                if (this.cursorKeys.up.isDown) {
-                    if (this.tieneBomba == false) {
+                });
+                if (CONFIG.avionEnfocado == this.idComponente && this.enfocado) {
+                    if (this.cursorKeys.left.isDown) {
                         this.semueve = true;
-                        this.altitudAlta = true;
-                        this.setDepth(2);
+                        if (this.altitudAlta == true) {
+                            this.setAngularVelocity(-CONFIG.FLY_SPEED);
+                        } else {
+                            this.setAngularVelocity(-2 * CONFIG.FLY_SPEED);
+                        }
+                    }
+                    if (this.cursorKeys.right.isDown) {
+                        this.semueve = true;
+                        if (this.altitudAlta == true) {
+                            this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
+                        } else {
+                            this.setAngularVelocity(2 * CONFIG.FLY_SPEED);
+                        }
+                    }
+                    if (this.cursorKeys.up.isDown) {
+                        if (this.tieneBomba == false) {
+                            this.semueve = true;
+                            this.altitudAlta = true;
+                            this.setDepth(2);
+                        }
+                    }
+                    if (this.cursorKeys.down.isDown) {
+                        this.semueve = true;
+                        this.altitudAlta = false;
+                        this.setDepth(1);
+                    }
+                    if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
+                        this.setAngularVelocity(0);
+                    }
+                    if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)) {
+                        if (this.selectable) {
+                            this.disparar(this.x, this.y, this.rotation);
+                        }
+                    }
+                    /*
+                    if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 100)) {
+                        var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
+                        objectos.forEach((ob) => {
+                            if (ob.gameObject.tipoProvision == "EXPLOSIVOS" && this.altitudAlta == false) {
+                                if (ob.gameObject.getIdJugador() == this.idJugador) {
+                                    if (ob.gameObject.getEstado()) {
+                                        this.tieneBomba = true;
+                                    }
+                                } else {
+                                    if (this.tieneBomba == true) {
+                                        this.tieneBomba = false;
+                                        ob.gameObject.destruir();
+                                        ob.gameObject.setEstado(false);
+                                    }
+                                }
+
+                                //console.log(ob.gameObject.getEstado());
+                            }
+                            if (ob.gameObject.tipoProvision == "COMBUSTIBLE" && this.altitudAlta == false) {
+                                if (this.tieneBomba) {
+                                    this.tieneBomba = false;
+                                    ob.gameObject.destruir();
+                                    ob.gameObject.setEstado(false);
+                                }
+                            }
+                        });
+                    }*/
+                    /*if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
+                        //tirar bomba
+                    }*/
+                } else {
+                    if (this.enfocado == false && this.semueve) {
+                        this.setAngularVelocity(45);
+                        this.scene.physics.velocityFromRotation(this.rotation, 20, this.body.velocity);
                     }
                 }
-                if (this.cursorKeys.down.isDown) {
-                    this.semueve = true;
-                    this.altitudAlta = false;
-                    this.setDepth(1);
-                }
-                if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
-                    this.setAngularVelocity(0);
-                }
-                if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)) {
+                this.notifyPosition();
+                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
+                objectos.forEach((ob) => {
                     if (this.selectable) {
-                        this.disparar(this.x, this.y, this.rotation);
-                    }
-                }
-                /*
-                if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 100)) {
-                    var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
-                    objectos.forEach((ob) => {
+                        if (ob.gameObject.name == "bala") {
+                            if (ob.gameObject.idJugador != this.idJugador) {
+                                if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                                    if (this.imunidad < 0) {
+                                        this.bajarVida(1);
+                                        this.imunidad = 25;
+                                        ob.gameObject.x = 2720;
+                                        ob.gameObject.y = 1720;
+                                    }
+                                    //ob.gameObject.test(2720, 1720);
+                                    //ob.gameObject.setVisible(false);
+                                    //ob.gameObject.setImpacto(true);
+                                    /*if (this.vida == 0) {
+                                        this.x = 2720;
+                                        this.y = 1720;
+                                    }*/
+                                }
+                            }
+                        } else {
+                            if (ob.gameObject.name == "avion" && ob.gameObject.idJugador != this.idJugador) {
+                                if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                                    console.log("chocaron");
+                                    this.bajarVida(5);
+                                    //ob.gameObject.bajarVida(5);
+                                    /*this.x = 2720;
+                                    this.y = 1720;*/
+                                    //ob.gameObject.x = 2720;
+                                    //ob.gameObject.y = 1720;
+                                    //this.destroy()
+                                }
+                            }
+                        }
+                        if (ob.gameObject.tipoProvision == "COMBUSTIBLE" && this.altitudAlta == false) {
+                            if (ob.gameObject.getIdJugador() == this.idJugador) {
+                                if (ob.gameObject.getEstado()) {
+                                    //console.log("Cargue");
+                                    //console.log(ob.gameObject.getIdJugador());
+                                    this.setBarraCombustible(260);
+                                }
+                            } else {
+                                if (this.tieneBomba) {
+                                    this.tieneBomba = false;
+                                    ob.gameObject.destruir();
+                                    ob.gameObject.setEstado(false);
+                                }
+                            }
+                        }
                         if (ob.gameObject.tipoProvision == "EXPLOSIVOS" && this.altitudAlta == false) {
                             if (ob.gameObject.getIdJugador() == this.idJugador) {
                                 if (ob.gameObject.getEstado()) {
@@ -303,106 +388,27 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                                     this.tieneBomba = false;
                                     ob.gameObject.destruir();
                                     ob.gameObject.setEstado(false);
+                                    console.log(ob.gameObject.getEstado());
                                 }
                             }
-
                             //console.log(ob.gameObject.getEstado());
                         }
-                        if (ob.gameObject.tipoProvision == "COMBUSTIBLE" && this.altitudAlta == false) {
-                            if (this.tieneBomba) {
-                                this.tieneBomba = false;
-                                ob.gameObject.destruir();
-                                ob.gameObject.setEstado(false);
-                            }
-                        }
-                    });
-                }*/
-                /*if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 600)) {
-                    //tirar bomba
-                }*/
+                    }
+                });
             } else {
-                if (this.enfocado == false && this.semueve) {
-                    this.setAngularVelocity(45);
-                    this.scene.physics.velocityFromRotation(this.rotation, 20, this.body.velocity);
-                }
-            }
-            this.notifyPosition();
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
-            objectos.forEach((ob) => {
-                if (this.selectable) {
-                    if (ob.gameObject.name == "bala") {
-                        if (ob.gameObject.idJugador != this.idJugador) {
-                            if (ob.gameObject.altitudAlta == this.altitudAlta) {
-                                if (this.imunidad < 0) {
-                                    this.bajarVida(1);
-                                    this.imunidad = 25;
-                                    ob.gameObject.x = 2720;
-                                    ob.gameObject.y = 1720;
-                                }
-                                //ob.gameObject.test(2720, 1720);
-                                //ob.gameObject.setVisible(false);
-                                //ob.gameObject.setImpacto(true);
-                                /*if (this.vida == 0) {
-                                    this.x = 2720;
-                                    this.y = 1720;
-                                }*/
-                            }
-                        }
-                    } else {
-                        if (ob.gameObject.name == "avion" && ob.gameObject.idJugador != this.idJugador) {
-                            if (ob.gameObject.altitudAlta == this.altitudAlta) {
-                                console.log("chocaron");
-                                this.bajarVida(5);
-                                //ob.gameObject.bajarVida(5);
-                                /*this.x = 2720;
-                                this.y = 1720;*/
-                                //ob.gameObject.x = 2720;
-                                //ob.gameObject.y = 1720;
-                                //this.destroy()
-                            }
-                        }
-                    }
-                    if (ob.gameObject.tipoProvision == "COMBUSTIBLE" && this.altitudAlta == false) {
-                        if (ob.gameObject.getIdJugador() == this.idJugador) {
-                            if (ob.gameObject.getEstado()) {
-                                //console.log("Cargue");
-                                //console.log(ob.gameObject.getIdJugador());
-                                this.setBarraCombustible(260);
-                            }
-                        } else {
-                            if (this.tieneBomba) {
-                                this.tieneBomba = false;
-                                ob.gameObject.destruir();
-                                ob.gameObject.setEstado(false);
-                            }
-                        }
-                    }
-                    if (ob.gameObject.tipoProvision == "EXPLOSIVOS" && this.altitudAlta == false) {
-                        if (ob.gameObject.getIdJugador() == this.idJugador) {
-                            if (ob.gameObject.getEstado()) {
-                                this.tieneBomba = true;
-                            }
-                        } else {
-                            if (this.tieneBomba == true) {
-                                this.tieneBomba = false;
-                                ob.gameObject.destruir();
-                                ob.gameObject.setEstado(false);
-                            }
-                        }
-                        //console.log(ob.gameObject.getEstado());
-                    }
-                }
-            });
-        } else {
-            //cero de vida o cero de nafta
-            // this.sinNafta();
-            //this.destroy();
+                //cero de vida o cero de nafta
+                // this.sinNafta();
+                //this.destroy();
 
-            this.vivo = false;
-            this.x = 2720;
-            this.y = 1720;
-            this.body.stop();
-            this.notifyPosition();
+                this.vivo = false;
+                this.x = 2720;
+                this.y = 1720;
+                this.body.stop();
+                this.notifyPosition();
+            }
+        } else {
+            this.scene.physics.velocityFromRotation(this.rotation, 0, this.body.velocity);
+            this.setAngularVelocity(0);
         }
     }
 

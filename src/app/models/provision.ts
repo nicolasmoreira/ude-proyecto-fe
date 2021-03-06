@@ -61,16 +61,23 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     }
 
     preUpdate(time, delta) {
-       // if (this.vida > 0){
+        // if (this.vida > 0){
 
+        if (!this.vivo) {
+            this.destruir();
+        }
         this.notifyPosition(); // descomentar una vez solucionado el websocket
         //}
     }
 
+    public cambiarTextura(x: string) {
+        this.setTexture(x);
+    }
     public destruir() {
+        console.log("fui destruido");
         if (this.tipoProvision == "EXPLOSIVOS") {
             this.setTexture("explosivos", 4);
-            //console.log("fui destruido");
+            console.log("fui destruido");
             this.vivo = false;
         } else {
             this.setTexture("gas", 1);
@@ -79,11 +86,11 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
 
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
-            //console.log("entro");
+            // console.log("entrooooo");
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
-            this.setTexture(data.texture);
             this.setVida(data.vida);
+            this.setEstado(data.vivo);
         }
     };
     public notifyPosition(): void {
@@ -98,7 +105,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
                 vida: this.vida,
                 sprite: this.sprite,
                 sonido: this.sonido,
-                //texture: this.texture,                
+                vivo: this.vivo,
             });
         }
     }

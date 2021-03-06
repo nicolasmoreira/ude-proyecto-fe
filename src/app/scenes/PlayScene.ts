@@ -30,6 +30,7 @@ export class PlayScene extends Phaser.Scene {
     protected combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
     protected vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
     protected TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
+    protected pausar: Phaser.GameObjects.Text;
     protected avionActual: Avion;
     protected cursorkeys: {
         left: any;
@@ -81,6 +82,8 @@ export class PlayScene extends Phaser.Scene {
         this.TieneBombaAvion = this.add.text(10, 90, "Tiene bomba", { font: "16px Courier" }).setDepth(10);
         this.TieneBombaAvion.setFill("red");
         this.TieneBombaAvion.setBackgroundColor("black");
+        this.pausar = this.add.text(150, 50, "Pausar", { font: "16px Courier" }).setDepth(10);
+        this.pausar.setInteractive();
         this.proyectil = new Proyectil(
             this,
             5,
@@ -291,6 +294,17 @@ export class PlayScene extends Phaser.Scene {
                 this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
                 this.vidarestante.setText("Vida Restante " + this.avionActual.getVida());
                 this.TieneBombaAvion.setText("Tiene bomba: " + this.avionActual.getTieneBomba());
+                this.pausar.on("pointerup", async () => {
+                    if (this.pausar.text == "Pausar") {
+                        CONFIG.PAUSADO = true;
+
+                        this.pausar.setText("Reanudar");
+                    } else {
+                        this.pausar.setText("Pausar");
+                        CONFIG.PAUSADO = false;
+                    }
+                });
+
                 /*this.physics.overlap(
                     this.avionActual,
                     this.localPlayer.depositoCombustible,

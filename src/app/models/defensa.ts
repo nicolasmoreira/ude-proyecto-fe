@@ -110,7 +110,8 @@ export class Defensa extends Componente implements Synchronizable {
     }
 
     preUpdate() {
-        /*
+        if (CONFIG.PAUSADO == false) {
+            /*
         this.on("pointerdown", function seleccionar() {
             if (this.selectable) {
                 CONFIG.artilleriaEnfocada = this.idComponente;
@@ -134,34 +135,35 @@ export class Defensa extends Componente implements Synchronizable {
                 this
             );
         }*/
-        /* if (this.vivo == false) {
+            /* if (this.vivo == false) {
             this.destruir();
         }*/
-        if (this.vivo) {
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
-            objectos.forEach((ob) => {
-                if (ob.gameObject.name == "avion") {
-                    this.visible = true;
-                    if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
-                        this.bala.disparoArtilleria(
-                            this.x,
-                            this.y,
-                            ob.gameObject.x,
-                            ob.gameObject.y,
-                            ob.gameObject.rotation
-                        );
-                    }
-                } /*else {
+            if (this.vivo) {
+                //console.log(CONFIG.PAUSADO);
+                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
+                objectos.forEach((ob) => {
+                    if (ob.gameObject.name == "avion") {
+                        this.visible = true;
+                        if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
+                            this.bala.disparoArtilleria(
+                                this.x,
+                                this.y,
+                                ob.gameObject.x,
+                                ob.gameObject.y,
+                                ob.gameObject.rotation
+                            );
+                        }
+                    } /*else {
                     
                     if (!this.selectable) {
                         this.visible = false;
                     }
                 }*/
-            });
+                });
 
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
-            objectos.forEach((ob) => {
-                /*
+                /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
+                objectos.forEach((ob) => {
+                    /*
                 if (ob.gameObject.name == "bala") {
                     if (ob.gameObject.idJugador != this.idJugador && ob.gameObject.getAltitudAlta() == false) {
                         this.recibirDanio();
@@ -173,7 +175,9 @@ export class Defensa extends Componente implements Synchronizable {
                         }
                     }
                 }*/
-            });
+                //});
+            }
+        } else {
         }
         this.notifyPosition();
     }
