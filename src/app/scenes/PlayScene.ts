@@ -4,6 +4,7 @@ import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
 import { Proyectil } from "../models/proyectil";
+import * as RestClient from "../services/rest-client";
 
 export class PlayScene extends Phaser.Scene {
     protected initData: any;
@@ -54,6 +55,21 @@ export class PlayScene extends Phaser.Scene {
 
     async create() {
         this.physics.world.setBoundsCollision();
+
+        this.add
+            .text(10, 120, "GUARDAR PARTIDA", {
+                font: "16px Courier",
+                color: "#264085",
+                align: "center",
+                backgroundColor: "#fff",
+            })
+            .setDepth(10)
+            .setVisible(true)
+            .setInteractive()
+            .on("pointerup", async () => {
+                await RestClient.salvarPartida("NOMBRE_FIJO");
+            });
+
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
         //this.scene.run('LateralScene')
         this.combustibleRestante = this.add.text(10, 10, "Combustible", { font: "16px Courier" }).setDepth(10);
