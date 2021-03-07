@@ -78,8 +78,8 @@ export class LoadScene extends Phaser.Scene {
         });
 
         this.load.spritesheet({
-            key: "explosivos",
-            url: "explosivos.png",
+            key: "DERexplosivos",
+            url: "DERexplosivos.png",
             frameConfig: {
                 frameWidth: 50,
                 frameHeight: 50,
@@ -87,7 +87,16 @@ export class LoadScene extends Phaser.Scene {
                 //endFrame: 65
             },
         });
-
+        this.load.spritesheet({
+            key: "IZQexplosivos",
+            url: "IZQexplosivos.png",
+            frameConfig: {
+                frameWidth: 50,
+                frameHeight: 50,
+                //startFrame:10,
+                //endFrame: 65
+            },
+        });
         /*
             this.load.spritesheet("cat","./assets/cat.png",{
                 frameHeight: 32,

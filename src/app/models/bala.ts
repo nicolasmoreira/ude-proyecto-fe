@@ -2,13 +2,15 @@ import { CST } from "../../CST";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../common/events";
 import CONFIG from "../common/config";
+export const TIPO_BALA = "BALA";
+
 export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable, Colisionable {
     protected idJugador: integer;
     protected idComponente: integer;
     protected notifyServer: boolean;
     protected altitudAlta: boolean;
     protected tiempo: number;
-    public name = "bala";
+    public name = TIPO_BALA; //"bala";
     //public impacto: boolean;
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {

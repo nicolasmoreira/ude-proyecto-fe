@@ -4,6 +4,7 @@ import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Bala } from "./bala";
 import CONFIG from "../common/config";
+import { TIPO_AVION } from "./avion";
 
 const TIPO_DEFENSA_TORRETA = "TORRETA";
 const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
@@ -59,6 +60,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.selectable = selectable;
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
+        console.log("el sprite de la defensa " + this.sprite);
     }
 
     public updateLocalPosition = (data): void => {
@@ -142,7 +144,7 @@ export class Defensa extends Componente implements Synchronizable {
                 //console.log(CONFIG.PAUSADO);
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
                 objectos.forEach((ob) => {
-                    if (ob.gameObject.name == "avion") {
+                    if (ob.gameObject.name == TIPO_AVION) {
                         this.visible = true;
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             this.bala.disparoArtilleria(
@@ -164,7 +166,7 @@ export class Defensa extends Componente implements Synchronizable {
                 /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
                 objectos.forEach((ob) => {
                     /*
-                if (ob.gameObject.name == "bala") {
+                if (ob.gameObject.name == TIPO_BALA) {
                     if (ob.gameObject.idJugador != this.idJugador && ob.gameObject.getAltitudAlta() == false) {
                         this.recibirDanio();
                         console.log("soy artilleria y me pegaron" + this.vida);

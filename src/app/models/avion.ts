@@ -5,6 +5,9 @@ import { Componente } from "./componente";
 import { Game, GameObjects } from "phaser";
 import { Proyectil } from "./proyectil";
 import { Bala } from "./bala";
+import { TIPO_BALA } from "./bala";
+import { TIPO_PROVISION_EXPLOSIVOS } from "./provision";
+export const TIPO_AVION = "AVION";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
@@ -18,7 +21,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
-    public name = "avion";
+    public name = this.tipoComponente; //"avion";
     public imunidad: number;
     private bala: Bala;
     private vivo: Boolean;
@@ -331,7 +334,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
                 objectos.forEach((ob) => {
                     if (this.selectable) {
-                        if (ob.gameObject.name == "bala") {
+                        if (ob.gameObject.name == TIPO_BALA) {
                             if (ob.gameObject.idJugador != this.idJugador) {
                                 if (ob.gameObject.altitudAlta == this.altitudAlta) {
                                     if (this.imunidad < 0) {
@@ -350,10 +353,10 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                                 }
                             }
                         } else {
-                            if (ob.gameObject.name == "avion" && ob.gameObject.idJugador != this.idJugador) {
+                            if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                                 if (ob.gameObject.altitudAlta == this.altitudAlta) {
                                     console.log("chocaron");
-                                    this.bajarVida(5);
+                                    this.setVida(0); //bajarVida(5);
                                     //ob.gameObject.bajarVida(5);
                                     /*this.x = 2720;
                                     this.y = 1720;*/
@@ -378,7 +381,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                                 }
                             }
                         }
-                        if (ob.gameObject.tipoProvision == "EXPLOSIVOS" && this.altitudAlta == false) {
+                        if (ob.gameObject.tipoProvision == TIPO_PROVISION_EXPLOSIVOS && this.altitudAlta == false) {
                             if (ob.gameObject.getIdJugador() == this.idJugador) {
                                 if (ob.gameObject.getEstado()) {
                                     this.tieneBomba = true;
