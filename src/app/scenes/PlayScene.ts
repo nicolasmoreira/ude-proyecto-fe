@@ -58,7 +58,7 @@ export class PlayScene extends Phaser.Scene {
         this.physics.world.setBoundsCollision();
 
         this.add
-            .text(10, 120, "GUARDAR PARTIDA", {
+            .text(10, 120, "SALVAR PARTIDA", {
                 font: "16px Courier",
                 color: "#264085",
                 align: "center",
@@ -68,7 +68,10 @@ export class PlayScene extends Phaser.Scene {
             .setVisible(true)
             .setInteractive()
             .on("pointerup", async () => {
-                await RestClient.salvarPartida("NOMBRE_FIJO");
+                const c = confirm("Desea guardar la partida actual?");
+                if (c) {
+                    await RestClient.salvarPartida();
+                }
             });
 
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)

@@ -7,6 +7,7 @@ export class MenuScene extends Phaser.Scene {
     protected playButtonAzul = null;
     protected joinButton = null;
     protected intervalPlayId = null;
+    protected partidasGuardadas: Array<any> = new Array();
     constructor() {
         super({
             key: CST.SCENES.MENU,
@@ -81,24 +82,18 @@ export class MenuScene extends Phaser.Scene {
                 this.joinButton.setVisible(true).setInteractive();
                 this.playButtonRojo.setVisible(false);
                 this.playButtonAzul.setVisible(false);
+                this.partidasGuardadas.forEach((partidaGuardada) => {
+                    partidaGuardada.setVisible(false);
+                });
             }
         }, 1000);
 
         setTimeout(async () => {
             let partidas = await RestClient.listadoPartidas();
             if (partidas.data.partidas) {
-                this.add
-                    .text(this.game.renderer.width / 4, 500, " Partidas cargadas: ", {
-                        font: "22px Arial",
-                        color: "#264085",
-                        align: "center",
-                        backgroundColor: "#fff",
-                    })
-                    .setDepth(1)
-                    .setVisible(true);
-                partidas.data.partidas.forEach((partida, index) => {
+                this.partidasGuardadas.push(
                     this.add
-                        .text(this.game.renderer.width / 4, 550 + index * 30, partida.nombre_partida, {
+                        .text(this.game.renderer.width / 4, 500, " Partidas cargadas: ", {
                             font: "22px Arial",
                             color: "#264085",
                             align: "center",
@@ -106,17 +101,30 @@ export class MenuScene extends Phaser.Scene {
                         })
                         .setDepth(1)
                         .setVisible(true)
-                        .setInteractive()
-                        .on("pointerup", async () => {
-                            clearInterval(this.intervalPlayId);
-                            await RestClient.cargarPartida(partida.codigo);
-                            this.scene.start(CST.SCENES.LobbyScene, {
-                                idJugador: 1,
-                                color: COLOR_AZUL,
-                                desdeCrear: true,
-                            });
-                            this.sound.stopAll();
-                        });
+                );
+                partidas.data.partidas.forEach((partida, index) => {
+                    this.partidasGuardadas.push(
+                        this.add
+                            .text(this.game.renderer.width / 4, 550 + index * 30, partida.nombre_partida, {
+                                font: "22px Arial",
+                                color: "#264085",
+                                align: "center",
+                                backgroundColor: "#fff",
+                            })
+                            .setDepth(1)
+                            .setVisible(true)
+                            .setInteractive()
+                            .on("pointerup", async () => {
+                                clearInterval(this.intervalPlayId);
+                                await RestClient.cargarPartida(partida.codigo);
+                                this.scene.start(CST.SCENES.LobbyScene, {
+                                    idJugador: 1,
+                                    color: COLOR_AZUL,
+                                    desdeCrear: true,
+                                });
+                                this.sound.stopAll();
+                            })
+                    );
                 });
             }
         }, 2000);
