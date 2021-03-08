@@ -32,6 +32,7 @@ export class PlayScene extends Phaser.Scene {
     protected TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
     protected pausar: Phaser.GameObjects.Text;
     protected avionActual: Avion;
+    protected delayLateral: number;
     protected cursorkeys: {
         left: any;
         right: any;
@@ -75,18 +76,22 @@ export class PlayScene extends Phaser.Scene {
             });
 
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
-        //this.scene.run('LateralScene')
+
         this.combustibleRestante = this.add.text(10, 10, "Combustible", { font: "16px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("red");
         this.combustibleRestante.setBackgroundColor("black");
+        this.combustibleRestante.setVisible(false);
         this.vidarestante = this.add.text(10, 50, "Vida", { font: "16px Courier" }).setDepth(10);
         this.vidarestante.setFill("red");
         this.vidarestante.setBackgroundColor("black");
+        this.vidarestante.setVisible(false);
         this.TieneBombaAvion = this.add.text(10, 90, "Tiene bomba", { font: "16px Courier" }).setDepth(10);
         this.TieneBombaAvion.setFill("red");
         this.TieneBombaAvion.setBackgroundColor("black");
+        this.TieneBombaAvion.setVisible(false);
         this.pausar = this.add.text(150, 50, "Pausar", { font: "16px Courier" }).setDepth(10);
         this.pausar.setInteractive();
+        this.delayLateral = 1;
         this.proyectil = new Proyectil(
             this,
             5,
@@ -279,6 +284,7 @@ export class PlayScene extends Phaser.Scene {
     }
 
     update(time: number, delta: number) {
+        this.delayLateral = this.delayLateral - 1;
         //if(this.localPlayer.idJugador==)
         //delta 16.666 a 60fps
         let seleccionado = CONFIG.avionEnfocado;
@@ -289,14 +295,34 @@ export class PlayScene extends Phaser.Scene {
             //console.log(this.localPlayer.idJugador)
             if (this.avionActual != null && this.avionActual.getIdJugador() == this.localPlayer.idJugador) {
                 this.avionActual.setEnfocado(true);
+                //if (!this.scene.isActive("LateralScene")) {
+
                 this.localPlayer.aviones.forEach((av) => {
                     if (av.getIdComponente() != seleccionado) {
                         av.setEnfocado(false);
                     }
                 });
-                this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
-                this.vidarestante.setText("Vida Restante " + this.avionActual.getVida());
-                this.TieneBombaAvion.setText("Tiene bomba: " + this.avionActual.getTieneBomba());
+                //  -----------------------------
+                //    ESTO ESTA BUENISIMO PERO GENERA LAG...ABAJO IMPLEMENTACION A HUEVO
+                /*
+                if (this.delayLateral < 0) {
+                    this.scene.run("LateralScene", this.avionActual);
+                    this.delayLateral = 60;
+                }
+                */
+                //  -----------------------------
+
+                //console.log("mostre la vista lateral");
+                // }
+                if (CONFIG.avionEnfocado != -1) {
+                    this.combustibleRestante.setText("Combustible Restante " + this.avionActual.getBarraCombustible());
+                    this.vidarestante.setText("Vida Restante " + this.avionActual.getVida());
+                    this.TieneBombaAvion.setText("Tiene bomba: " + this.avionActual.getTieneBomba());
+                    this.combustibleRestante.setVisible(true);
+                    this.vidarestante.setVisible(true);
+                    this.TieneBombaAvion.setVisible(true);
+                }
+
                 this.pausar.on("pointerup", async () => {
                     if (this.pausar.text == "Pausar") {
                         CONFIG.PAUSADO = true;
@@ -323,6 +349,8 @@ export class PlayScene extends Phaser.Scene {
                         avionActual.setTieneBomba(true);
                     }
                 );*/
+            } else {
+                //this.scene.stop("LateralScene");
             }
         }
 

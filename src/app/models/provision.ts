@@ -6,7 +6,6 @@ import { GAME_EVENTS } from "../common/events";
 import { Juego } from "../../main";
 import { TIPO_AVION } from "./avion";
 
-
 export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
 export const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
 export class Provision extends Componente implements Synchronizable, Colisionable {
@@ -48,8 +47,8 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
 
     public setEstado(x: boolean) {
         this.vivo = x;
-       // if (!this.vivo) //si no esta vivo destruye el sprite
-       //     this.destruir();
+        // if (!this.vivo) //si no esta vivo destruye el sprite
+        //     this.destruir();
     }
     public getCantidadProvidion() {
         return this.cantProvision;
@@ -66,40 +65,44 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     }
 
     preUpdate(time, delta) {
+        if (!this.vivo) {
+            this.destruir();
+        }
         // if (this.vida > 0){
-        if (!CONFIG.PAUSADO) {    
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
+        if (!CONFIG.PAUSADO) {
+            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
             objectos.forEach((ob) => {
-                if (this.selectable) {//verificar esto
+                if (this.selectable) {
+                    //verificar esto
                     if (ob.gameObject.tipoComponente == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
-                        //if (ob.gameObject.tieneBomba == true) {
+                        if (ob.gameObject.tieneBomba == true) {
+                            ob.gameObject.setTieneBomba(false);
                             this.setVida(0);
                             this.setEstado(false);
-                            this.destruir();  //lo pongo aca porque el notify hace un llamado circular
+                            this.destruir(); //lo pongo aca porque el notify hace un llamado circular
                             console.log("mi vida provision " + this.vida);
                             console.log("mi estado provision " + this.getEstado());
-                        //}
+                        }
                     }
                 }
             });
 
-       // if (!this.vivo) {
-       //     this.destruir();
-       // }
+            // if (!this.vivo) {
+            //     this.destruir();
+            // }
             this.notifyPosition(); // descomentar una vez solucionado el websocket
-        //}
+            //}
         }
     }
-
 
     public cambiarTextura(x: string) {
         this.setTexture(x);
     }
     public destruir() {
-       // console.log("fui destruido");
+        // console.log("fui destruido");
         if (this.tipoProvision == TIPO_PROVISION_EXPLOSIVOS) {
             this.setTexture(this.sprite, 4);
-            console.log("fui destruido");
+            //console.log("fui destruido");
             //this.vivo = false;
         } else {
             this.setTexture(this.sprite, 1);
@@ -113,7 +116,6 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
             this.setY(data.ubicacionY);
             this.setVida(data.vida);
             this.setEstado(data.vivo);
-            
         }
     };
     public notifyPosition(): void {
@@ -130,7 +132,6 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
                 sprite: this.sprite,
                 sonido: this.sonido,
                 vivo: this.vivo,
-
             });
         }
     }

@@ -57,6 +57,9 @@ export class Defensa extends Componente implements Synchronizable {
         this.setCircle(200, -100, -100);
         this.vida = 5;
         this.vivo = true;
+        if (this.idJugador == 1) {
+            this.flipX = true;
+        }
         this.selectable = selectable;
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
@@ -144,7 +147,7 @@ export class Defensa extends Componente implements Synchronizable {
                 //console.log(CONFIG.PAUSADO);
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
                 objectos.forEach((ob) => {
-                    if (ob.gameObject.name == TIPO_AVION) {
+                    if (ob.gameObject.name == TIPO_AVION && this.selectable) {
                         this.visible = true;
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             this.bala.disparoArtilleria(
@@ -176,8 +179,8 @@ export class Defensa extends Componente implements Synchronizable {
                             this.vivo = false;
                         }
                     }
-                }*/
-                //});
+                }
+                });*/
             }
         } else {
         }

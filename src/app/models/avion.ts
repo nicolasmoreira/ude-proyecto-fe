@@ -2,7 +2,7 @@ import CONFIG from "../common/config";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Componente } from "./componente";
-import { Game, GameObjects } from "phaser";
+import { Game, GameObjects, Scene } from "phaser";
 import { Proyectil } from "./proyectil";
 import { Bala } from "./bala";
 import { TIPO_BALA } from "./bala";
@@ -11,7 +11,7 @@ export const TIPO_AVION = "AVION";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
     private altitudAlta: boolean;
-    private tieneBomba: boolean;
+    public tieneBomba: boolean;
     public barraCombustible: number;
     private rangoDisparo: number;
     private enfocado: boolean;
@@ -177,7 +177,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
 
     public setTieneBomba(tieneBomba: boolean) {
-        return (this.tieneBomba = tieneBomba);
+        this.tieneBomba = tieneBomba;
     }
 
     public getRotation() {
@@ -255,6 +255,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                 this.on("pointerdown", function seleccionar() {
                     CONFIG.avionEnfocado = this.idComponente;
                     this.semueve = true;
+
+                    //this.scene.run("LateralScene");
                 });
                 if (CONFIG.avionEnfocado == this.idComponente && this.enfocado) {
                     if (this.cursorKeys.left.isDown) {
@@ -291,6 +293,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                     if (this.scene.input.keyboard.checkDown(this.cursorKeys.space, 100)) {
                         if (this.selectable) {
                             this.disparar(this.x, this.y, this.rotation);
+                        } else {
+                            this.disparar(500, 500, this.rotation);
                         }
                     }
                     /*
@@ -339,6 +343,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                                 if (ob.gameObject.altitudAlta == this.altitudAlta) {
                                     if (this.imunidad < 0) {
                                         this.bajarVida(1);
+                                        ob.gameObject.setImpacto(true);
                                         this.imunidad = 25;
                                         ob.gameObject.x = 2720;
                                         ob.gameObject.y = 1720;
@@ -376,8 +381,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                             } else {
                                 if (this.tieneBomba) {
                                     this.tieneBomba = false;
-                                    ob.gameObject.destruir();
-                                    ob.gameObject.setEstado(false);
+                                    //ob.gameObject.destruir();
+                                    // ob.gameObject.setEstado(false);
                                 }
                             }
                         }
@@ -389,9 +394,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                             } else {
                                 if (this.tieneBomba == true) {
                                     this.tieneBomba = false;
+                                    /*
+                                    console.log("tire bomba sin permiso");
                                     ob.gameObject.destruir();
                                     ob.gameObject.setEstado(false);
-                                    console.log(ob.gameObject.getEstado());
+                                    console.log(ob.gameObject.getEstado());*/
                                 }
                             }
                             //console.log(ob.gameObject.getEstado());
