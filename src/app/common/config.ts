@@ -6,6 +6,7 @@ var CONFIG = {
     avionEnfocado: -1,
     artilleriaEnfocada: -1,
     PAUSADO: false,
+    SONIDO_VOLUMEN: 0.2,    //en 0 apagamos el sonido del juego
 };
 
 export default CONFIG;

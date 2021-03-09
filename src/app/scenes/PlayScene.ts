@@ -297,6 +297,14 @@ export class PlayScene extends Phaser.Scene {
                 this.avionActual.setEnfocado(true);
                 //if (!this.scene.isActive("LateralScene")) {
 
+                //desenfocar avion
+                if(this.input.activePointer.rightButtonDown()// || this.input.keyboard.checkDown(this.cursorkeys.esc))
+                {
+                    CONFIG.avionEnfocado = -1;            
+                    this.avionActual.setEnfocado(false);
+                    //console.log("apreta el fondo");
+                }
+
                 this.localPlayer.aviones.forEach((av) => {
                     if (av.getIdComponente() != seleccionado) {
                         av.setEnfocado(false);
