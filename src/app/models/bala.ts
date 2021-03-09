@@ -3,6 +3,7 @@ import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../common/events";
 import CONFIG from "../common/config";
 import { TIPO_AVION } from "./avion";
+import { Sound } from "phaser";
 export const TIPO_BALA = "BALA";
 
 export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable, Colisionable {
@@ -11,6 +12,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     protected notifyServer: boolean;
     protected altitudAlta: boolean;
     protected rango: number;
+    protected sonido: string;
     public impacto: boolean;
     public name = TIPO_BALA; //"bala";
     //public impacto: boolean;
@@ -28,6 +30,10 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.setScale(0.3);
         this.setDepth(10);
         this.impacto = false;
+        this.sonido = "disparar.mp3";
+        
+        this.scene.sound.add(this.sonido, {loop:false});
+         
         // this.impacto = false;
         WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_AVION, this.updateLocalPosition);
     }
@@ -58,7 +64,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setRotation(rotation);
             var desvio = Phaser.Math.Between(10, rotation - 10);
             desvio = desvio / 150;
-            this.scene.physics.velocityFromRotation(rotation + desvio, 9 * CONFIG.FLY_SPEED, this.body.velocity);
+            this.scene.physics.velocityFromRotation(rotation + desvio, 9 * CONFIG.FLY_SPEED, this.body.velocity);                       
+            this.scene.sound.play(this.sonido);
         }
     }
 
@@ -85,9 +92,10 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             }
             this.setRotation(rotation);
             var desvio = Phaser.Math.Between(-30, 30);
-
+            
             //desvio=desvio
             this.scene.physics.moveTo(this, xobj + desvio, yobj + desvio, 4 * CONFIG.FLY_SPEED);
+            this.scene.sound.play(this.sonido);
         }
     }
     preUpdate(time, delta) {
