@@ -21,15 +21,19 @@ export const CST = {
         TITULO_LOBBY: "lobby.png",
         CONO: "cono.png",
         PROYECTIL: "proyectil.png",
+        FONDOLATERAL: "fondolateral.png",
+        AVIONLATERAL: "avionlateral.png"
     },
 
     AUDIO: {
         TITLE: "doom-version.mp3",
+        DISPARAR: "disparar.mp3",
     },
 
     SPRITES: {
         AVIONTEST: "aviontest.png",
         avionROJO: "avionROJO.png",
+        PRUEBAANIMACION:"prueba.png",
         gas: "gas.png",
     },
 };

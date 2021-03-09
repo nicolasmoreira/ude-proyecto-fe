@@ -11,7 +11,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     protected idComponente: integer;
     protected notifyServer: boolean;
     protected altitudAlta: boolean;
-    protected rango: number;
+    protected rango: number; 
     protected sonido: string;
     public impacto: boolean;
     public name = TIPO_BALA; //"bala";
@@ -32,7 +32,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.impacto = false;
         this.sonido = "disparar.mp3";
         
-        this.scene.sound.add(this.sonido, {loop:false});
+        //this.scene.sound.add(this.sonido, {loop:false});
          
         // this.impacto = false;
         WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_AVION, this.updateLocalPosition);

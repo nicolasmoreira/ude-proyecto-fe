@@ -7,6 +7,7 @@ import { Proyectil } from "./proyectil";
 import { Bala } from "./bala";
 import { TIPO_BALA } from "./bala";
 import { TIPO_PROVISION_EXPLOSIVOS } from "./provision";
+import { CST } from "../../CST";
 export const TIPO_AVION = "AVION";
 
 export class Avion extends Componente implements Synchronizable, Colisionable {
@@ -43,7 +44,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         enfocado: boolean,
         idJugador: integer,
         notifyServer: boolean,
-        selectable: boolean
+        selectable: boolean,
+        spriteLateral: GameObjects.Sprite
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.altitudAlta = altitudAlta;
@@ -65,6 +67,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
+        this.spriteLateral =this.scene.add.sprite(this.x,765,CST.IMAGENES.AVIONLATERAL).setScale(0.2)
 
         //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
         if (this.idJugador == 2) {
@@ -109,6 +112,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         console.log("mi vida bajo a " + this.vida);
         if (this.vida == 0) {
             this.vivo = false;
+            this.visible=false
             this.x = 2720;
             this.y = 1720;
             //this.destroy();
@@ -191,11 +195,11 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     move(x, y) {
         if (Math.abs(x) > 0) {
             //se mueve verticalmente
-            this.anims.play("volar", true);
+            //this.anims.play("volar", true);
         } //se mueve horizontalmente
         else {
             if (Math.abs(y) > 0) {
-                this.anims.play("volar", true);
+               // this.anims.play("volar", true);
             } else {
                 this.anims.stop();
             }
@@ -218,6 +222,27 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 */
 
     preUpdate(time, delta) {
+       
+        if(this.rotation> -1.57 && this.rotation<1.57)
+        {
+            this.spriteLateral.setFlipX(false)
+        }
+        else
+        {
+            this.spriteLateral.setFlipX(true)
+        }
+        if(this.altitudAlta)
+        {
+            this.spriteLateral.y=765
+
+        }
+        else
+        {
+            this.spriteLateral.y=775
+
+        }
+        
+        this.spriteLateral.setX(this.x)
         if (!CONFIG.PAUSADO) {
             this.imunidad = this.imunidad - 1;
             if (this.vida > 0 && this.barraCombustible > 0 && this.vivo) {
