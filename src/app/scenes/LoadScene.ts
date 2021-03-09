@@ -97,6 +97,16 @@ export class LoadScene extends Phaser.Scene {
                 //endFrame: 65
             },
         });
+        this.load.spritesheet({
+            key: "prueba",
+            url: "prueba.png",
+            frameConfig: {
+                frameWidth: 170,
+                frameHeight: 170,
+                //startFrame:10,
+                //endFrame: 65
+            },
+        });
         /*
             this.load.spritesheet("cat","./assets/cat.png",{
                 frameHeight: 32,

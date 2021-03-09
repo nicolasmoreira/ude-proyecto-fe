@@ -11,7 +11,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     protected idComponente: integer;
     protected notifyServer: boolean;
     protected altitudAlta: boolean;
-    protected rango: number;
+    protected rango: number; 
     protected sonido: string;
     public impacto: boolean;
     public name = TIPO_BALA; //"bala";

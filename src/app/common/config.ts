@@ -1,4 +1,5 @@
 var CONFIG = {
+ 
     ANCHOPANTALLA: 768,
     LARGOPANTALLA: 1280,
     FLY_SPEED: 75,

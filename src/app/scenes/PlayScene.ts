@@ -1,5 +1,7 @@
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
+import DISPARARANIMS from "../common/dispararanim";
+
 import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
@@ -33,6 +35,7 @@ export class PlayScene extends Phaser.Scene {
     protected pausar: Phaser.GameObjects.Text;
     protected avionActual: Avion;
     protected delayLateral: number;
+    protected camara: Phaser.Cameras.Scene2D.Camera;
     protected cursorkeys: {
         left: any;
         right: any;
@@ -77,21 +80,23 @@ export class PlayScene extends Phaser.Scene {
 
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
 
-        this.combustibleRestante = this.add.text(10, 10, "Combustible", { font: "16px Courier" }).setDepth(10);
+        this.combustibleRestante = this.add.text(10, 600, "Combustible", { font: "16px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("red");
         this.combustibleRestante.setBackgroundColor("black");
         this.combustibleRestante.setVisible(false);
-        this.vidarestante = this.add.text(10, 50, "Vida", { font: "16px Courier" }).setDepth(10);
+        this.vidarestante = this.add.text(10, 640, "Vida", { font: "16px Courier" }).setDepth(10);
         this.vidarestante.setFill("red");
         this.vidarestante.setBackgroundColor("black");
         this.vidarestante.setVisible(false);
-        this.TieneBombaAvion = this.add.text(10, 90, "Tiene bomba", { font: "16px Courier" }).setDepth(10);
+        this.TieneBombaAvion = this.add.text(10, 680, "Tiene bomba", { font: "16px Courier" }).setDepth(10);
         this.TieneBombaAvion.setFill("red");
         this.TieneBombaAvion.setBackgroundColor("black");
         this.TieneBombaAvion.setVisible(false);
-        this.pausar = this.add.text(150, 50, "Pausar", { font: "16px Courier" }).setDepth(10);
+        this.pausar = this.add.text(150, 650, "Pausar", { font: "16px Courier" }).setDepth(10);
         this.pausar.setInteractive();
+        this.camara= this.cameras.add(0,0,200,200,true).setZoom(1.5).setVisible(false)
         this.delayLateral = 1;
+        this.anims.create(DISPARARANIMS)
         this.proyectil = new Proyectil(
             this,
             5,
@@ -106,6 +111,7 @@ export class PlayScene extends Phaser.Scene {
             100
         );
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
+        this.add.image(640,803,CST.IMAGENES.FONDOLATERAL)
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
@@ -139,11 +145,12 @@ export class PlayScene extends Phaser.Scene {
                     info.enfocado,
                     j.idJugador,
                     info.notifyServer,
-                    info.selectable
+                    info.selectable,
+                    info.spriteLateral
                 );
                 avion.setScale(0.3);
                 if (avion.getIdJugador() == this.localPlayer.idJugador) avion.setInteractive();
-                avion.anims.play("volar");
+                //avion.anims.play("volar");
                 if (info.enfocado) {
                     //this.cameras.main.startFollow(avion);
                 }
@@ -289,7 +296,18 @@ export class PlayScene extends Phaser.Scene {
         //delta 16.666 a 60fps
         let seleccionado = CONFIG.avionEnfocado;
         if (CONFIG.avionEnfocado != -1) {
+            
             this.avionActual = this.localPlayer.aviones.find((av) => av.getIdComponente() == seleccionado);
+            this.camara.centerOn(this.avionActual.x,this.avionActual.y)
+            if(this.avionActual.getVida()==0)
+            {
+                this.camara.setVisible(false)
+
+            }
+            else
+            {
+                this.camara.setVisible(true)
+            }
             //console.log(this.avionActual.getIdJugador())
             //console.log("--------")
             //console.log(this.localPlayer.idJugador)
