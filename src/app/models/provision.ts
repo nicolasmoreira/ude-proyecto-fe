@@ -37,7 +37,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
         this.tipoProvision = tipoProvision;
         this.cantProvision = cantProvision;
         this.idJugador = idJugador;
-        this.vivo = true; //this.vida > 0; // true;
+        this.vivo = this.vida > 0; // true;
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, 0);
         this.notifyServer = notifyServer;
