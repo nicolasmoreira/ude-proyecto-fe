@@ -25,6 +25,7 @@ export const CST = {
 
     AUDIO: {
         TITLE: "doom-version.mp3",
+        disparar: "disparar.mp3",
     },
 
     SPRITES: {
