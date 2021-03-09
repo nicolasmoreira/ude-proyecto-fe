@@ -298,7 +298,7 @@ export class PlayScene extends Phaser.Scene {
                 //if (!this.scene.isActive("LateralScene")) {
 
                 //desenfocar avion
-                if(this.input.activePointer.rightButtonDown()// || this.input.keyboard.checkDown(this.cursorkeys.esc))
+                if(this.input.activePointer.rightButtonDown())// || this.input.keyboard.checkDown(this.cursorkeys.esc))
                 {
                     CONFIG.avionEnfocado = -1;            
                     this.avionActual.setEnfocado(false);
