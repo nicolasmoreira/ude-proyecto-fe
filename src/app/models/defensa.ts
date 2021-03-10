@@ -90,6 +90,14 @@ export class Defensa extends Componente implements Synchronizable {
     public setEstado(x: boolean) {
         this.vivo = x;
     }
+    
+    public getVida() {
+        return this.vida;
+    }
+
+    public getEstado() {
+        return this.vivo;
+    }
     public recibirDanio() {
         this.vida = this.vida - 1;
         if (this.vida == 0) {

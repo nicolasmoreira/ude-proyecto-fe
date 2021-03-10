@@ -370,10 +370,19 @@ export class PlayScene extends Phaser.Scene {
                         avionActual.setTieneBomba(true);
                     }
                 );*/
+           
+           
+           
+           
+
             } else {
                 //this.scene.stop("LateralScene");
             }
         }
+        
+        //controlo los compontentes vivios del jugador local
+        this.ControEstadoPartida();
+          
 
         //this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
     }
@@ -403,4 +412,28 @@ export class PlayScene extends Phaser.Scene {
         //console.log(rotacionactual)
         this.cono.setRotation(rotacionactual)
         */
+
+        public ControEstadoPartida(){
+            //controlo la cantidad de componenetes vivos
+            let cantVivos = 0;
+            //aviones
+            this.localPlayer.aviones.forEach(
+                (av) => { 
+                    if (av.getVida() > 0)
+                    cantVivos ++;
+                }    
+            ); 
+            //si no hay aviones vivos y de la base no hay componentes en estado true
+            if (
+                (cantVivos == 0) || 
+                //controlo la base
+                !(this.localPlayer.depositoCombustible.getEstado() || this.localPlayer.depositoExplosivos.getEstado() || this.localPlayer.torreta.getEstado())
+                )
+                            
+            {
+                CONFIG.PAUSADO = true;
+                console.log("se termino el juego");            
+            }
+        }
+
 }
