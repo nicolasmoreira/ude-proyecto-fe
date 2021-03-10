@@ -8,6 +8,7 @@ var CONFIG = {
     artilleriaEnfocada: -1,
     PAUSADO: false,
     SONIDO_VOLUMEN: 0.2,    //en 0 apagamos el sonido del juego
+    TOQUESHIFT: false
 };
 
 export default CONFIG;

@@ -16,6 +16,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     protected idJugador: number;
     protected vivo: boolean;
     protected spriteLateral;
+    protected tiempoShift:number
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(
@@ -45,6 +46,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
         this.scene.physics.world.enableBody(this, 0);
         this.notifyServer = notifyServer;
         this.selectable = selectable;
+        this.tiempoShift=0
         this.visible = selectable;
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         //if(this.tipoProvision=="Combustible")
@@ -80,9 +82,17 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     }
  
     preUpdate(time, delta) {
+        //console.log(CONFIG.TOQUESHIFT)
+        this.tiempoShift=this.tiempoShift-1
         if (this.cursorKeys.shift.isDown)
         {
-           
+            CONFIG.TOQUESHIFT=true
+            this.tiempoShift=30
+
+        }
+        if(this.tiempoShift<0)
+        {
+            CONFIG.TOQUESHIFT=false
         }
    
         if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 30)) {
@@ -107,11 +117,10 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
                     //verificar esto
                     if (ob.gameObject.tipoComponente == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                         if (ob.gameObject.tieneBomba == true) {
-                        
-                            
+                            //if(CONFIG.TOQUESHIFT)//esta no anda
                             {
                                 console.log("tire bomba")
-                                ob.gameObject.setTieneBomba(false);
+                                ob.gameObject.setTieneBomba(false);//esta no anda
                                 this.setVida(0);
                                 this.setEstado(false);
                                 this.destruir(); //lo pongo aca porque el notify hace un llamado circular
