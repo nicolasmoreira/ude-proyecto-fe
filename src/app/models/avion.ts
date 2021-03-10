@@ -22,7 +22,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
-    public name = this.tipoComponente; //"avion";
+    public name = this.tipoComponente;
     public imunidad: number;
     private bala: Bala;
     private vivo: Boolean;
@@ -68,25 +68,22 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
         this.spriteLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
-
-        //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
+        
         if (this.idJugador == 2) {
             this.setAngle(180);
         }
         //this.setBodySize(100,100)
         // this.body.setOffset(115,60)
-        //this.body.setCircle(50,115,60)
 
-        //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
-        //this.body.setCollideWorldBounds() ESTO DEBERIA ANDAR Y NO ANDA
+        this.setCollideWorldBounds(true,1,1)
+        //this.setBounce(1)
         //this.setCircle(200, -90, -100);
         // this.cuerpo = this.setCircle(50,125,125)
 
         this.semueve = false;
         this.visible = selectable;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
-        // this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
     }
     collisionHandler(arg0: string, collisionHandler: any) {
         throw new Error("Method not implemented.");

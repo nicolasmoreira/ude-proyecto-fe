@@ -72,7 +72,7 @@ export class PlayScene extends Phaser.Scene {
             .setVisible(true)
             .setInteractive()
             .on("pointerup", async () => {
-                const c = confirm("Desea guardar la partida actual?");
+                const c = confirm("¿Desea guardar la partida actual?");
                 if (c) {
                     await RestClient.salvarPartida();
                 }
@@ -377,24 +377,6 @@ export class PlayScene extends Phaser.Scene {
 
         //this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
     }
-    //
-
-    /*  intento de clicleable
-    this.aviontest.on('pointerdown',function daniar(){
-        this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
-        if (this.aviontest.getData("vida") == 0)
-        {
-            this.aviontest.destroy()
-        } 
-    })
-   
-
-        this.physics.overlap(this.aviontest, this.artilleria1, function (aviontest: Avion, artilleria) {
-            if (aviontest.getAltura() == false) {
-                aviontest.bajarvida(1);
-                if (aviontest.destruir()) aviontest.destroy();
-            }
-        });
         
         /*
         this.cono.x=this.aviontest.x +50
