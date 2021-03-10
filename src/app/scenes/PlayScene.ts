@@ -94,9 +94,9 @@ export class PlayScene extends Phaser.Scene {
         this.TieneBombaAvion.setVisible(false);
         this.pausar = this.add.text(150, 650, "Pausar", { font: "16px Courier" }).setDepth(10);
         this.pausar.setInteractive();
-        this.camara= this.cameras.add(0,0,200,200,true).setZoom(1.5).setVisible(false)
+        this.camara = this.cameras.add(0, 0, 200, 200, true).setZoom(1.5).setVisible(false);
         this.delayLateral = 1;
-        this.anims.create(DISPARARANIMS)
+        this.anims.create(DISPARARANIMS);
         this.proyectil = new Proyectil(
             this,
             5,
@@ -111,7 +111,7 @@ export class PlayScene extends Phaser.Scene {
             100
         );
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-        this.add.image(640,803,CST.IMAGENES.FONDOLATERAL)
+        this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL);
         this.physics.world.setBounds(0, 0, 1920, 1080);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
@@ -143,7 +143,7 @@ export class PlayScene extends Phaser.Scene {
                     info.altitudAlta,
                     info.tieneBomba,
                     info.enfocado,
-                    j.idJugador,
+                    info.idJugador,
                     info.notifyServer,
                     info.selectable,
                     info.spriteLateral
@@ -154,7 +154,7 @@ export class PlayScene extends Phaser.Scene {
                 if (info.enfocado) {
                     //this.cameras.main.startFollow(avion);
                 }
-                if (j.idJugador === this.localPlayer.idJugador) {
+                if (info.idJugador === this.localPlayer.idJugador) {
                     this.localPlayer.aviones.push(<Avion>avion);
                 }
             });
@@ -296,17 +296,12 @@ export class PlayScene extends Phaser.Scene {
         //delta 16.666 a 60fps
         let seleccionado = CONFIG.avionEnfocado;
         if (CONFIG.avionEnfocado != -1) {
-            
             this.avionActual = this.localPlayer.aviones.find((av) => av.getIdComponente() == seleccionado);
-            this.camara.centerOn(this.avionActual.x,this.avionActual.y)
-            if(this.avionActual.getVida()==0)
-            {
-                this.camara.setVisible(false)
-
-            }
-            else
-            {
-                this.camara.setVisible(true)
+            this.camara.centerOn(this.avionActual.x, this.avionActual.y);
+            if (this.avionActual.getVida() == 0) {
+                this.camara.setVisible(false);
+            } else {
+                this.camara.setVisible(true);
             }
             //console.log(this.avionActual.getIdJugador())
             //console.log("--------")
@@ -316,9 +311,9 @@ export class PlayScene extends Phaser.Scene {
                 //if (!this.scene.isActive("LateralScene")) {
 
                 //desenfocar avion
-                if(this.input.activePointer.rightButtonDown())// || this.input.keyboard.checkDown(this.cursorkeys.esc))
-                {
-                    CONFIG.avionEnfocado = -1;            
+                if (this.input.activePointer.rightButtonDown()) {
+                    // || this.input.keyboard.checkDown(this.cursorkeys.esc))
+                    CONFIG.avionEnfocado = -1;
                     this.avionActual.setEnfocado(false);
                     //console.log("apreta el fondo");
                 }

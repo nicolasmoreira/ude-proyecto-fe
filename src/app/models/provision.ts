@@ -42,6 +42,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
         this.scene.physics.world.enableBody(this, 0);
         this.notifyServer = notifyServer;
         this.selectable = selectable;
+        this.visible = selectable;
         WebSocketClient.addObjecthandler(GAME_EVENTS.DESTRUCCION_PROVISION, this.updateLocalPosition);
     }
 

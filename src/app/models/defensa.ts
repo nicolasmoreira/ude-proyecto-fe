@@ -66,20 +66,12 @@ export class Defensa extends Componente implements Synchronizable {
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
         console.log("el sprite de la defensa " + this.sprite);
-        if(this.idJugador==1)
-        {
-            this.scene.add.sprite(this.x,800,CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.20).setFlipX(true)
-
+        if (this.idJugador == 1) {
+            this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true);
+        } else {
+            this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.15);
         }
-        else
-        {
-            this.scene.add.sprite(this.x,800,CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.15)
-        }
-
-      
-       
-      
-        
+        this.visible = selectable;
     }
 
     public updateLocalPosition = (data): void => {
@@ -130,12 +122,7 @@ export class Defensa extends Componente implements Synchronizable {
         }
     }
 
-    create()
-    {
-       
-
-       
-    }
+    create() {}
     preUpdate() {
         if (CONFIG.PAUSADO == false) {
             /*
@@ -172,10 +159,8 @@ export class Defensa extends Componente implements Synchronizable {
                     if (ob.gameObject.name == TIPO_AVION && this.selectable) {
                         this.visible = true;
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
-                         
-                           
                             //this.anims.play(DISPARARANIMS)
-                            
+
                             this.bala.disparoArtilleria(
                                 this.x,
                                 this.y,

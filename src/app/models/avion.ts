@@ -67,7 +67,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
-        this.spriteLateral =this.scene.add.sprite(this.x,765,CST.IMAGENES.AVIONLATERAL).setScale(0.2)
+        this.spriteLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
 
         //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
         if (this.idJugador == 2) {
@@ -84,6 +84,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         // this.cuerpo = this.setCircle(50,125,125)
 
         this.semueve = false;
+        this.visible = selectable;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
         // this.scene.matter.world.on('colision',this.collisionHandler) //explota por world
     }
@@ -112,7 +113,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         console.log("mi vida bajo a " + this.vida);
         if (this.vida == 0) {
             this.vivo = false;
-            this.visible=false
+            this.visible = false;
             this.x = 2720;
             this.y = 1720;
             //this.destroy();
@@ -199,7 +200,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         } //se mueve horizontalmente
         else {
             if (Math.abs(y) > 0) {
-               // this.anims.play("volar", true);
+                // this.anims.play("volar", true);
             } else {
                 this.anims.stop();
             }
@@ -222,27 +223,18 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 */
 
     preUpdate(time, delta) {
-       
-        if(this.rotation> -1.57 && this.rotation<1.57)
-        {
-            this.spriteLateral.setFlipX(false)
+        if (this.rotation > -1.57 && this.rotation < 1.57) {
+            this.spriteLateral.setFlipX(false);
+        } else {
+            this.spriteLateral.setFlipX(true);
         }
-        else
-        {
-            this.spriteLateral.setFlipX(true)
+        if (this.altitudAlta) {
+            this.spriteLateral.y = 765;
+        } else {
+            this.spriteLateral.y = 775;
         }
-        if(this.altitudAlta)
-        {
-            this.spriteLateral.y=765
 
-        }
-        else
-        {
-            this.spriteLateral.y=775
-
-        }
-        
-        this.spriteLateral.setX(this.x)
+        this.spriteLateral.setX(this.x);
         if (!CONFIG.PAUSADO) {
             this.imunidad = this.imunidad - 1;
             if (this.vida > 0 && this.barraCombustible > 0 && this.vivo) {
@@ -445,6 +437,8 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
             this.scene.physics.velocityFromRotation(this.rotation, 0, this.body.velocity);
             this.setAngularVelocity(0);
         }
+
+        this.ocultarTodosLosObjetos();
     }
 
     public updateLocalPosition = (data): void => {
@@ -486,5 +480,34 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         if (bodyA.GameObject && bodyB.GameObject) {
             this.scene.matter.world.removeListener("colision", this.handleCollision);
         }
+    }
+
+    public ocultarTodosLosObjetos() {
+        let todos = this.scene.physics.overlapCirc(this.x, this.y, 600, true, true);
+        let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 200, true, true);
+
+        todos.forEach((ob) => {
+            if (
+                "visible" in ob.gameObject &&
+                "selectable" in ob.gameObject &&
+                "idJugador" in ob.gameObject &&
+                ob.gameObject.selectable === false &&
+                this.idJugador !== ob.gameObject.idJugador
+            ) {
+                ob.gameObject.setVisible(false);
+            }
+        });
+
+        cercanos.forEach((obc) => {
+            if (
+                "visible" in obc.gameObject &&
+                "selectable" in obc.gameObject &&
+                "idJugador" in obc.gameObject &&
+                obc.gameObject.selectable === false &&
+                this.idJugador !== obc.gameObject.idJugador
+            ) {
+                obc.gameObject.setVisible(true);
+            }
+        });
     }
 }
