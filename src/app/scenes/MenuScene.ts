@@ -72,23 +72,18 @@ export class MenuScene extends Phaser.Scene {
             if (partidas.data.partidas) {
                 this.partidasGuardadas.push(
                     this.add
-                        .text(120, 500, " Partidas cargadas: ", {
-                            font: "22px Arial",
-                            color: "#264085",
-                            align: "center",
-                            backgroundColor: "#fff",
-                        })
+                        .image(300, 765,CST.IMAGENES.CARGARPARTIDA).setScale(0.9)
                         .setDepth(1)
                         .setVisible(true)
                 );
                 partidas.data.partidas.forEach((partida, index) => {
                     this.partidasGuardadas.push(
                         this.add
-                            .text(this.game.renderer.width / 4, 550 + index * 30, partida.nombre_partida, {
-                                font: "22px Arial",
-                                color: "#264085",
+                            .text(this.game.renderer.width / 2, 680 + index * 30, partida.nombre_partida, {
+                                font: "24px Arial",
+                                color: "#780B35",
                                 align: "center",
-                                backgroundColor: "#fff",
+                                backgroundColor: "#ffffff80",
                             })
                             .setDepth(1)
                             .setVisible(true)

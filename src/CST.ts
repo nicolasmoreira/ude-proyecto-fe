@@ -14,6 +14,7 @@ export const CST = {
         BANDOROJO: "bandoRojo.png",
         BANDOAZUL: "bandoAzul.png",
         UNIRSE: "unirsePartida.png",
+        CARGARPARTIDA: "cargarPartida.png",
         FONDOPLAY: "fondoplay.jpg",
         AVION: "avionmenu.png",
         ARTILLERIA: "artilleria.png",
