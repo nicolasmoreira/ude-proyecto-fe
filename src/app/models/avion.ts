@@ -26,6 +26,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     public imunidad: number;
     private bala: Bala;
     private vivo: Boolean;
+    public fotoLateral: GameObjects.Sprite;
 
     constructor(
         scene: Phaser.Scene,
@@ -45,7 +46,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         idJugador: integer,
         notifyServer: boolean,
         selectable: boolean,
-        spriteLateral: GameObjects.Sprite
+
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.altitudAlta = altitudAlta;
@@ -67,7 +68,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
-        this.spriteLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
+        this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
 
         //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
         if (this.idJugador == 2) {
@@ -223,18 +224,26 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
 */
 
     preUpdate(time, delta) {
+        if(this.visible)
+        {
+            this.fotoLateral.visible=true
+        }
+        else
+        {
+            this.fotoLateral.visible=false
+        }
         if (this.rotation > -1.57 && this.rotation < 1.57) {
-            this.spriteLateral.setFlipX(false);
+            this.fotoLateral.setFlipX(false);
         } else {
-            this.spriteLateral.setFlipX(true);
+            this.fotoLateral.setFlipX(true);
         }
         if (this.altitudAlta) {
-            this.spriteLateral.y = 765;
+            this.fotoLateral.y = 765;
         } else {
-            this.spriteLateral.y = 775;
+            this.fotoLateral.y = 775;
         }
 
-        this.spriteLateral.setX(this.x);
+        this.fotoLateral.setX(this.x);
         if (!CONFIG.PAUSADO) {
             this.imunidad = this.imunidad - 1;
             if (this.vida > 0 && this.barraCombustible > 0 && this.vivo) {
@@ -314,6 +323,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
                             this.disparar(500, 500, this.rotation);
                         }
                     }
+
                     /*
                     if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 100)) {
                         var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);

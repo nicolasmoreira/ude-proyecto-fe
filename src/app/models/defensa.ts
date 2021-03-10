@@ -7,6 +7,7 @@ import CONFIG from "../common/config";
 import { TIPO_AVION } from "./avion";
 import DISPARARANIMS from "../common/dispararanim";
 import { CST } from "../../CST";
+import { GameObjects } from "phaser";
 
 const TIPO_DEFENSA_TORRETA = "TORRETA";
 const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
@@ -23,6 +24,7 @@ export class Defensa extends Componente implements Synchronizable {
     protected vivo: boolean;
     protected selectable: boolean;
     protected enfocado: boolean;
+    public fotoLateral: GameObjects.Sprite;
 
     constructor(
         scene: Phaser.Scene,
@@ -51,7 +53,33 @@ export class Defensa extends Componente implements Synchronizable {
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
         this.notifyServer = notifyServer;
+        //this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true).setVisible(false);
         this.scene.add.existing(this);
+        
+        
+        if (this.idJugador == 1 ) {
+            if(this.tipoDefensa=="ARTILLERIA")
+            {   
+                this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true);
+            }
+            else
+            {   
+                this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.TORRETA).setDepth(10).setScale(0.1).setFlipX(true);
+            }
+            
+        } 
+        if (this.idJugador == 2 ) {
+            if(this.tipoDefensa=="ARTILLERIA")
+            {  
+             this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2);
+             }
+             else
+            {   
+                this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.TORRETA).setDepth(10).setScale(0.1);
+            }
+            
+        } 
+
         this.scene.physics.world.enableBody(this, 0);
         this.setInteractive();
         this.enfocado = false;
@@ -66,11 +94,6 @@ export class Defensa extends Componente implements Synchronizable {
         this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
         console.log("el sprite de la defensa " + this.sprite);
-        if (this.idJugador == 1) {
-            this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true);
-        } else {
-            this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.15);
-        }
         this.visible = selectable;
     }
 
@@ -124,6 +147,18 @@ export class Defensa extends Componente implements Synchronizable {
 
     create() {}
     preUpdate() {
+        if(this.visible)
+        {
+            this.fotoLateral.setVisible(true)
+        }
+        else
+        {
+            this.fotoLateral.setVisible(false)
+        }
+        
+
+        
+
         if (CONFIG.PAUSADO == false) {
             /*
         this.on("pointerdown", function seleccionar() {
@@ -160,7 +195,10 @@ export class Defensa extends Componente implements Synchronizable {
                         this.visible = true;
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             //this.anims.play(DISPARARANIMS)
+                            if(ob.gameObject.tieneBomba)
+                            {
 
+                            }
                             this.bala.disparoArtilleria(
                                 this.x,
                                 this.y,

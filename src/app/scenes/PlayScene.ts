@@ -146,7 +146,7 @@ export class PlayScene extends Phaser.Scene {
                     info.idJugador,
                     info.notifyServer,
                     info.selectable,
-                    info.spriteLateral
+                    
                 );
                 avion.setScale(0.3);
                 if (avion.getIdJugador() == this.localPlayer.idJugador) avion.setInteractive();
@@ -182,7 +182,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.cantProvision,
                 infoDepositoCombustible.idJugador,
                 infoDepositoCombustible.notifyServer,
-                infoDepositoCombustible.selectable
+                infoDepositoCombustible.selectable,
+                infoDepositoCombustible.spriteLateral
             );
             depositoCombustible.setScale(0.9);
             this.localPlayer.depositoCombustible = depositoCombustible;
@@ -208,8 +209,9 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.tipoProvision,
                 infoDepositoExplosivos.cantProvision,
                 infoDepositoExplosivos.idJugador,
-                infoDepositoCombustible.notifyServer,
-                infoDepositoCombustible.selectable
+                infoDepositoExplosivos.notifyServer,
+                infoDepositoExplosivos.selectable,
+                infoDepositoExplosivos.spriteLateral,
             );
 
             this.localPlayer.depositoExplosivos = depositoExplosivos;
