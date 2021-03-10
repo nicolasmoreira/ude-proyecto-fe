@@ -483,7 +483,7 @@ export class Avion extends Componente implements Synchronizable, Colisionable {
     }
 
     public ocultarTodosLosObjetos() {
-        let todos = this.scene.physics.overlapCirc(this.x, this.y, 600, true, true);
+        let todos = this.scene.physics.overlapCirc(this.x, this.y, CONFIG.LARGOPANTALLA / 2, true, true);
         let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 200, true, true);
 
         todos.forEach((ob) => {
