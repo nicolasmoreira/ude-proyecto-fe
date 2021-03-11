@@ -40,10 +40,6 @@ export class LoadScene extends Phaser.Scene {
         this.loadAudio();
         this.loadSprites();
 
-        //this.loadImages();
-        //this.loadAudio();
-        //this.loadSprites();
-
         this.load.spritesheet({
             key: "avionROJO",
             url: "avionROJO.png",
@@ -107,12 +103,6 @@ export class LoadScene extends Phaser.Scene {
                 //endFrame: 65
             },
         });
-        /*
-            this.load.spritesheet("cat","./assets/cat.png",{
-                frameHeight: 32,
-                frameWidth: 32
-            });
-            */
 
         let loadingBar = this.add.graphics({
             fillStyle: {
@@ -126,7 +116,6 @@ export class LoadScene extends Phaser.Scene {
     }
 
     create() {
-        //this.scene.start(CST.SCENES.MENU);
         this.scene.start(CST.SCENES.MENU);
     }
 }

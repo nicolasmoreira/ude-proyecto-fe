@@ -27,14 +27,8 @@ export class LobbyScene extends Phaser.Scene {
     }
 
     async create() {
-        this.add.image(this.game.renderer.width / 2, this.game.renderer.height * 0.2, CST.IMAGENES.TITULO_LOBBY);
-        /* let playButton = this.add
-            .image(this.game.renderer.width / 2, this.renderer.height / 2 - 200, CST.IMAGENES.PLAY)
-            .setDepth(1);
-        playButton.setInteractive();
-        playButton.on("pointerup", () => {
-            this.scene.start(CST.SCENES.PLAY);
-        });*/
+        this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
+        this.add.image(this.game.renderer.width / 2, 300,CST.IMAGENES.ESPERA).setScale(1.2)
         WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_INICIADA, this.iniciarPartidaHandler);
         await WebSocketClient.initWebSocket();
     }
