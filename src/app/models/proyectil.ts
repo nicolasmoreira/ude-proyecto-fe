@@ -60,10 +60,4 @@ export class Proyectil extends Componente {
             cantidad: this.cantidad,
         });
     }
-
-    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {
-        if (bodyA.GameObject && bodyB.GameObject) {
-            this.scene.matter.world.removeListener("colision", this.handleCollision);
-        }
-    }
 }
