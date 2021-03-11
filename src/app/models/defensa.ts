@@ -25,8 +25,6 @@ export class Defensa extends Componente implements Synchronizable {
     protected selectable: boolean;
     protected enfocado: boolean;
     public fotoLateral: GameObjects.Sprite;
-   
-    
 
     constructor(
         scene: Phaser.Scene,
@@ -58,30 +56,32 @@ export class Defensa extends Componente implements Synchronizable {
 
         //this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true).setVisible(false);
         this.scene.add.existing(this);
-        
-        
-        if (this.idJugador == 1 ) {
-            if(this.tipoDefensa=="ARTILLERIA")
-            {   
-                this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true);
+
+        if (this.idJugador == 1) {
+            if (this.tipoDefensa == "ARTILLERIA") {
+                this.fotoLateral = this.scene.add
+                    .sprite(this.x, 800, CST.IMAGENES.ARTILLERIA)
+                    .setDepth(10)
+                    .setScale(0.2)
+                    .setFlipX(true);
+            } else {
+                this.fotoLateral = this.scene.add
+                    .sprite(this.x, 800, CST.IMAGENES.TORRETA)
+                    .setDepth(10)
+                    .setScale(0.1)
+                    .setFlipX(true);
             }
-            else
-            {   
-                this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.TORRETA).setDepth(10).setScale(0.1).setFlipX(true);
+        }
+        if (this.idJugador == 2) {
+            if (this.tipoDefensa == "ARTILLERIA") {
+                this.fotoLateral = this.scene.add
+                    .sprite(this.x, 800, CST.IMAGENES.ARTILLERIA)
+                    .setDepth(10)
+                    .setScale(0.2);
+            } else {
+                this.fotoLateral = this.scene.add.sprite(this.x, 800, CST.IMAGENES.TORRETA).setDepth(10).setScale(0.1);
             }
-            
-        } 
-        if (this.idJugador == 2 ) {
-            if(this.tipoDefensa=="ARTILLERIA")
-            {  
-             this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2);
-             }
-             else
-            {   
-                this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.TORRETA).setDepth(10).setScale(0.1);
-            }
-            
-        } 
+        }
 
         this.scene.physics.world.enableBody(this, 0);
         this.setInteractive();
@@ -158,18 +158,11 @@ export class Defensa extends Componente implements Synchronizable {
 
     create() {}
     preUpdate() {
-
-        if(this.visible)
-        {
-            this.fotoLateral.setVisible(true)
+        if (this.visible) {
+            this.fotoLateral.setVisible(true);
+        } else {
+            this.fotoLateral.setVisible(false);
         }
-        else
-        {
-            this.fotoLateral.setVisible(false)
-        }
-        
-
-        
 
         if (CONFIG.PAUSADO == false) {
             /*
@@ -207,9 +200,7 @@ export class Defensa extends Componente implements Synchronizable {
                         this.visible = true;
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             //this.anims.play(DISPARARANIMS)
-                            if(ob.gameObject.tieneBomba)
-                            {
-
+                            if (ob.gameObject.tieneBomba) {
                             }
                             this.bala.disparoArtilleria(
                                 this.x,
@@ -230,23 +221,17 @@ export class Defensa extends Componente implements Synchronizable {
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
                 objectos.forEach((ob) => {
                     if (ob.gameObject.name == TIPO_AVION && this.selectable) {
-                        
-                        if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador)
-                         {
-                             if(ob.gameObject.tieneBomba)
-                             {  //LAS ESTOY MOVIENDO NO DESTRUYENDO
-                                 this.x=2000
-                                 this.y=4000
-                                ob.gameObject.setTieneBomba(false)
-                                 
-                             }
-                    
+                        if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
+                            if (ob.gameObject.tieneBomba) {
+                                //LAS ESTOY MOVIENDO NO DESTRUYENDO
+                                this.x = 2000;
+                                this.y = 4000;
+                                ob.gameObject.setTieneBomba(false);
+                            }
                         }
                     }
                     //ob.gameObject.tieneBomba=false
-                    
                 });
-
 
                 /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
                 objectos.forEach((ob) => {
@@ -267,11 +252,26 @@ export class Defensa extends Componente implements Synchronizable {
         } else {
         }
         this.notifyPosition();
+        this.calcularVision();
     }
 
     public getIdJugador() {
         return this.idJugador;
     }
 
-    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {}
+    public calcularVision(): void {
+        let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, true);
+
+        cercanos.forEach((obc) => {
+            if (
+                "visible" in obc.gameObject &&
+                "selectable" in obc.gameObject &&
+                "idJugador" in obc.gameObject &&
+                obc.gameObject.selectable === false &&
+                this.idJugador !== obc.gameObject.idJugador
+            ) {
+                obc.gameObject.setVisible(true);
+            }
+        });
+    }
 }

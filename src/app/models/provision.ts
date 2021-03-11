@@ -8,7 +8,7 @@ import { TIPO_AVION } from "./avion";
 
 export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
 export const TIPO_PROVISION_EXPLOSIVOS = "EXPLOSIVOS";
-export class Provision extends Componente implements Synchronizable, Colisionable {
+export class Provision extends Componente implements Synchronizable {
     protected tipoProvision: string;
     protected cantProvision: number;
     protected selectable: boolean;
@@ -16,7 +16,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     protected idJugador: number;
     protected vivo: boolean;
     protected spriteLateral;
-    protected tiempoShift:number
+    protected tiempoShift: number;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(
@@ -46,19 +46,20 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
         this.scene.physics.world.enableBody(this, 0);
         this.notifyServer = notifyServer;
         this.selectable = selectable;
-        this.tiempoShift=0
+        this.tiempoShift = 0;
         this.visible = selectable;
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
-        //if(this.tipoProvision=="Combustible")
-        if(this.tipoProvision=="COMBUSTIBLE")
-        {
-            this.spriteLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.COMBUSTIBLELATERAL).setDepth(10).setScale(0.5);
+        if (this.tipoProvision == "COMBUSTIBLE") {
+            this.spriteLateral = this.scene.add
+                .sprite(this.x, 800, CST.IMAGENES.COMBUSTIBLELATERAL)
+                .setDepth(10)
+                .setScale(0.5);
+        } else {
+            this.spriteLateral = this.scene.add
+                .sprite(this.x, 800, CST.IMAGENES.EXPLOSIVOLATERAL)
+                .setDepth(10)
+                .setScale(0.5);
         }
-         else
-        {
-           this.spriteLateral= this.scene.add.sprite(this.x, 800, CST.IMAGENES.EXPLOSIVOLATERAL).setDepth(10).setScale(0.5);
-        }
-        //this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.15);
         WebSocketClient.addObjecthandler(GAME_EVENTS.DESTRUCCION_PROVISION, this.updateLocalPosition);
     }
 
@@ -80,31 +81,24 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
     public setVida(x: number) {
         this.vida = x;
     }
- 
+
     preUpdate(time, delta) {
         //console.log(CONFIG.TOQUESHIFT)
-        this.tiempoShift=this.tiempoShift-1
-        if (this.cursorKeys.shift.isDown)
-        {
-            CONFIG.TOQUESHIFT=true
-            this.tiempoShift=30
+        this.tiempoShift = this.tiempoShift - 1;
+        if (this.cursorKeys.shift.isDown) {
+            CONFIG.TOQUESHIFT = true;
+            this.tiempoShift = 30;
+        }
+        if (this.tiempoShift < 0) {
+            CONFIG.TOQUESHIFT = false;
+        }
 
-        }
-        if(this.tiempoShift<0)
-        {
-            CONFIG.TOQUESHIFT=false
-        }
-   
         if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 30)) {
-          
         }
-        if(this.visible)
-        {
-            this.spriteLateral.setVisible(true)
-        }
-        else
-        {
-            this.spriteLateral.setVisible(false)
+        if (this.visible) {
+            this.spriteLateral.setVisible(true);
+        } else {
+            this.spriteLateral.setVisible(false);
         }
         if (!this.vivo) {
             this.destruir();
@@ -119,17 +113,14 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
                         if (ob.gameObject.tieneBomba == true) {
                             //if(CONFIG.TOQUESHIFT)//esta no anda
                             {
-                                console.log("tire bomba")
-                                ob.gameObject.setTieneBomba(false);//esta no anda
+                                console.log("tire bomba");
+                                ob.gameObject.setTieneBomba(false); //esta no anda
                                 this.setVida(0);
                                 this.setEstado(false);
                                 this.destruir(); //lo pongo aca porque el notify hace un llamado circular
                                 console.log("mi vida provision " + this.vida);
                                 console.log("mi estado provision " + this.getEstado());
-                            
                             }
-                                 
-                          
                         }
                     }
                 }
@@ -142,7 +133,7 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
             //}
         }
     }
-    
+
     public cambiarTextura(x: string) {
         this.setTexture(x);
     }
@@ -183,6 +174,4 @@ export class Provision extends Componente implements Synchronizable, Colisionabl
             });
         }
     }
-
-    public handleCollision(_event: Phaser.Physics.Matter.Events.CollisionStartEvent, bodyA: any, bodyB: any): void {}
 }
