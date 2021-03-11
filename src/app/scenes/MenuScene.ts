@@ -18,22 +18,11 @@ export class MenuScene extends Phaser.Scene {
 
     async create() {
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
-        this.add
-            .text(this.game.renderer.width / 4, 100, "*** BATALLA AEREA WORLD WAR I ***", {
-                font: "32px Arial",
-                color: "#fff",
-                align: "center",
-            })
-            .setDepth(1)
-            .setVisible(true);
+        this.add.image(this.game.renderer.width / 2, 150,CST.IMAGENES.TITULO).setScale(1.2)
+        this.add.image(this.game.renderer.width / 2, 330,CST.IMAGENES.INICIAR).setScale(0.9)
 
         this.playButtonRojo = this.add
-            .text(this.game.renderer.width / 4, 200, " Crear juego siendo de Los Alieados (rojos) ", {
-                font: "26px Arial",
-                color: "#d20d30",
-                align: "center",
-                backgroundColor: "#fff",
-            })
+            .image(450, 450,CST.IMAGENES.BANDOROJO).setScale(0.9)
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -43,27 +32,17 @@ export class MenuScene extends Phaser.Scene {
             });
 
         this.playButtonAzul = this.add
-            .text(this.game.renderer.width / 4, 300, " Crear juego siendo de Tripe Alianza (azules) ", {
-                font: "26px Arial",
-                color: "#264085",
-                align: "center",
-                backgroundColor: "#fff",
-            })
+            .image(855, 450,CST.IMAGENES.BANDOAZUL).setScale(0.9)
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
                 clearInterval(this.intervalPlayId);
-                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_AZUL, desdeCrear: true });
+                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_ROJO, desdeCrear: true });
                 this.sound.stopAll();
             });
 
         this.joinButton = this.add
-            .text(this.game.renderer.width / 2, 400, " Unirse a la partida ", {
-                font: "26px Arial",
-                color: "#ffff28",
-                align: "center",
-                backgroundColor: "#fff",
-            })
+            .image(this.game.renderer.width / 2, 450,CST.IMAGENES.UNIRSE).setScale(0.9)
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -93,23 +72,18 @@ export class MenuScene extends Phaser.Scene {
             if (partidas.data.partidas) {
                 this.partidasGuardadas.push(
                     this.add
-                        .text(this.game.renderer.width / 4, 500, " Partidas cargadas: ", {
-                            font: "22px Arial",
-                            color: "#264085",
-                            align: "center",
-                            backgroundColor: "#fff",
-                        })
+                        .image(300, 765,CST.IMAGENES.CARGARPARTIDA).setScale(0.9)
                         .setDepth(1)
                         .setVisible(true)
                 );
                 partidas.data.partidas.forEach((partida, index) => {
                     this.partidasGuardadas.push(
                         this.add
-                            .text(this.game.renderer.width / 4, 550 + index * 30, partida.nombre_partida, {
-                                font: "22px Arial",
-                                color: "#264085",
+                            .text(this.game.renderer.width / 2, 680 + index * 30, partida.nombre_partida, {
+                                font: "24px Arial",
+                                color: "#780B35",
                                 align: "center",
-                                backgroundColor: "#fff",
+                                backgroundColor: "#ffffff80",
                             })
                             .setDepth(1)
                             .setVisible(true)

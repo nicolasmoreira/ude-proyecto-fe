@@ -11,7 +11,7 @@ const config: Phaser.Types.Core.GameConfig = {
     height: 851,
     parent: "game",
     scene: [LoadScene, MenuScene, LobbyScene, PlayScene, LateralScene],
-    backgroundColor: "0xF4CCA1",
+    backgroundColor: "FAF9F9",
     physics: {
         default: "arcade",
         arcade: {

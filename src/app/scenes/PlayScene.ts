@@ -72,7 +72,7 @@ export class PlayScene extends Phaser.Scene {
             .setVisible(true)
             .setInteractive()
             .on("pointerup", async () => {
-                const c = confirm("Desea guardar la partida actual?");
+                const c = confirm("¿Desea guardar la partida actual?");
                 if (c) {
                     await RestClient.salvarPartida();
                 }
@@ -146,7 +146,7 @@ export class PlayScene extends Phaser.Scene {
                     info.idJugador,
                     info.notifyServer,
                     info.selectable,
-                    info.spriteLateral
+                    
                 );
                 avion.setScale(0.3);
                 if (avion.getIdJugador() == this.localPlayer.idJugador) avion.setInteractive();
@@ -182,7 +182,8 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.cantProvision,
                 infoDepositoCombustible.idJugador,
                 infoDepositoCombustible.notifyServer,
-                infoDepositoCombustible.selectable
+                infoDepositoCombustible.selectable,
+                infoDepositoCombustible.spriteLateral
             );
             depositoCombustible.setScale(0.9);
             this.localPlayer.depositoCombustible = depositoCombustible;
@@ -208,8 +209,9 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.tipoProvision,
                 infoDepositoExplosivos.cantProvision,
                 infoDepositoExplosivos.idJugador,
-                infoDepositoCombustible.notifyServer,
-                infoDepositoCombustible.selectable
+                infoDepositoExplosivos.notifyServer,
+                infoDepositoExplosivos.selectable,
+                infoDepositoExplosivos.spriteLateral,
             );
 
             this.localPlayer.depositoExplosivos = depositoExplosivos;
@@ -386,24 +388,6 @@ export class PlayScene extends Phaser.Scene {
 
         //this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
     }
-    //
-
-    /*  intento de clicleable
-    this.aviontest.on('pointerdown',function daniar(){
-        this.aviontest.data.set("vida",this.aviontest.getData("vida")-1)
-        if (this.aviontest.getData("vida") == 0)
-        {
-            this.aviontest.destroy()
-        } 
-    })
-   
-
-        this.physics.overlap(this.aviontest, this.artilleria1, function (aviontest: Avion, artilleria) {
-            if (aviontest.getAltura() == false) {
-                aviontest.bajarvida(1);
-                if (aviontest.destruir()) aviontest.destroy();
-            }
-        });
         
         /*
         this.cono.x=this.aviontest.x +50
