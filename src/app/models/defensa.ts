@@ -187,7 +187,9 @@ export class Defensa extends Componente implements Synchronizable {
         {
             CONFIG.DEMORAMOVER=CONFIG.DEMORAMOVER-1
             console.log(CONFIG.DEMORAMOVER)
+            
         }
+       
         else
         {
             if(this.selectable)
@@ -271,6 +273,7 @@ export class Defensa extends Componente implements Synchronizable {
                                // this.x=3000
                                // this.y=3000
                                 CONFIG.DEMORAMOVER=1600
+                               // CONFIG.ALGUIENSEMUEVE=true
                                 this.setVisible(false)
                                  this.body.reset(target.x,target.y)
                         
@@ -283,7 +286,7 @@ export class Defensa extends Componente implements Synchronizable {
                             {
                                // this.x=3000
                                // this.y=3000
-                                CONFIG.DEMORAMOVER=800
+                                CONFIG.DEMORAMOVER=1600
                                 this.setVisible(false)
                                  this.body.reset(target.x,target.y)
                         
