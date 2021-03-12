@@ -116,6 +116,9 @@ export class Defensa extends Componente implements Synchronizable {
     public setEstado(x: boolean) {
         this.vivo = x;
     }
+    public getEstado() {
+        return this.vivo;
+    }
     public setEnfocado(x:boolean)
     {
         this.enfocado=x
