@@ -17,6 +17,7 @@ export class Provision extends Componente implements Synchronizable {
     protected vivo: boolean;
     protected spriteLateral;
     protected tiempoShift: number;
+    public recibiBomba: boolean
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(
@@ -48,6 +49,7 @@ export class Provision extends Componente implements Synchronizable {
         this.selectable = selectable;
         this.tiempoShift = 0;
         this.visible = selectable;
+        this.recibiBomba=false
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         if (this.tipoProvision == "COMBUSTIBLE") {
             this.spriteLateral = this.scene.add
@@ -68,6 +70,9 @@ export class Provision extends Componente implements Synchronizable {
         // if (!this.vivo) //si no esta vivo destruye el sprite
         //     this.destruir();
     }
+    public setBomba(x:boolean){
+        this.recibiBomba=x
+    }
     public getCantidadProvidion() {
         return this.cantProvision;
     }
@@ -83,18 +88,9 @@ export class Provision extends Componente implements Synchronizable {
     }
 
     preUpdate(time, delta) {
-        //console.log(CONFIG.TOQUESHIFT)
-        this.tiempoShift = this.tiempoShift - 1;
-        if (this.cursorKeys.shift.isDown) {
-           // CONFIG.TOQUESHIFT = true;
-            this.tiempoShift = 30;
-        }
-        if (this.tiempoShift < 0) {
-          //  CONFIG.TOQUESHIFT = false;
-        }
+       
 
-        if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 30)) {
-        }
+       
         if (this.visible) {
             this.spriteLateral.setVisible(true);
         } else {
@@ -113,6 +109,11 @@ export class Provision extends Componente implements Synchronizable {
                         if (ob.gameObject.tieneBomba == true) {
                             //if(CONFIG.TOQUESHIFT)//esta no anda
                             {
+                                if(ob.gameObject.toqueShift)
+                                {
+
+                                this.setBomba(true);
+                                this.setVida(0)
                                 console.log("tire bomba");
                                 ob.gameObject.setTieneBomba(false); //esta no anda
                                 this.setVida(0);
@@ -120,6 +121,8 @@ export class Provision extends Componente implements Synchronizable {
                                 this.destruir(); //lo pongo aca porque el notify hace un llamado circular
                                 console.log("mi vida provision " + this.vida);
                                 console.log("mi estado provision " + this.getEstado());
+                                }
+                                
                             }
                         }
                     }
@@ -155,6 +158,7 @@ export class Provision extends Componente implements Synchronizable {
             this.setY(data.ubicacionY);
             this.setVida(data.vida);
             this.setEstado(data.vivo);
+            this.setBomba(data.recibiBomba);
         }
     };
     public notifyPosition(): void {
@@ -171,6 +175,7 @@ export class Provision extends Componente implements Synchronizable {
                 sprite: this.sprite,
                 sonido: this.sonido,
                 vivo: this.vivo,
+                recibiBomba:this.recibiBomba
             });
         }
     }

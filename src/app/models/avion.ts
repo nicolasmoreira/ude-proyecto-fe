@@ -437,7 +437,12 @@ export class Avion extends Componente implements Synchronizable {
                                 }
                             } else {
                                 if (this.tieneBomba) {
-                                    this.tieneBomba = false; //ESTO HAY QUE SACARLO CUANDO SE SUELTE CON UNA TECLA
+                                    if(ob.gameObject.recibiBomba)
+                                    {       
+                                        this.tieneBomba = false;
+                                    
+                                     }
+                                    //ESTO HAY QUE SACARLO CUANDO SE SUELTE CON UNA TECLA
                                     //ob.gameObject.destruir();
                                     // ob.gameObject.setEstado(false);
                                 }
@@ -455,7 +460,12 @@ export class Avion extends Componente implements Synchronizable {
                                 }
                             } else {
                                 if (this.tieneBomba == true) {
-                                    this.tieneBomba = false; //ESTO HAY QUE SACARLO CUANDO SE SUELTE CON UNA TECLA
+
+                                     if(ob.gameObject.recibiBomba)
+                                    {       
+                                        this.tieneBomba = false;
+                                    
+                                     } //ESTO HAY QUE SACARLO CUANDO SE SUELTE CON UNA TECLA
                                     /*
                                     console.log("tire bomba sin permiso");
                                     ob.gameObject.destruir();
