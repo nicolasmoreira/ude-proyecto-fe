@@ -324,13 +324,13 @@ export class Defensa extends Componente implements Synchronizable {
                             //this.anims.play(DISPARARANIMS)
                             if (ob.gameObject.tieneBomba) {
                             }
-                           /* this.bala.disparoArtilleria(
+                            this.bala.disparoArtilleria(
                                 this.x,
                                 this.y,
                                 ob.gameObject.x,
                                 ob.gameObject.y,
                                 ob.gameObject.rotation
-                            );*/
+                            );
                         }
                     } /*else {
                     
