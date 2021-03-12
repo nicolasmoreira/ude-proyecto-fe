@@ -475,7 +475,7 @@ export class Avion extends Componente implements Synchronizable {
                 objectos.forEach((ob) => {
                     if (ob.gameObject.idJugador != this.idJugador)
                         if (ob.gameObject.tipoDefensa == "ARTILLERIA" || ob.gameObject.tipoDefensa == "TORRETA" ) {
-                          
+                            console.log(ob.gameObject.recibiBomba)
                             if(ob.gameObject.recibiBomba)
                             {
 

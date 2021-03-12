@@ -340,7 +340,7 @@ export class Defensa extends Componente implements Synchronizable {
                 }*/
                 });
 
-                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
+                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
                 objectos.forEach((ob) => {
                     if (ob.gameObject.name == TIPO_AVION && this.selectable) {
                         
@@ -354,6 +354,7 @@ export class Defensa extends Componente implements Synchronizable {
                                     this.y = 4000;
                                     this.setBomba(true);
                                     this.setVida(0)
+                                    //console.log(this.recibiBomba)
                                 }
                                
                                 //CONFIG.TIREBOMBA=true
