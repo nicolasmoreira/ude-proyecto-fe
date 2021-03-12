@@ -171,6 +171,7 @@ export class Defensa extends Componente implements Synchronizable {
 
     create() {}
     preUpdate() {
+        
         if(CONFIG.DEMORAMOVER>0)
         {
             CONFIG.DEMORAMOVER=CONFIG.DEMORAMOVER-1
@@ -203,9 +204,13 @@ export class Defensa extends Componente implements Synchronizable {
         });*/
 
         this.on("pointerdown", function seleccionar() {
-            if (this.selectable && !this.enfocado) {
+           
+            if (this.selectable || !this.enfocado) {
+                CONFIG.PERMISOPARAMOVERSE=true
                 CONFIG.artilleriaEnfocada = this.idComponente;
                 CONFIG.QUIEROMOVER=false
+                CONFIG.TOQUEAVION=false
+                CONFIG.TOQUEARTILLERIA=true
                // this.enfocado=true
                // console.log("me seleccionarion" + this.idComponente);
             }
@@ -232,17 +237,51 @@ export class Defensa extends Componente implements Synchronizable {
                         
                         CONFIG.QUIEROMOVER=true
                     }
-                    if(this.enfocado && CONFIG.QUIEROMOVER)
+                    if(this.enfocado && CONFIG.QUIEROMOVER &&!CONFIG.TOQUEAVION)
                     {
-                        if(target.x<640)
                         {
-                           // this.x=3000
-                           // this.y=3000
-                            CONFIG.DEMORAMOVER=800
-                            this.setVisible(false)
-                             this.body.reset(target.x,target.y)
-                    
+                            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 185, true, false);
+                            objectos.forEach((ob) => {
+                            if (ob.gameObject.name == TIPO_AVION && this.selectable && ob.gameObject.idJugador!=this.idJugador) 
+                                {
+
+                                 CONFIG.PERMISOPARAMOVERSE=false
+                                 } 
+                             });
+
+
                         }
+                        if(CONFIG.PERMISOPARAMOVERSE)
+                        {
+                            if(this.idJugador==1)
+                            {
+                                if(target.x<640)
+                            {
+                               // this.x=3000
+                               // this.y=3000
+                                CONFIG.DEMORAMOVER=1600
+                                this.setVisible(false)
+                                 this.body.reset(target.x,target.y)
+                        
+                            }
+    
+                            }
+                            else
+                            {
+                                if(target.x>640&&!CONFIG.TOQUEAVION)
+                            {
+                               // this.x=3000
+                               // this.y=3000
+                                CONFIG.DEMORAMOVER=800
+                                this.setVisible(false)
+                                 this.body.reset(target.x,target.y)
+                        
+                            }
+                            }
+                        }
+
+                       
+                        
                        
                         
                         

@@ -391,8 +391,11 @@ export class PlayScene extends Phaser.Scene {
             } else {
                 //this.scene.stop("LateralScene");
             }
+
+      
         }
         if (CONFIG.artilleriaEnfocada != -1) {
+            
                 
 
             this.artilleriaActual = this.localPlayer.artillerias.find((ar) => ar.getIdComponente() == seleccionadoArtilleria);
@@ -422,7 +425,10 @@ export class PlayScene extends Phaser.Scene {
             }
            
           
-
+            if(CONFIG.TOQUEAVION)
+            {
+                this.camara.centerOn(this.avionActual.x, this.avionActual.y);
+            }
             
         }
 

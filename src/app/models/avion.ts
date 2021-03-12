@@ -276,8 +276,11 @@ export class Avion extends Componente implements Synchronizable {
                     }
                 }
                 this.on("pointerdown", function seleccionar() {
+                    CONFIG.TOQUEAVION=true
                     CONFIG.avionEnfocado = this.idComponente;
-                    CONFIG.artilleriaEnfocada=-1
+                    //CONFIG.artilleriaEnfocada=-1
+                    CONFIG.QUIEROMOVER=false
+                    //CONFIG.TOQUEARTILLERIA=false
                     this.semueve = true;
 
                     //this.scene.run("LateralScene");
