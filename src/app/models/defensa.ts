@@ -25,6 +25,7 @@ export class Defensa extends Componente implements Synchronizable {
     protected selectable: boolean;
     protected enfocado: boolean;
     public fotoLateral: GameObjects.Sprite;
+    public recibiBomba: boolean
 
     constructor(
         scene: Phaser.Scene,
@@ -53,6 +54,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
         this.notifyServer = notifyServer;
+        this.recibiBomba=false
 
         //this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true).setVisible(false);
         this.scene.add.existing(this);
@@ -106,12 +108,16 @@ export class Defensa extends Componente implements Synchronizable {
             this.setY(data.ubicacionY);
             this.setRotation(data.rotacion);
             this.setEstado(data.vivo);
+            this.setBomba(data.recibiBomba);
             //this.setVida(data.vida);
         }
     };
 
     public setVida(x: integer) {
         this.vida = x;
+    }
+    public setBomba(x:boolean){
+        this.recibiBomba=x
     }
     public setEstado(x: boolean) {
         this.vivo = x;
@@ -169,13 +175,14 @@ export class Defensa extends Componente implements Synchronizable {
                 municion: this.municion,
                 spriteLateral: "ASDADASDAD",
                 vivo: this.vivo,
+                recibiBomba:this.recibiBomba,
             });
         }
     }
 
     create() {}
     preUpdate() {
-        
+      
         if(CONFIG.DEMORAMOVER>0)
         {
             CONFIG.DEMORAMOVER=CONFIG.DEMORAMOVER-1
@@ -336,13 +343,19 @@ export class Defensa extends Componente implements Synchronizable {
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
                 objectos.forEach((ob) => {
                     if (ob.gameObject.name == TIPO_AVION && this.selectable) {
+                        
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             if (ob.gameObject.tieneBomba) {
                                 //LAS ESTOY MOVIENDO NO DESTRUYENDO
                                 this.x = 2000;
                                 this.y = 4000;
-                                ob.gameObject.setTieneBomba(false);
+                                this.setBomba(true);
+                                //CONFIG.TIREBOMBA=true
+                                //console.log(CONFIG.TIREBOMBA)
+                                //ob.gameObject.setTieneBomba(false);
                             }
+                            
+                            
                         }
                     }
                     //ob.gameObject.tieneBomba=false

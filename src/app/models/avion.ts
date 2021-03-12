@@ -26,6 +26,8 @@ export class Avion extends Componente implements Synchronizable {
     private bala: Bala;
     private vivo: Boolean;
     public fotoLateral: GameObjects.Sprite;
+    public toqueShift: boolean
+    public tiempoShift:number
 
     constructor(
         scene: Phaser.Scene,
@@ -61,7 +63,10 @@ export class Avion extends Componente implements Synchronizable {
         this.setData("speed", 200);
         this.setDepth(10);
         this.vivo = true;
+        this.toqueShift=false
+        this.tiempoShift=0
         this.imunidad = 0;
+        
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
@@ -108,12 +113,17 @@ export class Avion extends Componente implements Synchronizable {
         return this.idComponente;
     }
 
+    public setShift(x:boolean)
+    {
+        this.toqueShift=true
+    }
     public bajarVida(x: number) {
         this.vida = this.vida - x;
         console.log("mi vida bajo a " + this.vida);
         if (this.vida == 0) {
             this.vivo = false;
             this.visible = false;
+            
 
             this.x = 2720;
             this.y = 1720;
@@ -224,6 +234,11 @@ export class Avion extends Componente implements Synchronizable {
 */
 
     preUpdate(time, delta) {
+        this.tiempoShift=this.tiempoShift-1
+        if(this.tiempoShift<0)
+        {
+            this.toqueShift=false
+        }
         if (this.visible) {
             this.fotoLateral.visible = true;
         } else {
@@ -325,6 +340,14 @@ export class Avion extends Componente implements Synchronizable {
                         }
                     }
 
+                    if(this.scene.input.keyboard.checkDown(this.cursorKeys.shift,100))
+                    {
+                        this.toqueShift=true
+                        this.tiempoShift=200
+                        //console.log(this.tiempoShift)
+                        
+                        
+                    }
                     /*
                     if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 100)) {
                         var objectos = this.scene.physics.overlapCirc(this.x, this.y, 15, true, false);
@@ -431,17 +454,33 @@ export class Avion extends Componente implements Synchronizable {
                             }
                             //console.log(ob.gameObject.getEstado());
                         }
+            
                     }
                 });
 
-                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 1, true, false);
+
+                
+               var objectos = this.scene.physics.overlapCirc(this.x, this.y, 1, true, true);
                 objectos.forEach((ob) => {
                     if (ob.gameObject.idJugador != this.idJugador)
                         if (ob.gameObject.tipoDefensa == "ARTILLERIA") {
-                            //console.log(" TE SACO LA BOMBA")
+                          
+                            if(ob.gameObject.recibiBomba)
+                            {
+
+                           
+                            console.log(" TE SACO LA BOMBA")
                             this.tieneBomba = false;
+                            
+        
+                            
+                            }
+                            
                         }
                 });
+            
+            
+                
             } else {
                 //cero de vida o cero de nafta
                 // this.sinNafta();
@@ -472,6 +511,7 @@ export class Avion extends Componente implements Synchronizable {
             this.setAltitudAlta(data.altitudAlta);
             this.setTieneBomba(data.tieneBomba);
             this.setScale(data.scale);
+            this.setShift(data.toqueShift)
         }
     };
 
@@ -492,6 +532,7 @@ export class Avion extends Componente implements Synchronizable {
                 barraCombustible: this.barraCombustible,
                 rangoDisparo: this.rangoDisparo,
                 scale: this.scale,
+                toqueShift:this.toqueShift
             });
         }
     }

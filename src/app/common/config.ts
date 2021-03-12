@@ -9,12 +9,12 @@ var CONFIG = {
     CAMBIE: false,
     PAUSADO: false,
     SONIDO_VOLUMEN: 0.2,    //en 0 apagamos el sonido del juego
-    TOQUESHIFT: false,
     QUIEROMOVER: false,
     DEMORAMOVER:0,
     TOQUEAVION: false,
     TOQUEARTILLERIA:false,
     PERMISOPARAMOVERSE:true,
+    TIREBOMBA: false,
 };
 
 export default CONFIG;
