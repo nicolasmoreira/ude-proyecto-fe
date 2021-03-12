@@ -29,7 +29,10 @@ export const CST = {
         CONO: "cono.png",
         PROYECTIL: "proyectil.png",
         FONDOLATERAL: "fondolateral.png",
-        AVIONLATERAL: "avionlateral.png"
+        AVIONLATERAL: "avionlateral.png",
+        TABLERO: "papiro.png",
+        
+
 
     },
 

@@ -75,7 +75,7 @@ export class Avion extends Componente implements Synchronizable {
         //this.setBodySize(100,100)
         // this.body.setOffset(115,60)
         //this.body.setCircle(50,115,60)
-        this.setCollideWorldBounds(true, 1, 1);
+        //this.setCollideWorldBounds(true, 1, 1); SI PONES ESTO EL AVION NO SE VA pero tampoco se va cuando se "destruye"
 
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
@@ -114,6 +114,7 @@ export class Avion extends Componente implements Synchronizable {
         if (this.vida == 0) {
             this.vivo = false;
             this.visible = false;
+
             this.x = 2720;
             this.y = 1720;
             //this.destroy();
@@ -276,6 +277,7 @@ export class Avion extends Componente implements Synchronizable {
                 }
                 this.on("pointerdown", function seleccionar() {
                     CONFIG.avionEnfocado = this.idComponente;
+                    CONFIG.artilleriaEnfocada=-1
                     this.semueve = true;
 
                     //this.scene.run("LateralScene");
