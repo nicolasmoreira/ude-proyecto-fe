@@ -116,13 +116,26 @@ export class Defensa extends Componente implements Synchronizable {
     public setEstado(x: boolean) {
         this.vivo = x;
     }
-    
-    public getVida() {
-        return this.vida;
+    public setEnfocado(x:boolean)
+    {
+        this.enfocado=x
+    }
+    public deseleccionar()
+    {
+        if(this.enfocado)
+        {
+            this.enfocado=false
+            console.log("me desenfocaron"+ this.idComponente)
+        }
     }
 
-    public getEstado() {
-        return this.vivo;
+    public getIdComponente()
+    {
+        return this.idComponente
+    }
+    public getVida()
+    {
+        return this.vida
     }
     public recibirDanio() {
         this.vida = this.vida - 1;
@@ -159,6 +172,23 @@ export class Defensa extends Componente implements Synchronizable {
 
     create() {}
     preUpdate() {
+        
+        if(CONFIG.DEMORAMOVER>0)
+        {
+            CONFIG.DEMORAMOVER=CONFIG.DEMORAMOVER-1
+            console.log(CONFIG.DEMORAMOVER)
+        }
+        else
+        {
+            if(this.selectable)
+            {
+                this.setVisible(true)
+            }
+                
+        }
+      
+    
+        
         if (this.visible) {
             this.fotoLateral.setVisible(true);
         } else {
@@ -172,28 +202,109 @@ export class Defensa extends Componente implements Synchronizable {
                 CONFIG.artilleriaEnfocada = this.idComponente;
                 console.log("me seleccionarion" + this.idComponente);
             }
-        });
+        });*/
 
-        if (CONFIG.artilleriaEnfocada == this.idComponente) {
+        this.on("pointerdown", function seleccionar() {
+           
+            if (this.selectable || !this.enfocado) {
+                CONFIG.PERMISOPARAMOVERSE=true
+                CONFIG.artilleriaEnfocada = this.idComponente;
+                CONFIG.QUIEROMOVER=false
+                CONFIG.TOQUEAVION=false
+                CONFIG.TOQUEARTILLERIA=true
+               // this.enfocado=true
+               // console.log("me seleccionarion" + this.idComponente);
+            }
+           else
+            {
+               //CONFIG.QUIEROMOVER=true
+            }
+           
+        });
+        if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
+           // console.log(CONFIG.artilleriaEnfocada)
+           // console.log("----------------")
+           // console.log(this.idComponente)
             this.scene.input.on(
                 "pointerdown",
                 function (pointer) {
                     var target = new Phaser.Math.Vector2();
                     target.x = pointer.x;
                     target.y = pointer.y;
-                    console.log(target);
+                   // CONFIG.QUIEROMOVER=true
+                    //console.log(target);
+                    if(CONFIG.artilleriaEnfocada==this.idComponente && this.enfocado)
+                    {
+                        
+                        CONFIG.QUIEROMOVER=true
+                    }
+                    if(this.enfocado && CONFIG.QUIEROMOVER &&!CONFIG.TOQUEAVION)
+                    {
+                        {
+                            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 185, true, false);
+                            objectos.forEach((ob) => {
+                            if (ob.gameObject.name == TIPO_AVION && this.selectable && ob.gameObject.idJugador!=this.idJugador) 
+                                {
 
+                                 CONFIG.PERMISOPARAMOVERSE=false
+                                 } 
+                             });
+
+
+                        }
+                        if(CONFIG.PERMISOPARAMOVERSE)
+                        {
+                            if(this.idJugador==1)
+                            {
+                                if(target.x<640)
+                            {
+                               // this.x=3000
+                               // this.y=3000
+                                CONFIG.DEMORAMOVER=1600
+                                this.setVisible(false)
+                                 this.body.reset(target.x,target.y)
+                        
+                            }
+    
+                            }
+                            else
+                            {
+                                if(target.x>640&&!CONFIG.TOQUEAVION)
+                            {
+                               // this.x=3000
+                               // this.y=3000
+                                CONFIG.DEMORAMOVER=800
+                                this.setVisible(false)
+                                 this.body.reset(target.x,target.y)
+                        
+                            }
+                            }
+                        }
+
+                       
+                        
+                       
+                        
+                        
+                        //CONFIG.QUIEROMOVER=false
+                    }
+                    
                     // Move at 200 px/s:
-                    this.scene.physics.moveToObject(this, target, 200);
-                    console.log("me movieorn a " + target);
+                   // this.scene.physics.moveTo(this, target.x,target.y,200)
+                    /*if(this.x == target.x && this.y == target.y)
+                    {
+                        this.velocity=0
+                    }*/
+                    //this.scene.physics.moveToObject(this, target, 200);
+                    //console.log("me movieorn a " + target);
                 },
                 this
             );
-        }*/
+        }
             /* if (this.vivo == false) {
             this.destruir();
         }*/
-            if (this.vivo) {
+            if (this.vivo &&this.visible) {
                 //console.log(CONFIG.PAUSADO);
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
                 objectos.forEach((ob) => {
