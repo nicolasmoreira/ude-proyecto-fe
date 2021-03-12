@@ -401,17 +401,17 @@ export class PlayScene extends Phaser.Scene {
                 //console.log("mostre la vista lateral");
                 // }
                 if (CONFIG.avionEnfocado != -1) {
-                    this.combustibleRestante.setText("Gas " + this.avionActual.getBarraCombustible().toFixed(1));
-                    this.vidarestante.setText("Vida Restante " + this.avionActual.getVida());
+                    this.combustibleRestante.setText("   Gas " + this.avionActual.getBarraCombustible().toFixed(1));
+                    this.vidarestante.setText("   Vida " + this.avionActual.getVida());
                     if(this.avionActual.getTieneBomba())
                     {
-                        this.TieneBombaAvion.setText("Tiene bomba: SI ");
+                        this.TieneBombaAvion.setText("   Bomba: 1 ");
 
                     }
                     else
                     {
 
-                        this.TieneBombaAvion.setText("Tiene bomba: NO ");
+                        this.TieneBombaAvion.setText("   Bomba: 0 ");
                     }
                     
                     this.combustibleRestante.setVisible(true);
