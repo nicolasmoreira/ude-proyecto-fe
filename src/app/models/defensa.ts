@@ -324,13 +324,13 @@ export class Defensa extends Componente implements Synchronizable {
                             //this.anims.play(DISPARARANIMS)
                             if (ob.gameObject.tieneBomba) {
                             }
-                            this.bala.disparoArtilleria(
+                           /* this.bala.disparoArtilleria(
                                 this.x,
                                 this.y,
                                 ob.gameObject.x,
                                 ob.gameObject.y,
                                 ob.gameObject.rotation
-                            );
+                            );*/
                         }
                     } /*else {
                     
@@ -347,9 +347,15 @@ export class Defensa extends Componente implements Synchronizable {
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             if (ob.gameObject.tieneBomba) {
                                 //LAS ESTOY MOVIENDO NO DESTRUYENDO
-                                this.x = 2000;
-                                this.y = 4000;
-                                this.setBomba(true);
+                                if(ob.gameObject.toqueShift)
+                                {
+                                    
+                                    this.x = 2000;
+                                    this.y = 4000;
+                                    this.setBomba(true);
+                                    this.setVida(0)
+                                }
+                               
                                 //CONFIG.TIREBOMBA=true
                                 //console.log(CONFIG.TIREBOMBA)
                                 //ob.gameObject.setTieneBomba(false);

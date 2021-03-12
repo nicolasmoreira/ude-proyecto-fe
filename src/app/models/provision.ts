@@ -86,11 +86,11 @@ export class Provision extends Componente implements Synchronizable {
         //console.log(CONFIG.TOQUESHIFT)
         this.tiempoShift = this.tiempoShift - 1;
         if (this.cursorKeys.shift.isDown) {
-            CONFIG.TOQUESHIFT = true;
+           // CONFIG.TOQUESHIFT = true;
             this.tiempoShift = 30;
         }
         if (this.tiempoShift < 0) {
-            CONFIG.TOQUESHIFT = false;
+          //  CONFIG.TOQUESHIFT = false;
         }
 
         if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 30)) {

@@ -27,7 +27,7 @@ export class Avion extends Componente implements Synchronizable {
     private vivo: Boolean;
     public fotoLateral: GameObjects.Sprite;
     public toqueShift: boolean
-    public tiempoShift:number
+    //public tiempoShift:number
 
     constructor(
         scene: Phaser.Scene,
@@ -63,8 +63,8 @@ export class Avion extends Componente implements Synchronizable {
         this.setData("speed", 200);
         this.setDepth(10);
         this.vivo = true;
-        this.toqueShift=false
-        this.tiempoShift=0
+        this.toqueShift=false;
+        //this.tiempoShift=0;
         this.imunidad = 0;
         
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
@@ -115,8 +115,13 @@ export class Avion extends Componente implements Synchronizable {
 
     public setShift(x:boolean)
     {
-        this.toqueShift=true
+        this.toqueShift=x
     }
+
+    /*public setTiempoShift(x:null,ber)
+    {
+        //this.tiempoShift=x
+    }*/
     public bajarVida(x: number) {
         this.vida = this.vida - x;
         console.log("mi vida bajo a " + this.vida);
@@ -234,11 +239,8 @@ export class Avion extends Componente implements Synchronizable {
 */
 
     preUpdate(time, delta) {
-        this.tiempoShift=this.tiempoShift-1
-        if(this.tiempoShift<0)
-        {
-            this.toqueShift=false
-        }
+        //this.tiempoShift=this.tiempoShift-1
+       
         if (this.visible) {
             this.fotoLateral.visible = true;
         } else {
@@ -342,11 +344,15 @@ export class Avion extends Componente implements Synchronizable {
 
                     if(this.scene.input.keyboard.checkDown(this.cursorKeys.shift,100))
                     {
-                        this.toqueShift=true
-                        this.tiempoShift=200
+                        this.setShift(true)
+                       // this.tiempoShift=200
                         //console.log(this.tiempoShift)
                         
                         
+                    }
+                    else
+                    {
+                        this.setShift(false)
                     }
                     /*
                     if (this.scene.input.keyboard.checkDown(this.cursorKeys.shift, 100)) {
@@ -440,7 +446,12 @@ export class Avion extends Componente implements Synchronizable {
                         if (ob.gameObject.tipoProvision == TIPO_PROVISION_EXPLOSIVOS && this.altitudAlta == false) {
                             if (ob.gameObject.getIdJugador() == this.idJugador) {
                                 if (ob.gameObject.getEstado()) {
-                                    this.tieneBomba = true;
+                                    if(this.toqueShift)
+                                    {
+
+                                        this.tieneBomba = true;
+                                    }
+                                    
                                 }
                             } else {
                                 if (this.tieneBomba == true) {
@@ -463,7 +474,7 @@ export class Avion extends Componente implements Synchronizable {
                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 1, true, true);
                 objectos.forEach((ob) => {
                     if (ob.gameObject.idJugador != this.idJugador)
-                        if (ob.gameObject.tipoDefensa == "ARTILLERIA") {
+                        if (ob.gameObject.tipoDefensa == "ARTILLERIA" || ob.gameObject.tipoDefensa == "TORRETA" ) {
                           
                             if(ob.gameObject.recibiBomba)
                             {
