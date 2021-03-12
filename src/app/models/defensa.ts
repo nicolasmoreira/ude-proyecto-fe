@@ -9,8 +9,8 @@ import DISPARARANIMS from "../common/dispararanim";
 import { CST } from "../../CST";
 import { GameObjects } from "phaser";
 
-const TIPO_DEFENSA_TORRETA = "TORRETA";
-const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
+export const TIPO_DEFENSA_TORRETA = "TORRETA";
+export const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
 
 export class Defensa extends Componente implements Synchronizable {
     public tipoDefensa: string;
@@ -58,7 +58,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.scene.add.existing(this);
 
         if (this.idJugador == 1) {
-            if (this.tipoDefensa == "ARTILLERIA") {
+            if (this.tipoDefensa == TIPO_DEFENSA_ARTILLERIA) {
                 this.fotoLateral = this.scene.add
                     .sprite(this.x, 800, CST.IMAGENES.ARTILLERIA)
                     .setDepth(10)
@@ -73,7 +73,7 @@ export class Defensa extends Componente implements Synchronizable {
             }
         }
         if (this.idJugador == 2) {
-            if (this.tipoDefensa == "ARTILLERIA") {
+            if (this.tipoDefensa == TIPO_DEFENSA_ARTILLERIA) {
                 this.fotoLateral = this.scene.add
                     .sprite(this.x, 800, CST.IMAGENES.ARTILLERIA)
                     .setDepth(10)
@@ -88,8 +88,8 @@ export class Defensa extends Componente implements Synchronizable {
         this.enfocado = false;
         //this.visible = false;
         this.setCircle(200, -100, -100);
-        this.vida = 5;
-        this.vivo = true;
+        this.vida = vida; //5;
+        this.vivo = this.vida > 0; //true;
         if (this.idJugador == 1) {
             this.flipX = true;
         }
@@ -138,6 +138,7 @@ export class Defensa extends Componente implements Synchronizable {
     public notifyPosition(): void {
         if (this.notifyServer) {
             WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
+                idJugador:this.idJugador,
                 idComponente: this.idComponente,
                 tipoComponente: this.tipoComponente,
                 ubicacionX: this.x,

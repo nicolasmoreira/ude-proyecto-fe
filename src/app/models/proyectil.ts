@@ -27,7 +27,7 @@ export class Proyectil extends Componente {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.tipoProyectil = tipoProyectil;
         this.cantidad = cantidad;
-        WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
+        WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_TORRETA, this.updateLocalPosition);
     }
 
     public fire(x, y, rotation) {
@@ -47,7 +47,7 @@ export class Proyectil extends Componente {
     };
 
     public notifyPosition(): void {
-        WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
+        WebSocketClient.notifyServer(GAME_EVENTS.DISPARO_TORRETA, {
             idComponente: this.idComponente,
             tipoComponente: this.tipoComponente,
             ubicacionX: this.x,

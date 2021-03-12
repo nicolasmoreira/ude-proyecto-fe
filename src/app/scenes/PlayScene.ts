@@ -1,12 +1,16 @@
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
 import DISPARARANIMS from "../common/dispararanim";
+import { GAME_EVENTS } from "../common/events";
 
 import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
 import { Provision } from "../models/provision";
 import { Proyectil } from "../models/proyectil";
 import * as RestClient from "../services/rest-client";
+import { notifyServer } from "../services/web-socket-client";
+import * as WebSocketClient from "../services/web-socket-client";
+import { MenuScene } from "./MenuScene";
 
 export class PlayScene extends Phaser.Scene {
     protected initData: any;
@@ -48,7 +52,58 @@ export class PlayScene extends Phaser.Scene {
         super({
             key: CST.SCENES.PLAY,
         });
+        
+        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_DETENIDA, this.updateLocalPosition);
+        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_FINALIZADA, this.updatefinalizarPartida);
+        
     }
+
+    
+    /*      finalizarPartida     */
+    
+    public updatefinalizarPartida = (data) =>{
+        this.finalizarPartida(data.idJugador);
+    }
+
+    public notifyfinalizarPartida(): void {
+        WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_FINALIZADA, {
+            idJugador: this.localPlayer.idJugador,           
+        });
+    }
+
+    public finalizarPartida(idJugador) {
+        this.scene.start(CST.SCENES.MENU);
+    }
+
+
+
+    /*pausar partida*/ 
+    public updateLocalPosition = (data): void => {
+        if (this.localPlayer.idJugador != data.idJugador){
+            CONFIG.PAUSADO = data.PAUSADO;
+            //el log enlentece el juego, podriamos mostrar los botones solo para el player 1
+            //console.log(CONFIG.PAUSADO);
+            //console.log("mi player " + data.idJugador);
+            
+            if (CONFIG.PAUSADO){                
+                this.pausar.setText("Reanudar");
+                //this.scene.pause();
+            }else
+                this.pausar.setText("Pause");
+                //this.scene.wake();
+        }
+                
+    };
+
+   
+    
+    public PausarJuego(): void {                   
+        WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_DETENIDA, {
+            idJugador: this.localPlayer.idJugador,
+            PAUSADO: CONFIG.PAUSADO,
+        });  
+    }
+
 
     init(data: any) {
         console.log(data);
@@ -59,6 +114,7 @@ export class PlayScene extends Phaser.Scene {
     preload() {}
 
     async create() {
+        
         this.physics.world.setBoundsCollision();
 
         this.add
@@ -293,6 +349,7 @@ export class PlayScene extends Phaser.Scene {
     }
 
     update(time: number, delta: number) {
+        
         this.delayLateral = this.delayLateral - 1;
         //if(this.localPlayer.idJugador==)
         //delta 16.666 a 60fps
@@ -346,35 +403,7 @@ export class PlayScene extends Phaser.Scene {
                     this.TieneBombaAvion.setVisible(true);
                 }
 
-                this.pausar.on("pointerup", async () => {
-                    if (this.pausar.text == "Pausar") {
-                        CONFIG.PAUSADO = true;
-
-                        this.pausar.setText("Reanudar");
-                    } else {
-                        this.pausar.setText("Pausar");
-                        CONFIG.PAUSADO = false;
-                    }
-                });
-
-                /*this.physics.overlap(
-                    this.avionActual,
-                    this.localPlayer.depositoCombustible,
-                    function (avionActual: Avion, depositoCombustible: Provision) {
-                        avionActual.setBarraCombustible(depositoCombustible.getCantidadProvidion());
-                    }
-                );*/
-                /*
-                this.physics.overlap(
-                    this.avionActual,
-                    this.localPlayer.depositoExplosivos,
-                    function (avionActual: Avion, depositoExplosivos) {
-                        avionActual.setTieneBomba(true);
-                    }
-                );*/
-           
-           
-           
+                //aca estaba el pause        
            
 
             } else {
@@ -382,42 +411,65 @@ export class PlayScene extends Phaser.Scene {
             }
         }
         
+        
+        this.pausar.on("pointerup", async () => {
+            if (this.pausar.text == "Pausar") {
+                CONFIG.PAUSADO = true;
+                this.pausar.setText("Reanudar");
+                //this.PausarJuego();
+            } else {
+                this.pausar.setText("Pausar");
+                CONFIG.PAUSADO = false;
+                //this.ReanudarJuego();
+                //this.PausarJuego();
+            }
+            this.PausarJuego();
+            
+        });  
+        
         //controlo los compontentes vivios del jugador local
-        this.ControEstadoPartida();
+       if( this.perdioPartida()){
+           CONFIG.PAUSADO = true;
+           this.PausarJuego();
+
+            console.log("se termino el juego");  
+            //this.finalizarPartida(this.localPlayer.idJugador);          
+            this.notifyfinalizarPartida();
+       };
+
           
 
-        //this.avionActual=this.localPlayer.aviones.find((av) => av.getIdComponente()==seleccionado)
+       
     }
         
-        /*
-        this.cono.x=this.aviontest.x +50
-        this.cono.y=this.aviontest.y
-        let rotacionactual=this.aviontest.getRotation()
-        //console.log(rotacionactual)
-        this.cono.setRotation(rotacionactual)
-        */
+     
+    
 
-        public ControEstadoPartida(){
-            //controlo la cantidad de componenetes vivos
-            let cantVivos = 0;
-            //aviones
-            this.localPlayer.aviones.forEach(
-                (av) => { 
-                    if (av.getVida() > 0)
-                    cantVivos ++;
-                }    
-            ); 
-            //si no hay aviones vivos y de la base no hay componentes en estado true
-            if (
-                (cantVivos == 0) || 
-                //controlo la base
-                !(this.localPlayer.depositoCombustible.getEstado() || this.localPlayer.depositoExplosivos.getEstado() || this.localPlayer.torreta.getEstado())
-                )
-                            
-            {
-                CONFIG.PAUSADO = true;
-                console.log("se termino el juego");            
-            }
+
+    public perdioPartida(): boolean {
+        //controlo la cantidad de componenetes vivos
+        let perdio = false; 
+        let cantVivos = 0;
+        //aviones
+        this.localPlayer.aviones.forEach(
+            (av) => { 
+                if (av.getVida() > 0)
+                cantVivos ++;
+            }    
+        ); 
+        //si no hay aviones vivos y de la base no hay componentes en estado true
+        if (
+            (cantVivos == 0) || 
+            //controlo la base
+            !(this.localPlayer.depositoCombustible.getEstado() || this.localPlayer.depositoExplosivos.getEstado() || this.localPlayer.torreta.getEstado())
+            )                        
+        {
+            perdio = true;            
         }
+        return perdio;
+    }
+
+       
+
 
 }
