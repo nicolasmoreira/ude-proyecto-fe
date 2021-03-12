@@ -7,9 +7,13 @@ import LateralScene from "./app/scenes/LateralScene";
 
 const config: Phaser.Types.Core.GameConfig = {
     title: "*** BATALLA AEREA WORLD WAR I ***",
-    width: 1280,
-    height: 851,
     parent: "game",
+    scale: {
+        mode: Phaser.Scale.FIT,
+        //parent: 'phaser-example',
+        width: 1280,
+        height: 851
+    },
     scene: [LoadScene, MenuScene, LobbyScene, PlayScene, LateralScene],
     backgroundColor: "FAF9F9",
     physics: {
