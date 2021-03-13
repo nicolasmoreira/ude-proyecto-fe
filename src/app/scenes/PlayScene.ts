@@ -36,7 +36,7 @@ export class PlayScene extends Phaser.Scene {
     protected combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
     protected vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
     protected TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
-    protected pausar: Phaser.GameObjects.Text;
+    protected pausar: Phaser.GameObjects.Text;    
     protected avionActual: Avion;
     protected artilleriaActual:Defensa
     protected delayLateral: number;
@@ -63,19 +63,21 @@ export class PlayScene extends Phaser.Scene {
     
     /*      finalizarPartida     */
     
-    public updatefinalizarPartida = (data) =>{
-        this.finalizarPartida(data.idJugador);
-    }
+    public updatefinalizarPartida = (data): void =>{
+        if (this.localPlayer.idJugador != data.idJugador){
+            this.finalizarPartida(data.idJugador);
+        }
+    };
 
     public notifyfinalizarPartida(): void {
         WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_FINALIZADA, {
-            idJugador: this.localPlayer.idJugador,           
+            idJugador: this.localPlayer.idJugador,                       
         });
-    }
+    };
 
     public finalizarPartida(idJugador) {
-        this.scene.start(CST.SCENES.MENU);
-    }
+        this.scene.start(CST.SCENES.FIN, {idJugador: idJugador , color: null, desdeCrear: false });
+    };
 
 
 
@@ -136,6 +138,25 @@ export class PlayScene extends Phaser.Scene {
                 }
             });
 
+            //abandonar partida
+            this.add
+            .text(10, 90, "ABANDONAR PARTIDA", {
+                font: "16px Courier",
+                color: "#264085",
+                align: "center",
+                backgroundColor: "#fff",
+            })
+            .setDepth(10)
+            .setVisible(true)
+            .setInteractive()
+            .on("pointerup", async () => {
+                const c = confirm("¿Desea abandonar la partida?");
+                if (c) {
+                    
+                    this.finalizarPartida(this.localPlayer.idJugador);          
+                    this.notifyfinalizarPartida(); 
+                }
+            });
         //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
 
         this.combustibleRestante = this.add.text(10, 640, "Combustible", { font: "20px Courier" }).setDepth(10);
@@ -151,7 +172,7 @@ export class PlayScene extends Phaser.Scene {
         //this.TieneBombaAvion.setBackgroundColor("black");
         this.TieneBombaAvion.setVisible(false);
         this.add.image(100,680,CST.IMAGENES.TABLERO).setScale(0.2).setDepth(5)
-        this.pausar = this.add.text(100, 90, "Pausar", { font: "20px Courier" }).setDepth(10);
+        this.pausar = this.add.text(10, 70, "Pausar", { font: "20px Courier" }).setDepth(10);
         this.pausar.setInteractive();
         this.camara = this.cameras.add(0, 510, 90, 90, true).setZoom(1.5).setVisible(false);
         //this.camara.ignore(this.vistalateral)
@@ -481,14 +502,15 @@ export class PlayScene extends Phaser.Scene {
             this.PausarJuego();
             
         });  
-        
+              
         //controlo los compontentes vivios del jugador local
        if( this.perdioPartida()){
-           CONFIG.PAUSADO = true;
-           this.PausarJuego();
+           //CONFIG.PAUSADO = true;
+           //this.PausarJuego();
 
             console.log("se termino el juego");  
-            //this.finalizarPartida(this.localPlayer.idJugador);          
+            
+            this.finalizarPartida(this.localPlayer.idJugador);          
             this.notifyfinalizarPartida();
        };
 

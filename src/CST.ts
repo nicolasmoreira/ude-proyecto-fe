@@ -5,6 +5,7 @@ export const CST = {
         PLAY: "PLAY",
         LobbyScene: "LobbyScene",
         LateralScene: "LateralScene",
+        FIN: "FinScene"
     },
 
     IMAGENES: {
@@ -31,7 +32,7 @@ export const CST = {
         FONDOLATERAL: "fondolateral.png",
         AVIONLATERAL: "avionlateral.png",
         TABLERO: "papiro.png",
-        
+        //FIN:
 
 
     },
