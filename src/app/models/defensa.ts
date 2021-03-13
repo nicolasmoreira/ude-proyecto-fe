@@ -37,6 +37,7 @@ export class Defensa extends Componente implements Synchronizable {
         vida: integer,
         sprite: string,
         sonido: string,
+        frame,
         tipoDefensa: string,
         rangoDisparo: number,
         demoraDesplazamiento: number,
@@ -46,16 +47,16 @@ export class Defensa extends Componente implements Synchronizable {
         notifyServer: boolean,
         selectable: boolean
     ) {
-        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido);
+        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido,frame);
         this.tipoDefensa = tipoDefensa;
         this.rangoDisparo = rangoDisparo;
         this.demoraDesplazamiento = demoraDesplazamiento;
         this.municion = municion;
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
+       // this.frame=frame
         this.notifyServer = notifyServer;
         this.recibiBomba = false;
-
         //this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true).setVisible(false);
         this.scene.add.existing(this);
 
@@ -68,10 +69,10 @@ export class Defensa extends Componente implements Synchronizable {
                     .setFlipX(true);
             } else {
                 this.fotoLateral = this.scene.add
-                    .sprite(this.x, 800, CST.IMAGENES.TORRETA)
+                    .sprite(this.x, 800, "torreta",4)
                     .setDepth(10)
-                    .setScale(0.1)
-                    .setFlipX(true);
+                    .setFlipX(true)
+                    .setScale(0.5);
             }
         }
         if (this.idJugador == 2) {
@@ -81,7 +82,8 @@ export class Defensa extends Componente implements Synchronizable {
                     .setDepth(10)
                     .setScale(0.2);
             } else {
-                this.fotoLateral = this.scene.add.sprite(this.x, 800, CST.IMAGENES.TORRETA).setDepth(10).setScale(0.1);
+                
+                this.fotoLateral = this.scene.add.sprite(this.x, 800,"torreta",4).setDepth(10).setScale(0.5);
             }
         }
 
@@ -89,14 +91,14 @@ export class Defensa extends Componente implements Synchronizable {
         this.setInteractive();
         this.enfocado = false;
         //this.visible = false;
-        this.setCircle(200, -100, -100);
+        this.setCircle(70, 20,20);
         this.vida = vida; //5;
         this.vivo = this.vida > 0; //true;
         if (this.idJugador == 1) {
             this.flipX = true;
         }
         this.selectable = selectable;
-        this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
+        this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer).setScale(0.15);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
         console.log("el sprite de la defensa " + this.sprite);
         this.visible = selectable;
@@ -107,8 +109,10 @@ export class Defensa extends Componente implements Synchronizable {
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setRotation(data.rotacion);
+            this.setVida(this.vida)
             this.setEstado(data.vivo);
             this.setBomba(data.recibiBomba);
+            
             //this.setVida(data.vida);
         }
     };
@@ -127,6 +131,18 @@ export class Defensa extends Componente implements Synchronizable {
     }
     public setEnfocado(x: boolean) {
         this.enfocado = x;
+    }
+    public destruir()
+    {
+        if(this.tipoDefensa==TIPO_DEFENSA_TORRETA)
+        {
+            this.vida=0
+            this.vivo=false
+            this.setTexture(this.sprite,0)
+            console.log("cambie textura de torreta");
+
+        }
+        
     }
     public deseleccionar() {
         if (this.enfocado) {
@@ -152,6 +168,8 @@ export class Defensa extends Componente implements Synchronizable {
         }
         console.log(this.vida);
     }
+
+    
     public notifyPosition(): void {
         if (this.notifyServer) {
             WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
@@ -177,6 +195,8 @@ export class Defensa extends Componente implements Synchronizable {
 
     create() {}
     preUpdate() {
+      
+
         if (CONFIG.DEMORAMOVER > 0) {
             CONFIG.DEMORAMOVER = CONFIG.DEMORAMOVER - 1;
             console.log(CONFIG.DEMORAMOVER);
@@ -289,13 +309,18 @@ export class Defensa extends Componente implements Synchronizable {
                         //this.anims.play(DISPARARANIMS)
                         if (ob.gameObject.tieneBomba) {
                         }
-                        this.bala.disparoArtilleria(
-                            this.x,
-                            this.y,
-                            ob.gameObject.x,
-                            ob.gameObject.y,
-                            ob.gameObject.rotation
-                        );
+                        if(this.vida>0)
+                        {
+                            this.bala.disparoArtilleria(
+                                this.x,
+                                this.y,
+                                ob.gameObject.x,
+                                ob.gameObject.y,
+                                ob.gameObject.rotation
+                            );
+
+                        }
+                      
                     }
                 } /*else {
                     
@@ -312,10 +337,23 @@ export class Defensa extends Componente implements Synchronizable {
                         if (ob.gameObject.tieneBomba) {
                             //LAS ESTOY MOVIENDO NO DESTRUYENDO
                             if (ob.gameObject.toqueShift) {
-                                this.x = 2000;
-                                this.y = 4000;
-                                this.setBomba(true);
-                                this.setVida(0);
+                                
+                                if(this.tipoDefensa=="ARTILLERIA")
+                                {
+                                    this.x = 2000;
+                                    this.y = 4000;
+                                    this.setBomba(true);
+                                    this.setVida(0);
+                                    
+                                }
+                                if(this.tipoDefensa=="TORRETA")
+                                {
+                                    this.setBomba(true);
+                                    this.setVida(0);
+                                    this.destruir();
+                                    this.notifyPosition();
+
+                                }
                                 //console.log(this.recibiBomba)
                             }
 

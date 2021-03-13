@@ -50,6 +50,16 @@ export class LoadScene extends Phaser.Scene {
                 //endFrame: 65
             },
         });
+        this.load.spritesheet({
+            key: "torreta",
+            url: "torreta.png",
+            frameConfig: {
+                frameWidth: 54,
+                frameHeight: 47,
+                //startFrame:10,
+                //endFrame: 65
+            },
+        });
 
         this.load.spritesheet({
             key: "avionAZUL",

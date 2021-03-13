@@ -120,12 +120,13 @@ export class Provision extends Componente implements Synchronizable {
                                 console.log("mi vida provision " + this.vida);
                                 console.log("mi estado provision " + this.getEstado());
                             }
+                            
                         }
                     }
                 }
             }
         });
-
+        
         // if (!this.vivo) {
         //     this.destruir();
         // }
@@ -139,9 +140,11 @@ export class Provision extends Componente implements Synchronizable {
     public destruir() {
         // console.log("fui destruido");
         if (this.tipoProvision == TIPO_PROVISION_EXPLOSIVOS) {
+            this.vida=0
+            this.vivo=false
             this.setTexture(this.sprite, 4);
-            //console.log("fui destruido");
-            //this.vivo = false;
+            console.log("cambie textura de explosivo");
+           
         } else {
             this.setTexture(this.sprite, 1);
         }

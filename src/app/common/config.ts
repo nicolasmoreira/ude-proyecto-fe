@@ -13,6 +13,10 @@ var CONFIG = {
     TOQUEARTILLERIA: false,
     PERMISOPARAMOVERSE: true,
     TIREBOMBA: false,
+    EXPLOTECOMBUSTIBLE:false,
+    EXPLOTEMUNICION:false,
+    EXPLOTOTORRETA:false,
+    EXPLOTOTORRETA2:false,
 };
 
 export default CONFIG;

@@ -18,7 +18,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     //public impacto: boolean;
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {
-        super(scene, x, y, CST.IMAGENES.PROYECTIL);
+        super(scene, x, y, CST.IMAGENES.BALA);
         this.idJugador = idJugador;
         this.idComponente = idComponente;
         this.scene.add.existing(this);

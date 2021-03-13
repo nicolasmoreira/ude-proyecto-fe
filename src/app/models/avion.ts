@@ -70,13 +70,22 @@ export class Avion extends Componente implements Synchronizable {
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
-        this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer);
-        this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
+        this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer).setScale(0.07);
+        if(this.idJugador==1)
+        {
+            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
+
+        }
+        else
+        {
+            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2);
+            this.setAngle(180);
+
+        }
+        
 
         //this.balas = new Balas(this.scene,idJugador,3).setDepth(10);
-        if (this.idJugador == 2) {
-            this.setAngle(180);
-        }
+      
         //this.setBodySize(100,100)
         // this.body.setOffset(115,60)
         //this.body.setCircle(50,115,60)
@@ -394,7 +403,7 @@ export class Avion extends Componente implements Synchronizable {
                                 if (this.imunidad < 0) {
                                     this.bajarVida(1);
                                     ob.gameObject.setImpacto(true);
-                                    this.imunidad = 25;
+                                    this.imunidad = 15;
                                     ob.gameObject.x = 2720;
                                     ob.gameObject.y = 1720;
                                 }
@@ -429,10 +438,14 @@ export class Avion extends Componente implements Synchronizable {
                                 this.setBarraCombustible(260);
                             }
                         } else {
+                            
                             if (this.tieneBomba) {
-                                if (ob.gameObject.recibiBomba) {
+                                if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTECOMBUSTIBLE) {
                                     this.tieneBomba = false;
+                                    CONFIG.EXPLOTECOMBUSTIBLE=true
+                                   
                                 }
+                               
                                 //ESTO HAY QUE SACARLO CUANDO SE SUELTE CON UNA TECLA
                                 //ob.gameObject.destruir();
                                 // ob.gameObject.setEstado(false);
@@ -447,9 +460,12 @@ export class Avion extends Componente implements Synchronizable {
                                 }
                             }
                         } else {
-                            if (this.tieneBomba == true) {
-                                if (ob.gameObject.recibiBomba) {
+                            
+                            if (this.tieneBomba) {
+                                if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTEMUNICION) {
                                     this.tieneBomba = false;
+                                    CONFIG.EXPLOTEMUNICION=true
+                                   
                                 } //ESTO HAY QUE SACARLO CUANDO SE SUELTE CON UNA TECLA
                                 /*
                                     console.log("tire bomba sin permiso");
@@ -460,19 +476,35 @@ export class Avion extends Componente implements Synchronizable {
                         }
                         //console.log(ob.gameObject.getEstado());
                     }
+
+                   
+                    if(ob.gameObject.tipoDefensa == "TORRETA" && this.idJugador!= ob.gameObject.idJugador)
+                    {
+                            
+                                if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTOTORRETA) {
+                                    console.log(" TE SACO LA BOMBA TORRETA"+this.idJugador);
+                                    this.tieneBomba = false;
+                                    CONFIG.EXPLOTOTORRETA=true
+                                }
+
+                            
+                            
+                       
+                    }
                 }
             });
 
             var objectos = this.scene.physics.overlapCirc(this.x, this.y, 1, true, true);
             objectos.forEach((ob) => {
                 if (ob.gameObject.idJugador != this.idJugador)
-                    if (ob.gameObject.tipoDefensa == "ARTILLERIA" || ob.gameObject.tipoDefensa == "TORRETA") {
+                    if (ob.gameObject.tipoDefensa == "ARTILLERIA"  ) {
                         console.log(ob.gameObject.recibiBomba);
                         if (ob.gameObject.recibiBomba) {
                             console.log(" TE SACO LA BOMBA");
                             this.tieneBomba = false;
                         }
                     }
+                    
             });
         } else {
             //cero de vida o cero de nafta
