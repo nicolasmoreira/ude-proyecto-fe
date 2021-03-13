@@ -65,7 +65,7 @@ export class PlayScene extends Phaser.Scene {
     
     public updatefinalizarPartida = (data): void =>{
         if (this.localPlayer.idJugador != data.idJugador){
-            this.finalizarPartida(data.idJugador);
+            this.finalizarPartida(this.localPlayer.idJugador);
         }
     };
 
@@ -75,15 +75,29 @@ export class PlayScene extends Phaser.Scene {
         });
     };
 
-    public finalizarPartida(idJugador) {
-            
+    public async finalizarPartida(idJugador) {
+        let datosPartida = await RestClient.joinPartida();
+        console.log("antes de entrar al fin scene" + idJugador);
+        console.log(datosPartida);
         
+        this.scene.start(CST.SCENES.FIN, { ...datosPartida.data.partida, idJugador: idJugador });
+        /*let CantAviones = 0;
+        this.localPlayer.aviones.forEach((av) => {
+            if (av.getVida() > 0) {
+                CantAviones ++;
+            }
+        });
+
         this.scene.start(CST.SCENES.FIN, {
             idJugador: idJugador ,
-            DepositoCombustible : this.localPlayer.depositoCombustible.getVida(),
-            DepositoExplosivos : this.localPlayer.depositoExplosivos.getVida(),
-            Torreta: this.localPlayer.torreta.getVida(),
-            color: null, desdeCrear: false });
+           // VidaDepositoCombustible : this.localPlayer.depositoCombustible.getVida(),
+           // VidaDepositoExplosivos : this.localPlayer.depositoExplosivos.getVida(),
+           // VidaTorreta: this.localPlayer.torreta.getVida(),
+           // CantAviones: CantAviones,
+            color: null,
+            desdeCrear: false });*/
+
+
     };
 
 
