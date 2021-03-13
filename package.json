@@ -4,7 +4,7 @@
   "description": "## This is a Phaser game",
   "main": "main.js",
   "scripts": {
-    "build": "webpack",
+    "build": "webpack --profile --content-base src/",
     "dev": "webpack serve --progress --profile --content-base src/ --port 8085"
   },
   "repository": {
