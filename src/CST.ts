@@ -46,6 +46,7 @@ export const CST = {
         avionROJO: "avionROJO.png",
         PRUEBAANIMACION:"prueba.png",
         gas: "gas.png",
+        ARTILLERIA:"artilleria.png"
         
         
     },

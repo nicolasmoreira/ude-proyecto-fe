@@ -112,13 +112,13 @@ export class Provision extends Componente implements Synchronizable {
                             if (ob.gameObject.toqueShift) {
                                 this.setBomba(true);
                                 this.setVida(0);
-                                console.log("tire bomba");
+                                //console.log("tire bomba");
                                 ob.gameObject.setTieneBomba(false); //esta no anda
                                 this.setVida(0);
                                 this.setEstado(false);
                                 this.destruir(); //lo pongo aca porque el notify hace un llamado circular
-                                console.log("mi vida provision " + this.vida);
-                                console.log("mi estado provision " + this.getEstado());
+                                //console.log("mi vida provision " + this.vida);
+                                //console.log("mi estado provision " + this.getEstado());
                             }
                             
                         }
@@ -143,10 +143,15 @@ export class Provision extends Componente implements Synchronizable {
             this.vida=0
             this.vivo=false
             this.setTexture(this.sprite, 4);
-            console.log("cambie textura de explosivo");
+            //console.log("cambie textura de explosivo");
+            this.spriteLateral.setVisible(false)
+            this.scene.add.sprite(this.x, 800, this.sprite,4).setScale(0.9)
+
            
         } else {
             this.setTexture(this.sprite, 1);
+            this.spriteLateral.setVisible(false)
+            this.scene.add.sprite(this.x, 800, this.sprite,1).setScale(0.9)
         }
     }
 

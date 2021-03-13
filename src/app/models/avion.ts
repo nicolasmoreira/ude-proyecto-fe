@@ -27,6 +27,7 @@ export class Avion extends Componente implements Synchronizable {
     private vivo: Boolean;
     public fotoLateral: GameObjects.Sprite;
     public toqueShift: boolean;
+    protected morir:boolean
     //public tiempoShift:number
 
     constructor(
@@ -64,6 +65,7 @@ export class Avion extends Componente implements Synchronizable {
         this.setDepth(10);
         this.vivo = true;
         this.toqueShift = false;
+        this.morir=false
         //this.tiempoShift=0;
         this.imunidad = 0;
 
@@ -89,7 +91,7 @@ export class Avion extends Componente implements Synchronizable {
         //this.setBodySize(100,100)
         // this.body.setOffset(115,60)
         //this.body.setCircle(50,115,60)
-        //this.setCollideWorldBounds(true, 1, 1); SI PONES ESTO EL AVION NO SE VA pero tampoco se va cuando se "destruye"
+        this.setCollideWorldBounds(true, 1, 1);// SI PONES ESTO EL AVION NO SE VA pero tampoco se va cuando se "destruye"
 
         //this.setImmovable(true)//esto es para que solo podamos mover nosotros el objeto//ESTO DEBERIA ANDAR Y NO ANDA
         //usar this.body para ajustar la hitbox
@@ -125,6 +127,17 @@ export class Avion extends Componente implements Synchronizable {
     public setShift(x: boolean) {
         this.toqueShift = x;
     }
+    public destruirAvion()
+    {
+       
+        console.log("fui destruido")
+        this.setTexture(this.sprite,2).setDepth(1)
+        this.fotoLateral.setVisible(false)
+        this.scene.add.sprite(this.x, 820, this.sprite,2).setScale(0.2);
+
+        
+        
+    }
 
     /*public setTiempoShift(x:null,ber)
     {
@@ -133,18 +146,25 @@ export class Avion extends Componente implements Synchronizable {
     public bajarVida(x: number) {
         this.vida = this.vida - x;
         console.log("mi vida bajo a " + this.vida);
-        if (this.vida == 0) {
+        if (this.vida ==0) {
             this.vivo = false;
-            this.visible = false;
+            //this.visible = false;
+           this.destruirAvion()
+           this.vida=this.vida-1
 
-            this.x = 2720;
-            this.y = 1720;
+            //this.x = 2720;
+            //this.y = 1720;
             //this.destroy();
         }
     }
 
     public setVida(x: number) {
         this.vida = x;
+        if(this.vida==0)
+        {
+            this.destruirAvion()
+            this.vida=this.vida-1
+        }
         /*if (this.vida == 0) {
             this.vivo = false;
             // this.x = 2720;
@@ -248,7 +268,7 @@ export class Avion extends Componente implements Synchronizable {
     preUpdate(time, delta) {
         //this.tiempoShift=this.tiempoShift-1
 
-        if (this.visible) {
+        if (this.visible &&this.vida>0) {
             this.fotoLateral.visible = true;
         } else {
             this.fotoLateral.visible = false;
@@ -418,9 +438,11 @@ export class Avion extends Componente implements Synchronizable {
                         }
                     } else {
                         if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
-                            if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                            if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida>0){
                                 console.log("chocaron");
-                                this.setVida(0); //bajarVida(5);
+                                this.setVida(0);
+                                //this.destruirAvion()
+                                 //bajarVida(5);
                                 //ob.gameObject.bajarVida(5);
                                 /*this.x = 2720;
                                     this.y = 1720;*/
@@ -482,7 +504,7 @@ export class Avion extends Componente implements Synchronizable {
                     {
                             
                                 if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTOTORRETA) {
-                                    console.log(" TE SACO LA BOMBA TORRETA"+this.idJugador);
+                                    //console.log(" TE SACO LA BOMBA TORRETA"+this.idJugador);
                                     this.tieneBomba = false;
                                     CONFIG.EXPLOTOTORRETA=true
                                 }
@@ -498,10 +520,11 @@ export class Avion extends Componente implements Synchronizable {
             objectos.forEach((ob) => {
                 if (ob.gameObject.idJugador != this.idJugador)
                     if (ob.gameObject.tipoDefensa == "ARTILLERIA"  ) {
-                        console.log(ob.gameObject.recibiBomba);
-                        if (ob.gameObject.recibiBomba) {
-                            console.log(" TE SACO LA BOMBA");
+                        //console.log(ob.gameObject.recibiBomba);
+                        if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTOARTILLERIA) {
+                           // console.log(" TE SACO LA BOMBA");
                             this.tieneBomba = false;
+                            CONFIG.EXPLOTOARTILLERIA=true
                         }
                     }
                     
@@ -512,13 +535,26 @@ export class Avion extends Componente implements Synchronizable {
             //this.destroy();
 
             this.vivo = false;
-            this.x = 2720;
-            this.y = 1720;
+            //this.x = 2720;
+           // this.y = 1720;
             this.body.stop();
+            if(!this.morir)
+            {
+                this.destruirAvion()
+                this.morir=true
+
+            }
+             //se hace infinitas veces
             this.notifyPosition();
         }
 
-        this.calcularVision();
+        if(this.vida>0)
+        {
+            this.calcularVision();
+
+
+        }
+        
     }
 
     public updateLocalPosition = (data): void => {

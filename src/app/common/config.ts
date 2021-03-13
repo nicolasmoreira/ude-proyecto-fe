@@ -17,6 +17,7 @@ var CONFIG = {
     EXPLOTEMUNICION:false,
     EXPLOTOTORRETA:false,
     EXPLOTOTORRETA2:false,
+    EXPLOTOARTILLERIA:false,
 };
 
 export default CONFIG;

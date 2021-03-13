@@ -62,6 +62,16 @@ export class LoadScene extends Phaser.Scene {
         });
 
         this.load.spritesheet({
+            key: "artilleria",
+            url: "artilleria.png",
+            frameConfig: {
+                frameWidth: 151,
+                frameHeight: 160,
+                //startFrame:10,
+                //endFrame: 65
+            },
+        });
+        this.load.spritesheet({
             key: "avionAZUL",
             url: "avionAZUL.png",
             frameConfig: {
