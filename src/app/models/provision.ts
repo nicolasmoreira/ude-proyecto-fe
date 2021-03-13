@@ -87,6 +87,10 @@ export class Provision extends Componente implements Synchronizable {
         this.vida = x;
     }
 
+    public getVida() {
+        return this.vida;
+    }
+    
     preUpdate(time, delta) {
        
 

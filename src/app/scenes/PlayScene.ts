@@ -76,7 +76,14 @@ export class PlayScene extends Phaser.Scene {
     };
 
     public finalizarPartida(idJugador) {
-        this.scene.start(CST.SCENES.FIN, {idJugador: idJugador , color: null, desdeCrear: false });
+            
+        
+        this.scene.start(CST.SCENES.FIN, {
+            idJugador: idJugador ,
+            DepositoCombustible : this.localPlayer.depositoCombustible.getVida(),
+            DepositoExplosivos : this.localPlayer.depositoExplosivos.getVida(),
+            Torreta: this.localPlayer.torreta.getVida(),
+            color: null, desdeCrear: false });
     };
 
 
