@@ -78,7 +78,7 @@ export class PlayScene extends Phaser.Scene {
         let datosPartida = await RestClient.joinPartida();
         console.log("antes de entrar al fin scene" + idJugador);
         console.log(datosPartida);
-        
+
         this.scene.start(CST.SCENES.FIN, { ...datosPartida.data.partida, idJugador: idJugador });
         /*let CantAviones = 0;
         this.localPlayer.aviones.forEach((av) => {
@@ -95,11 +95,7 @@ export class PlayScene extends Phaser.Scene {
            // CantAviones: CantAviones,
             color: null,
             desdeCrear: false });*/
-
-
-    };
-
-
+    }
 
     public updatePartidaDetenida = (data): void => {
         this.scene.pause();
@@ -139,7 +135,7 @@ export class PlayScene extends Phaser.Scene {
             });
 
         //abandonar partida
-        this. abandonarPartida = this.add
+        this.abandonarPartida = this.add
             .text(10, 90, "ABANDONAR PARTIDA", {
                 font: "16px Courier",
                 color: "#264085",
@@ -147,7 +143,7 @@ export class PlayScene extends Phaser.Scene {
                 backgroundColor: "#fff",
             })
             .setDepth(10)
-            .setVisible(false)
+            .setVisible(false);
 
         this.combustibleRestante = this.add.text(10, 640, "Combustible", { font: "20px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("white");
@@ -363,14 +359,16 @@ export class PlayScene extends Phaser.Scene {
         if (this.localPlayer.idJugador === 1) {
             this.pausar.setInteractive().setVisible(true);
             this.salvarPartida.setVisible(true);
-            this.abandonarPartida.setInteractive().setVisible(true)
-            .on("pointerup", async () => {
-                const c = confirm("¿Desea abandonar la partida?");
-                if (c) {
-                    this.finalizarPartida(this.localPlayer.idJugador);
-                    this.notifyfinalizarPartida();
-                }
-            });;
+            this.abandonarPartida
+                .setInteractive()
+                .setVisible(true)
+                .on("pointerup", async () => {
+                    const c = confirm("¿Desea abandonar la partida?");
+                    if (c) {
+                        this.finalizarPartida(this.localPlayer.idJugador);
+                        this.notifyfinalizarPartida();
+                    }
+                });
         }
     }
 
@@ -472,15 +470,9 @@ export class PlayScene extends Phaser.Scene {
         this.pausar.on("pointerup", () => {
             this.scene.pause();
             WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_DETENIDA, {});
-            const c = confirm("Partida detenida..., desea reanudarla?");
-            if (c) {
-                WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
-                this.scene.resume();
-            } else {
-                const c2 = confirm("Partida detenida..., desea reanudarla?");
-                WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
-                this.scene.resume();
-            }
+            alert("Partida detenida..., desea reanudarla?");
+            WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
+            this.scene.resume();
         });
 
         //controlo los compontentes vivios del jugador local
