@@ -17,7 +17,7 @@ export class Provision extends Componente implements Synchronizable {
     protected vivo: boolean;
     protected spriteLateral;
     protected tiempoShift: number;
-    public recibiBomba: boolean
+    public recibiBomba: boolean;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(
@@ -49,7 +49,7 @@ export class Provision extends Componente implements Synchronizable {
         this.selectable = selectable;
         this.tiempoShift = 0;
         this.visible = selectable;
-        this.recibiBomba=false
+        this.recibiBomba = false;
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         if (this.tipoProvision == "COMBUSTIBLE") {
             this.spriteLateral = this.scene.add
@@ -70,8 +70,8 @@ export class Provision extends Componente implements Synchronizable {
         // if (!this.vivo) //si no esta vivo destruye el sprite
         //     this.destruir();
     }
-    public setBomba(x:boolean){
-        this.recibiBomba=x
+    public setBomba(x: boolean) {
+        this.recibiBomba = x;
     }
     public getCantidadProvidion() {
         return this.cantProvision;
@@ -92,9 +92,6 @@ export class Provision extends Componente implements Synchronizable {
     }
     
     preUpdate(time, delta) {
-       
-
-       
         if (this.visible) {
             this.spriteLateral.setVisible(true);
         } else {
@@ -104,20 +101,17 @@ export class Provision extends Componente implements Synchronizable {
             this.destruir();
         }
         // if (this.vida > 0){
-        if (!CONFIG.PAUSADO) {
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
-            objectos.forEach((ob) => {
-                if (this.selectable) {
-                    //verificar esto
-                    if (ob.gameObject.tipoComponente == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
-                        if (ob.gameObject.tieneBomba == true) {
-                            //if(CONFIG.TOQUESHIFT)//esta no anda
-                            {
-                                if(ob.gameObject.toqueShift)
-                                {
-
+        var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
+        objectos.forEach((ob) => {
+            if (this.selectable) {
+                //verificar esto
+                if (ob.gameObject.tipoComponente == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
+                    if (ob.gameObject.tieneBomba == true) {
+                        //if(CONFIG.TOQUESHIFT)//esta no anda
+                        {
+                            if (ob.gameObject.toqueShift) {
                                 this.setBomba(true);
-                                this.setVida(0)
+                                this.setVida(0);
                                 console.log("tire bomba");
                                 ob.gameObject.setTieneBomba(false); //esta no anda
                                 this.setVida(0);
@@ -125,20 +119,18 @@ export class Provision extends Componente implements Synchronizable {
                                 this.destruir(); //lo pongo aca porque el notify hace un llamado circular
                                 console.log("mi vida provision " + this.vida);
                                 console.log("mi estado provision " + this.getEstado());
-                                }
-                                
                             }
                         }
                     }
                 }
-            });
+            }
+        });
 
-            // if (!this.vivo) {
-            //     this.destruir();
-            // }
-            this.notifyPosition(); // descomentar una vez solucionado el websocket
-            //}
-        }
+        // if (!this.vivo) {
+        //     this.destruir();
+        // }
+        this.notifyPosition(); // descomentar una vez solucionado el websocket
+        //}
     }
 
     public cambiarTextura(x: string) {
@@ -179,7 +171,7 @@ export class Provision extends Componente implements Synchronizable {
                 sprite: this.sprite,
                 sonido: this.sonido,
                 vivo: this.vivo,
-                recibiBomba:this.recibiBomba
+                recibiBomba: this.recibiBomba,
             });
         }
     }

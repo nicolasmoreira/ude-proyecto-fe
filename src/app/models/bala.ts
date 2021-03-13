@@ -88,9 +88,6 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.rango = 750;
             this.setActive(true);
             this.setVisible(true);
-            if (CONFIG.PAUSADO) {
-                this.setVisible(false);
-            }
             this.setRotation(rotation);
             var desvio = Phaser.Math.Between(-30, 30);
 

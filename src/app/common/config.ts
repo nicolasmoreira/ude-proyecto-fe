@@ -1,5 +1,4 @@
 var CONFIG = {
- 
     ANCHOPANTALLA: 768,
     LARGOPANTALLA: 1280,
     FLY_SPEED: 75,
@@ -7,13 +6,12 @@ var CONFIG = {
     avionEnfocado: -1,
     artilleriaEnfocada: -1,
     CAMBIE: false,
-    PAUSADO: false,
-    SONIDO_VOLUMEN: 0.2,    //en 0 apagamos el sonido del juego
+    SONIDO_VOLUMEN: 0.2, //en 0 apagamos el sonido del juego
     QUIEROMOVER: false,
-    DEMORAMOVER:0,
+    DEMORAMOVER: 0,
     TOQUEAVION: false,
-    TOQUEARTILLERIA:false,
-    PERMISOPARAMOVERSE:true,
+    TOQUEARTILLERIA: false,
+    PERMISOPARAMOVERSE: true,
     TIREBOMBA: false,
 };
 
