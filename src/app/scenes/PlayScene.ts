@@ -48,6 +48,8 @@ export class PlayScene extends Phaser.Scene {
         space?: Phaser.Input.Keyboard.Key;
         shift?: Phaser.Input.Keyboard.Key;
     };
+    salvarPartida: Phaser.GameObjects.Text;
+    abandonarPartida: Phaser.GameObjects.Text;
     constructor() {
         super({
             key: CST.SCENES.PLAY,
@@ -119,7 +121,7 @@ export class PlayScene extends Phaser.Scene {
     async create() {
         this.physics.world.setBoundsCollision();
 
-        this.add
+        this.salvarPartida = this.add
             .text(10, 120, "SALVAR PARTIDA", {
                 font: "16px Courier",
                 color: "#264085",
@@ -127,7 +129,7 @@ export class PlayScene extends Phaser.Scene {
                 backgroundColor: "#fff",
             })
             .setDepth(10)
-            .setVisible(true)
+            .setVisible(false)
             .setInteractive()
             .on("pointerup", async () => {
                 const c = confirm("¿Desea guardar la partida actual?");
@@ -137,7 +139,7 @@ export class PlayScene extends Phaser.Scene {
             });
 
         //abandonar partida
-        this.add
+        this. abandonarPartida = this.add
             .text(10, 90, "ABANDONAR PARTIDA", {
                 font: "16px Courier",
                 color: "#264085",
@@ -145,16 +147,7 @@ export class PlayScene extends Phaser.Scene {
                 backgroundColor: "#fff",
             })
             .setDepth(10)
-            .setVisible(true)
-            .setInteractive()
-            .on("pointerup", async () => {
-                const c = confirm("¿Desea abandonar la partida?");
-                if (c) {
-                    this.finalizarPartida(this.localPlayer.idJugador);
-                    this.notifyfinalizarPartida();
-                }
-            });
-        //this.cono=this.add.sprite(400,400,CST.IMAGENES.CONO).setDepth(10).setScale(0.4)
+            .setVisible(false)
 
         this.combustibleRestante = this.add.text(10, 640, "Combustible", { font: "20px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("white");
@@ -369,6 +362,15 @@ export class PlayScene extends Phaser.Scene {
 
         if (this.localPlayer.idJugador === 1) {
             this.pausar.setInteractive().setVisible(true);
+            this.salvarPartida.setVisible(true);
+            this.abandonarPartida.setInteractive().setVisible(true)
+            .on("pointerup", async () => {
+                const c = confirm("¿Desea abandonar la partida?");
+                if (c) {
+                    this.finalizarPartida(this.localPlayer.idJugador);
+                    this.notifyfinalizarPartida();
+                }
+            });;
         }
     }
 
