@@ -1,5 +1,4 @@
 import { Componente } from "./componente";
-import { Proyectil } from "./proyectil";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
 import { Bala } from "./bala";
@@ -16,7 +15,6 @@ export class Defensa extends Componente implements Synchronizable {
     public tipoDefensa: string;
     protected rangoDisparo: number;
     protected demoraDesplazamiento: number;
-    protected municion: Proyectil;
     protected spriteLateral: string;
     protected idJugador: integer;
     protected bala: Bala;
@@ -42,7 +40,6 @@ export class Defensa extends Componente implements Synchronizable {
         tipoDefensa: string,
         rangoDisparo: number,
         demoraDesplazamiento: number,
-        municion: Proyectil,
         spriteLateral: string,
         idJugador: integer,
         notifyServer: boolean,
@@ -52,7 +49,6 @@ export class Defensa extends Componente implements Synchronizable {
         this.tipoDefensa = tipoDefensa;
         this.rangoDisparo = rangoDisparo;
         this.demoraDesplazamiento = demoraDesplazamiento;
-        this.municion = municion;
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
         this.morir = false;
@@ -203,7 +199,6 @@ export class Defensa extends Componente implements Synchronizable {
                 tipoDefensa: this.tipoDefensa,
                 rangoDisparo: this.rangoDisparo,
                 demoraDesplazamiento: this.demoraDesplazamiento,
-                municion: this.municion,
                 spriteLateral: "ASDADASDAD",
                 vivo: this.vivo,
                 recibiBomba: this.recibiBomba,
