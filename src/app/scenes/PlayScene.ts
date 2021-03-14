@@ -171,7 +171,7 @@ export class PlayScene extends Phaser.Scene {
                 }
             });
 
-            //Depositos de combustible
+            //Depositos de combustible 
             let infoDepositoCombustible = {
                 ...j.depositoCombustible,
                 idJugador: j.idJugador,

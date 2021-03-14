@@ -39,7 +39,7 @@ export class MenuScene extends Phaser.Scene {
             .setVisible(false)
             .on("pointerup", () => {
                 clearInterval(this.intervalPlayId);
-                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_ROJO, desdeCrear: true });
+                this.scene.start(CST.SCENES.LobbyScene, { idJugador: 1, color: COLOR_AZUL, desdeCrear: true });
                 this.sound.stopAll();
             });
 

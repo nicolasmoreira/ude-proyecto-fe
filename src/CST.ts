@@ -36,6 +36,7 @@ export const CST = {
         GANAPL2: "ganaPlayer2.png",
         PIERDEPL1: "pierdePlayer1.png",
         PIERDEPL2: "pierdePlayer2.png",
+        JUGAROTRAVEZ: "jugarOtraPartida.png",
     },
 
     AUDIO: {
