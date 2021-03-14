@@ -50,7 +50,7 @@ export class FinScene extends Phaser.Scene {
         this.add.image(this.game.renderer.width / 2, 150, CST.IMAGENES.TITULO).setScale(1.2);
 
         this.playAgain = this.add
-            .image(150, 10, CST.IMAGENES.JUGAROTRAVEZ).setScale(0.4).setDepth(1)
+            .image(165, 10, CST.IMAGENES.JUGAROTRAVEZ).setScale(0.4).setDepth(1)
             .setVisible(true).setInteractive()
         this.input.on("gameobjectdown", async () => {
             try {
@@ -122,10 +122,10 @@ export class FinScene extends Phaser.Scene {
      //   }
 
         //PLAYER 1
-        this.textoCombustiblePlayer1 = this.add.text(450, 500, "Vida depósito combustible: "+ this.vidaDepositoCombustiblePlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
-        this.textoExplosivosPlayer1 = this.add.text(450, 520, "Vida depósito explosivos: "+ this.vidaDepositoExplosivosPlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
-        this.textoTorretaPlayer1 = this.add.text(450, 540, "Vida torreta: "+ this.vidaTorretaPlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
-        this.textocantAvionesPlayer1 = this.add.text(450, 560, "Cantidad de aviones vivos: "+ this.cantAvionesPlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textoCombustiblePlayer1 = this.add.text(350, 500, "Vida depósito combustible: "+ this.vidaDepositoCombustiblePlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textoExplosivosPlayer1 = this.add.text(350, 520, "Vida depósito explosivos: "+ this.vidaDepositoExplosivosPlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textoTorretaPlayer1 = this.add.text(350, 540, "Vida torreta: "+ this.vidaTorretaPlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textocantAvionesPlayer1 = this.add.text(350, 560, "Cantidad de aviones vivos: "+ this.cantAvionesPlayer1, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
         console.log("vidaDepositoCombustiblePlayer1: " + this.vidaDepositoCombustiblePlayer1);
         console.log("vidaDepositoCombustiblePlayer1: " + this.vidaDepositoCombustiblePlayer1);
         console.log("vidaDepositoExplosivosPlayer1: " + this.vidaDepositoExplosivosPlayer1);
@@ -133,10 +133,10 @@ export class FinScene extends Phaser.Scene {
         console.log("cantAvionesPlayer1: " + this.cantAvionesPlayer1);
 
         //PLAYER 2
-        this.textoCombustiblePlayer2 = this.add.text(855, 500, "Vida depósito combustible: "+ this.vidaDepositoCombustiblePlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
-        this.textoExplosivosPlayer2 = this.add.text(855, 520, "Vida depósito explosivos: "+ this.vidaDepositoExplosivosPlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
-        this.textoTorretaPlayer2 = this.add.text(855, 540, "Vida torreta: "+ this.vidaTorretaPlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
-        this.textocantAvionesPlayer2 = this.add.text(855, 560, "Cantidad de aviones vivos: "+ this.cantAvionesPlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textoCombustiblePlayer2 = this.add.text(755, 500, "Vida depósito combustible: "+ this.vidaDepositoCombustiblePlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textoExplosivosPlayer2 = this.add.text(755, 520, "Vida depósito explosivos: "+ this.vidaDepositoExplosivosPlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textoTorretaPlayer2 = this.add.text(755, 540, "Vida torreta: "+ this.vidaTorretaPlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
+        this.textocantAvionesPlayer2 = this.add.text(755, 560, "Cantidad de aviones vivos: "+ this.cantAvionesPlayer2, { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(true).setBackgroundColor("white");
         console.log("vidaDepositoCombustiblePlayer2: " + this.vidaDepositoCombustiblePlayer2);
         console.log("vidaDepositoExplosivosPlayer2: " + this.vidaDepositoExplosivosPlayer2);
         console.log("vidaTorretaPlayer2: " + this.vidaTorretaPlayer2);
