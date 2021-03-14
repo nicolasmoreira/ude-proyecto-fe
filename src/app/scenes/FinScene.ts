@@ -1,10 +1,6 @@
 import { CST } from "../../CST";
-import { GAME_EVENTS } from "../common/events";
 import * as WebSocketClient from "../services/web-socket-client";
 import * as RestClient from "../services/rest-client";
-import { Provision } from "../models/provision";
-import { Avion } from "../models/avion";
-import { Defensa } from "../models/defensa";
 
 export class FinScene extends Phaser.Scene {
     protected idJugador: number;
