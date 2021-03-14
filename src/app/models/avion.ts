@@ -29,6 +29,7 @@ export class Avion extends Componente implements Synchronizable {
     public toqueShift: boolean;
     protected morir: boolean;
     protected bomba;
+    public memiran
     //public tiempoShift:number
 
     constructor(
@@ -65,6 +66,7 @@ export class Avion extends Componente implements Synchronizable {
         this.setData("speed", 200);
         this.setDepth(10);
         this.vivo = true;
+        this.memiran=false
         this.toqueShift = false;
         this.morir = false;
         //this.tiempoShift=0;
@@ -280,6 +282,7 @@ export class Avion extends Componente implements Synchronizable {
 */
 
     preUpdate(time, delta) {
+        this.memiran=false
         //this.tiempoShift=this.tiempoShift-1
         if(!this.semueve)
         {this.setDepth(1)
@@ -623,9 +626,9 @@ export class Avion extends Componente implements Synchronizable {
     }
 
     public calcularVision(): void {
-        let todos = this.scene.physics.overlapCirc(this.x, this.y, CONFIG.LARGOPANTALLA / 2, true, true);
+        let todos = this.scene.physics.overlapRect(0,0,1280,851,true,true)
         let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 200, true, true);
-
+/*
         todos.forEach((ob) => {
             if (
                 "visible" in ob.gameObject &&
@@ -637,7 +640,7 @@ export class Avion extends Componente implements Synchronizable {
                 ob.gameObject.setVisible(false);
             }
         });
-
+*/
         cercanos.forEach((obc) => {
             if (
                 "visible" in obc.gameObject &&
@@ -647,6 +650,7 @@ export class Avion extends Componente implements Synchronizable {
                 this.idJugador !== obc.gameObject.idJugador
             ) {
                 obc.gameObject.setVisible(true);
+                obc.gameObject.memiran=true
             }
         });
     }

@@ -332,8 +332,11 @@ export class PlayScene extends Phaser.Scene {
                 });
         }
     }
+ 
+    
 
     update(time: number, delta: number) {
+       
         this.delayLateral = this.delayLateral - 1;
         //delta 16.666 a 60fps
         var seleccionadoAvion = CONFIG.avionEnfocado;
@@ -459,4 +462,6 @@ export class PlayScene extends Phaser.Scene {
         }
         return perdio;
     }
+
+    
 }

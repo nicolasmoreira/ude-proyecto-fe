@@ -25,6 +25,7 @@ export class Defensa extends Componente implements Synchronizable {
     public fotoLateral: GameObjects.Sprite;
     public recibiBomba: boolean;
     public morir: boolean;
+    public memiran
 
     constructor(
         scene: Phaser.Scene,
@@ -52,6 +53,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
         this.morir = false;
+        this.memiran=false
         // this.frame=frame
         this.notifyServer = notifyServer;
         this.recibiBomba = false;
@@ -215,8 +217,12 @@ export class Defensa extends Componente implements Synchronizable {
         }
     }
 
+   
+
     create() {}
     preUpdate() {
+        this.memiran=false
+        this.calcularNOVision()
         if (this.vida > 0) {
             if (CONFIG.DEMORAMOVER > -2) {
                 CONFIG.DEMORAMOVER = CONFIG.DEMORAMOVER - 1;
@@ -426,7 +432,7 @@ export class Defensa extends Componente implements Synchronizable {
 
     public calcularVision(): void {
         let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, true);
-
+       
         cercanos.forEach((obc) => {
             if (
                 "visible" in obc.gameObject &&
@@ -438,5 +444,28 @@ export class Defensa extends Componente implements Synchronizable {
                 obc.gameObject.setVisible(true);
             }
         });
+
+       
     }
+    public calcularNOVision(): void {
+        let todos = this.scene.physics.overlapRect(0,0,1280,851,true,true)
+        if(this.tipoDefensa=="TORRETA")
+        {
+            todos.forEach((ob) => {
+                if (
+                    "visible" in ob.gameObject &&
+                    "selectable" in ob.gameObject &&
+                    "idJugador" in ob.gameObject &&
+                    ob.gameObject.selectable === false &&
+                    this.idJugador !== ob.gameObject.idJugador
+                    && ob.gameObject.memiran==false
+                ) {
+                    ob.gameObject.setVisible(false);
+                }
+            });
+   
+        
+        }
+    }
+
 }

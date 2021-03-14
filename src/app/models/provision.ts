@@ -18,6 +18,7 @@ export class Provision extends Componente implements Synchronizable {
     protected spriteLateral;
     protected tiempoShift: number;
     public recibiBomba: boolean;
+    public memiran
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(
@@ -47,6 +48,7 @@ export class Provision extends Componente implements Synchronizable {
         this.scene.physics.world.enableBody(this, 0);
         this.notifyServer = notifyServer;
         this.selectable = selectable;
+        this.memiran=false
         this.tiempoShift = 0;
         this.visible = selectable;
         this.recibiBomba = false;
@@ -92,6 +94,7 @@ export class Provision extends Componente implements Synchronizable {
     }
 
     preUpdate(time, delta) {
+        this.memiran=false
         if (this.visible) {
             this.spriteLateral.setVisible(true);
         } else {
