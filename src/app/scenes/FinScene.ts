@@ -45,6 +45,7 @@ export class FinScene extends Phaser.Scene {
             try {
                 await RestClient.finalizarPartida();
             } finally {
+                WebSocketClient.disconnectWs();
                 this.scene.start(CST.SCENES.MENU);
             }
         });
