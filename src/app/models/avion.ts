@@ -29,7 +29,8 @@ export class Avion extends Componente implements Synchronizable {
     public toqueShift: boolean;
     protected morir: boolean;
     protected bomba: GameObjects.Sprite;
-    public memiran: boolean
+    public memiran: boolean;
+    public meChocaste:boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -69,6 +70,7 @@ export class Avion extends Componente implements Synchronizable {
         this.toqueShift = false;
         this.morir = false;
         this.imunidad = 0;
+        this.meChocaste=false
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
@@ -213,6 +215,10 @@ export class Avion extends Componente implements Synchronizable {
     }
     
     preUpdate(time, delta) {
+        if(this.meChocaste)
+        {
+            this.setVida(0)
+        }
         this.memiran=false
         if(!this.semueve)
         {   
@@ -347,12 +353,13 @@ export class Avion extends Componente implements Synchronizable {
                 }
             }
             this.notifyPosition();
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 25, true, false);//lo cambie de 15
+            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 5, true, false);//lo cambie de 15
             objectos.forEach((ob) => {
                 if (this.selectable) {
                     if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                         if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida > 0) {
                             console.log("chocaron");
+                            ob.gameObject.meChocaste=true
                             if(this.semueve && ob.gameObject.semueve)
                             {
                                 this.setVida(0);
