@@ -154,6 +154,15 @@ export class Defensa extends Componente implements Synchronizable {
             this.scene.add.sprite(this.x, 800, this.sprite, 8).setScale(0.2);
         }
     }
+    public destruirSprite() {
+        if (this.tipoDefensa == TIPO_DEFENSA_TORRETA) {
+            this.setTexture(this.sprite, 0);
+           // console.log("cambie textura de torreta");
+        } else {
+            this.setTexture(this.sprite, 8);
+           // console.log("cambie textura de artilleria");
+        }
+    }
     public deseleccionar() {
         if (this.enfocado) {
             this.enfocado = false;
@@ -219,6 +228,9 @@ export class Defensa extends Componente implements Synchronizable {
             } else {
                 this.fotoLateral.setVisible(false);
             }
+
+            if (!this.vivo)
+                this.destruirSprite();
 
             /*
         this.on("pointerdown", function seleccionar() {
