@@ -298,7 +298,7 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.notifyServer,
                 infoTorreta.selectable
             );
-            torreta.setScale(1).setCircle(25,1,1);
+            torreta.setScale(1).setCircle(25, 1, 1);
             this.localPlayer.torreta = torreta;
 
             //Artillerias
@@ -374,7 +374,7 @@ export class PlayScene extends Phaser.Scene {
             this.camara.centerOn(this.avionActual.x, this.avionActual.y);
             if (this.avionActual.getVida() == 0) {
                 //this.camara.setVisible(false);
-                this.camara.centerOn(20,20)
+                this.camara.centerOn(20, 20);
             } else {
                 this.camara.setVisible(true);
             }

@@ -27,13 +27,13 @@ export const CST = {
         TORRETA: "torreta.png",
         CONO: "cono.png",
         PROYECTIL: "proyectil.png",
-        BALA:"bala.png",
+        BALA: "bala.png",
         FONDOLATERAL: "fondolateral.png",
         AVIONLATERAL: "avionlateral.png",
         AVIONLATERAL2: "avionlateral2.png",
         TABLERO: "papiro.png",
-        torretaRota:"torretaRota.png",
-        torreta:"torreta.png",
+        torretaRota: "torretaRota.png",
+        torreta: "torreta.png",
     },
 
     AUDIO: {
@@ -46,8 +46,6 @@ export const CST = {
         avionROJO: "avionROJO.png",
         PRUEBAANIMACION: "prueba.png",
         gas: "gas.png",
-        ARTILLERIA:"artilleria.png"
-        
-        
+        ARTILLERIA: "artilleria.png",
     },
 };

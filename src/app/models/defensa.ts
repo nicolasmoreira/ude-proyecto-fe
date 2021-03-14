@@ -26,7 +26,7 @@ export class Defensa extends Componente implements Synchronizable {
     protected enfocado: boolean;
     public fotoLateral: GameObjects.Sprite;
     public recibiBomba: boolean;
-    public morir :boolean;
+    public morir: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -48,15 +48,15 @@ export class Defensa extends Componente implements Synchronizable {
         notifyServer: boolean,
         selectable: boolean
     ) {
-        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido,frame);
+        super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.tipoDefensa = tipoDefensa;
         this.rangoDisparo = rangoDisparo;
         this.demoraDesplazamiento = demoraDesplazamiento;
         this.municion = municion;
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
-        this.morir=false;
-       // this.frame=frame
+        this.morir = false;
+        // this.frame=frame
         this.notifyServer = notifyServer;
         this.recibiBomba = false;
         //this.fotoLateral=this.scene.add.sprite(this.x, 800, CST.IMAGENES.ARTILLERIA).setDepth(10).setScale(0.2).setFlipX(true).setVisible(false);
@@ -71,7 +71,7 @@ export class Defensa extends Componente implements Synchronizable {
                     .setFlipX(true);
             } else {
                 this.fotoLateral = this.scene.add
-                    .sprite(this.x, 800, "torreta",4)
+                    .sprite(this.x, 800, "torreta", 4)
                     .setDepth(10)
                     .setFlipX(true)
                     .setScale(0.5);
@@ -79,13 +79,9 @@ export class Defensa extends Componente implements Synchronizable {
         }
         if (this.idJugador == 2) {
             if (this.tipoDefensa == TIPO_DEFENSA_ARTILLERIA) {
-                this.fotoLateral = this.scene.add
-                    .sprite(this.x, 800, "artilleria")
-                    .setDepth(10)
-                    .setScale(0.2);
+                this.fotoLateral = this.scene.add.sprite(this.x, 800, "artilleria").setDepth(10).setScale(0.2);
             } else {
-                
-                this.fotoLateral = this.scene.add.sprite(this.x, 800,"torreta",4).setDepth(10).setScale(0.5);
+                this.fotoLateral = this.scene.add.sprite(this.x, 800, "torreta", 4).setDepth(10).setScale(0.5);
             }
         }
 
@@ -93,14 +89,21 @@ export class Defensa extends Componente implements Synchronizable {
         this.setInteractive();
         this.enfocado = false;
         //this.visible = false;
-        this.setCircle(70, 20,20);
+        this.setCircle(70, 20, 20);
         this.vida = vida; //5;
         this.vivo = this.vida > 0; //true;
         if (this.idJugador == 1) {
             this.flipX = true;
         }
         this.selectable = selectable;
-        this.bala = new Bala(this.scene, 2280, 1720, this.idComponente + 100, this.idJugador, this.notifyServer).setScale(0.15);
+        this.bala = new Bala(
+            this.scene,
+            2280,
+            1720,
+            this.idComponente + 100,
+            this.idJugador,
+            this.notifyServer
+        ).setScale(0.15);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
         //console.log("el sprite de la defensa " + this.sprite);
         this.visible = selectable;
@@ -111,10 +114,10 @@ export class Defensa extends Componente implements Synchronizable {
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setRotation(data.rotacion);
-            this.setVida(this.vida)
+            this.setVida(this.vida);
             this.setEstado(data.vivo);
             this.setBomba(data.recibiBomba);
-            
+
             //this.setVida(data.vida);
         }
     };
@@ -134,29 +137,22 @@ export class Defensa extends Componente implements Synchronizable {
     public setEnfocado(x: boolean) {
         this.enfocado = x;
     }
-    public destruir()
-    {
-        if(this.tipoDefensa==TIPO_DEFENSA_TORRETA)
-        {
-            this.vida=0
-            this.vivo=false
-            this.setTexture(this.sprite,0)
+    public destruir() {
+        if (this.tipoDefensa == TIPO_DEFENSA_TORRETA) {
+            this.vida = 0;
+            this.vivo = false;
+            this.setTexture(this.sprite, 0);
             //console.log("cambie textura de torreta");
-            this.fotoLateral.setVisible(false)
-            this.scene.add.sprite(this.x, 800, this.sprite,0).setScale(0.3);
-
-        }
-        else
-        {
-            this.vida=0
-            this.vivo=false
-            this.setTexture(this.sprite,8)
+            this.fotoLateral.setVisible(false);
+            this.scene.add.sprite(this.x, 800, this.sprite, 0).setScale(0.3);
+        } else {
+            this.vida = 0;
+            this.vivo = false;
+            this.setTexture(this.sprite, 8);
             //console.log("cambie textura de artilleria");
-            this.fotoLateral.setVisible(false)
-            this.scene.add.sprite(this.x, 800, this.sprite,8).setScale(0.2);
-
+            this.fotoLateral.setVisible(false);
+            this.scene.add.sprite(this.x, 800, this.sprite, 8).setScale(0.2);
         }
-        
     }
     public deseleccionar() {
         if (this.enfocado) {
@@ -175,15 +171,14 @@ export class Defensa extends Componente implements Synchronizable {
         this.vida = this.vida - 1;
         if (this.vida == 0) {
             this.vivo = false;
-           // this.x = 2720;
-           // this.y = 1720;
+            // this.x = 2720;
+            // this.y = 1720;
             //this.destroy();
             this.setActive(false);
         }
         console.log(this.vida);
     }
 
-    
     public notifyPosition(): void {
         if (this.notifyServer) {
             WebSocketClient.notifyServer(GAME_EVENTS.MOVIMIENTO_TORRETA, {
@@ -209,28 +204,23 @@ export class Defensa extends Componente implements Synchronizable {
 
     create() {}
     preUpdate() {
-        if(this.vida>0)
-        {
-
-      
-      
-
-        if (CONFIG.DEMORAMOVER > 0) {
-            CONFIG.DEMORAMOVER = CONFIG.DEMORAMOVER - 1;
-            //console.log(CONFIG.DEMORAMOVER);
-        } else {
-            if (this.selectable) {
-                this.setVisible(true);
+        if (this.vida > 0) {
+            if (CONFIG.DEMORAMOVER > 0) {
+                CONFIG.DEMORAMOVER = CONFIG.DEMORAMOVER - 1;
+                //console.log(CONFIG.DEMORAMOVER);
+            } else {
+                if (this.selectable) {
+                    this.setVisible(true);
+                }
             }
-        }
 
-        if (this.visible) {
-            this.fotoLateral.setVisible(true);
-        } else {
-            this.fotoLateral.setVisible(false);
-        }
+            if (this.visible) {
+                this.fotoLateral.setVisible(true);
+            } else {
+                this.fotoLateral.setVisible(false);
+            }
 
-        /*
+            /*
         this.on("pointerdown", function seleccionar() {
             if (this.selectable) {
                 CONFIG.artilleriaEnfocada = this.idComponente;
@@ -238,158 +228,149 @@ export class Defensa extends Componente implements Synchronizable {
             }
         });*/
 
-        this.on("pointerdown", function seleccionar() {
-            if (this.selectable || !this.enfocado) {
-                CONFIG.PERMISOPARAMOVERSE = true;
-                CONFIG.artilleriaEnfocada = this.idComponente;
-                CONFIG.QUIEROMOVER = false;
-                CONFIG.TOQUEAVION = false;
-                CONFIG.TOQUEARTILLERIA = true;
-                // this.enfocado=true
-                // console.log("me seleccionarion" + this.idComponente);
-            } else {
-                //CONFIG.QUIEROMOVER=true
-            }
-        });
-        if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
-            // console.log(CONFIG.artilleriaEnfocada)
-            // console.log("----------------")
-            // console.log(this.idComponente)
-            this.scene.input.on(
-                "pointerdown",
-                function (pointer) {
-                    var target = new Phaser.Math.Vector2();
-                    target.x = pointer.x;
-                    target.y = pointer.y;
-                    // CONFIG.QUIEROMOVER=true
-                    //console.log(target);
-                    if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
-                        CONFIG.QUIEROMOVER = true;
-                    }
-                    if (this.enfocado && CONFIG.QUIEROMOVER && !CONFIG.TOQUEAVION) {
-                        {
-                            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 185, true, false);
-                            objectos.forEach((ob) => {
-                                if (
-                                    ob.gameObject.name == TIPO_AVION &&
-                                    this.selectable &&
-                                    ob.gameObject.idJugador != this.idJugador&&
-                                    ob.gameObject.vida>0
-                                ) {
-                                    CONFIG.PERMISOPARAMOVERSE = false;
-                                }
-                            });
+            this.on("pointerdown", function seleccionar() {
+                if (this.selectable || !this.enfocado) {
+                    CONFIG.PERMISOPARAMOVERSE = true;
+                    CONFIG.artilleriaEnfocada = this.idComponente;
+                    CONFIG.QUIEROMOVER = false;
+                    CONFIG.TOQUEAVION = false;
+                    CONFIG.TOQUEARTILLERIA = true;
+                    // this.enfocado=true
+                    // console.log("me seleccionarion" + this.idComponente);
+                } else {
+                    //CONFIG.QUIEROMOVER=true
+                }
+            });
+            if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
+                // console.log(CONFIG.artilleriaEnfocada)
+                // console.log("----------------")
+                // console.log(this.idComponente)
+                this.scene.input.on(
+                    "pointerdown",
+                    function (pointer) {
+                        var target = new Phaser.Math.Vector2();
+                        target.x = pointer.x;
+                        target.y = pointer.y;
+                        // CONFIG.QUIEROMOVER=true
+                        //console.log(target);
+                        if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
+                            CONFIG.QUIEROMOVER = true;
                         }
-                        if (CONFIG.PERMISOPARAMOVERSE) {
-                            if (this.idJugador == 1) {
-                                if (target.x < 640) {
-                                    // this.x=3000
-                                    // this.y=3000
-                                    CONFIG.DEMORAMOVER = 1600;
-                                    // CONFIG.ALGUIENSEMUEVE=true
-                                    this.setVisible(false);
-                                    this.body.reset(target.x, target.y);
-                                }
-                            } else {
-                                if (target.x > 640 && !CONFIG.TOQUEAVION) {
-                                    // this.x=3000
-                                    // this.y=3000
-                                    CONFIG.DEMORAMOVER = 1600;
-                                    this.setVisible(false);
-                                    this.body.reset(target.x, target.y);
+                        if (this.enfocado && CONFIG.QUIEROMOVER && !CONFIG.TOQUEAVION) {
+                            {
+                                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 185, true, false);
+                                objectos.forEach((ob) => {
+                                    if (
+                                        ob.gameObject.name == TIPO_AVION &&
+                                        this.selectable &&
+                                        ob.gameObject.idJugador != this.idJugador &&
+                                        ob.gameObject.vida > 0
+                                    ) {
+                                        CONFIG.PERMISOPARAMOVERSE = false;
+                                    }
+                                });
+                            }
+                            if (CONFIG.PERMISOPARAMOVERSE) {
+                                if (this.idJugador == 1) {
+                                    if (target.x < 640) {
+                                        // this.x=3000
+                                        // this.y=3000
+                                        CONFIG.DEMORAMOVER = 1600;
+                                        // CONFIG.ALGUIENSEMUEVE=true
+                                        this.setVisible(false);
+                                        this.body.reset(target.x, target.y);
+                                    }
+                                } else {
+                                    if (target.x > 640 && !CONFIG.TOQUEAVION) {
+                                        // this.x=3000
+                                        // this.y=3000
+                                        CONFIG.DEMORAMOVER = 1600;
+                                        this.setVisible(false);
+                                        this.body.reset(target.x, target.y);
+                                    }
                                 }
                             }
+
+                            //CONFIG.QUIEROMOVER=false
                         }
 
-                        //CONFIG.QUIEROMOVER=false
-                    }
-
-                    // Move at 200 px/s:
-                    // this.scene.physics.moveTo(this, target.x,target.y,200)
-                    /*if(this.x == target.x && this.y == target.y)
+                        // Move at 200 px/s:
+                        // this.scene.physics.moveTo(this, target.x,target.y,200)
+                        /*if(this.x == target.x && this.y == target.y)
                     {
                         this.velocity=0
                     }*/
-                    //this.scene.physics.moveToObject(this, target, 200);
-                    //console.log("me movieorn a " + target);
-                },
-                this
-            );
-        }
-        /* if (this.vivo == false) {
+                        //this.scene.physics.moveToObject(this, target, 200);
+                        //console.log("me movieorn a " + target);
+                    },
+                    this
+                );
+            }
+            /* if (this.vivo == false) {
             this.destruir();
         }*/
-        if (this.vivo && this.visible) {
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
-            objectos.forEach((ob) => {
-                if (ob.gameObject.name == TIPO_AVION && this.selectable) {
-                    this.visible = true;
-                    if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
-                        //this.anims.play(DISPARARANIMS)
-                        if (ob.gameObject.vida>0) {
-                        
-                        if(this.vida>0)
-                        {
-                            this.bala.disparoArtilleria(
-                                this.x,
-                                this.y,
-                                ob.gameObject.x,
-                                ob.gameObject.y,
-                                ob.gameObject.rotation
-                            );
-
+            if (this.vivo && this.visible) {
+                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, false);
+                objectos.forEach((ob) => {
+                    if (ob.gameObject.name == TIPO_AVION && this.selectable) {
+                        this.visible = true;
+                        if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
+                            //this.anims.play(DISPARARANIMS)
+                            if (ob.gameObject.vida > 0) {
+                                if (this.vida > 0) {
+                                    this.bala.disparoArtilleria(
+                                        this.x,
+                                        this.y,
+                                        ob.gameObject.x,
+                                        ob.gameObject.y,
+                                        ob.gameObject.rotation
+                                    );
+                                }
+                            }
                         }
-                    }
-                      
-                    }
-                } /*else {
+                    } /*else {
                     
                     if (!this.selectable) {
                         this.visible = false;
                     }
                 }*/
-            });
+                });
 
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
-            objectos.forEach((ob) => {
-                if (ob.gameObject.name == TIPO_AVION && this.selectable) {
-                    if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
-                        if (ob.gameObject.tieneBomba) {
-                            //LAS ESTOY MOVIENDO NO DESTRUYENDO
-                            if (ob.gameObject.toqueShift) {
-                                
-                                if(this.tipoDefensa=="ARTILLERIA")
-                                {
-                                    //this.x = 2000;
-                                    //this.y = 4000;
-                                    //this.destruir();
-                                    this.setBomba(true);
-                                    this.setVida(0);
-                                    this.setEstado(false);
-                                    
+                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
+                objectos.forEach((ob) => {
+                    if (ob.gameObject.name == TIPO_AVION && this.selectable) {
+                        if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
+                            if (ob.gameObject.tieneBomba) {
+                                //LAS ESTOY MOVIENDO NO DESTRUYENDO
+                                if (ob.gameObject.toqueShift) {
+                                    if (this.tipoDefensa == "ARTILLERIA") {
+                                        //this.x = 2000;
+                                        //this.y = 4000;
+                                        //this.destruir();
+                                        this.setBomba(true);
+                                        this.setVida(0);
+                                        this.setEstado(false);
+                                    }
+                                    if (this.tipoDefensa == "TORRETA") {
+                                        this.setEstado(false);
+                                        this.setBomba(true);
+                                        this.setVida(0);
+                                        //this.destruir();
+                                        this.notifyPosition();
+                                    }
+                                    //console.log(this.recibiBomba)
                                 }
-                                if(this.tipoDefensa=="TORRETA")
-                                {
-                                    this.setEstado(false);
-                                    this.setBomba(true);
-                                    this.setVida(0);
-                                    //this.destruir();
-                                    this.notifyPosition();
 
-                                }
-                                //console.log(this.recibiBomba)
+                                //CONFIG.TIREBOMBA=true
+                                //console.log(CONFIG.TIREBOMBA)
+                                //ob.gameObject.setTieneBomba(false);
                             }
-
-                            //CONFIG.TIREBOMBA=true
-                            //console.log(CONFIG.TIREBOMBA)
-                            //ob.gameObject.setTieneBomba(false);
                         }
                     }
-                }
-                //ob.gameObject.tieneBomba=false
-            });
+                    //ob.gameObject.tieneBomba=false
+                });
 
-            /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
+                /*var objectos = this.scene.physics.overlapCirc(this.x, this.y, 20, true, false);
                 objectos.forEach((ob) => {
                     /*
                 if (ob.gameObject.name == TIPO_BALA) {
@@ -404,23 +385,17 @@ export class Defensa extends Componente implements Synchronizable {
                     }
                 }
                 });*/
-        }
+            }
 
-        if(!this.morir)
-        {
-            this.calcularVision();
-
-        }
-       
-        }
-        else
-        {
+            if (!this.morir) {
+                this.calcularVision();
+            }
+        } else {
             this.setVida(0);
-            if(!this.morir)
-            this.destruir();
-            this.morir=false
+            if (!this.morir) this.destruir();
+            this.morir = false;
         }
-        
+
         this.notifyPosition();
     }
 

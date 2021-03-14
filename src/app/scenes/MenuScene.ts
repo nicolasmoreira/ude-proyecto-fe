@@ -18,11 +18,12 @@ export class MenuScene extends Phaser.Scene {
 
     async create() {
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
-        this.add.image(this.game.renderer.width / 2, 150,CST.IMAGENES.TITULO).setScale(1.2)
-        this.add.image(this.game.renderer.width / 2, 330,CST.IMAGENES.INICIAR).setScale(0.9)
+        this.add.image(this.game.renderer.width / 2, 150, CST.IMAGENES.TITULO).setScale(1.2);
+        this.add.image(this.game.renderer.width / 2, 330, CST.IMAGENES.INICIAR).setScale(0.9);
 
         this.playButtonRojo = this.add
-            .image(450, 450,CST.IMAGENES.BANDOROJO).setScale(0.9)
+            .image(450, 450, CST.IMAGENES.BANDOROJO)
+            .setScale(0.9)
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -32,7 +33,8 @@ export class MenuScene extends Phaser.Scene {
             });
 
         this.playButtonAzul = this.add
-            .image(855, 450,CST.IMAGENES.BANDOAZUL).setScale(0.9)
+            .image(855, 450, CST.IMAGENES.BANDOAZUL)
+            .setScale(0.9)
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -42,7 +44,8 @@ export class MenuScene extends Phaser.Scene {
             });
 
         this.joinButton = this.add
-            .image(this.game.renderer.width / 2, 450,CST.IMAGENES.UNIRSE).setScale(0.9)
+            .image(this.game.renderer.width / 2, 450, CST.IMAGENES.UNIRSE)
+            .setScale(0.9)
             .setDepth(1)
             .setVisible(false)
             .on("pointerup", () => {
@@ -71,10 +74,7 @@ export class MenuScene extends Phaser.Scene {
             let partidas = await RestClient.listadoPartidas();
             if (partidas.data.partidas) {
                 this.partidasGuardadas.push(
-                    this.add
-                        .image(300, 765,CST.IMAGENES.CARGARPARTIDA).setScale(0.9)
-                        .setDepth(1)
-                        .setVisible(true)
+                    this.add.image(300, 765, CST.IMAGENES.CARGARPARTIDA).setScale(0.9).setDepth(1).setVisible(true)
                 );
                 partidas.data.partidas.forEach((partida, index) => {
                     this.partidasGuardadas.push(
