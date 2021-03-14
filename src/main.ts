@@ -12,9 +12,9 @@ const config: Phaser.Types.Core.GameConfig = {
     scale: {
         mode: Phaser.Scale.FIT,
         width: 1280,
-        height: 851
+        height: 851,
     },
-    scene: [LoadScene, MenuScene, LobbyScene, PlayScene, LateralScene,FinScene],
+    scene: [LoadScene, MenuScene, LobbyScene, PlayScene, LateralScene, FinScene],
     backgroundColor: "FAF9F9",
     physics: {
         default: "arcade",

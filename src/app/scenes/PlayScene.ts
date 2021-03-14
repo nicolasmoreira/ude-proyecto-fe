@@ -29,8 +29,6 @@ export class PlayScene extends Phaser.Scene {
     };
     protected artilleria1: Defensa;
     protected proyectil: Proyectil;
-    private fog: Phaser.GameObjects.Rectangle;
-    private cono: Phaser.GameObjects.Sprite;
     protected combustibleRestante: Phaser.GameObjects.Text; //deberia ir es lateral
     protected vidarestante: Phaser.GameObjects.Text; //deberia ir en lateral
     protected TieneBombaAvion: Phaser.GameObjects.Text; //deberia ir en lateral
@@ -57,44 +55,27 @@ export class PlayScene extends Phaser.Scene {
 
         WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_DETENIDA, this.updatePartidaDetenida);
         WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_REANUDADA, this.updatePartidaReanudada);
-        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_FINALIZADA, this.updatefinalizarPartida);
+        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_FINALIZADA, this.updatefinalizarPartida.bind(this));
     }
 
-    /*      finalizarPartida     */
-
-    public updatefinalizarPartida = (data): void => {
-        if (this.localPlayer.idJugador != data.idJugador) {
-            this.finalizarPartida(data.idJugador);
-        }
-    };
-
-    public notifyfinalizarPartida(): void {
-        WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_FINALIZADA, {
+    public updatefinalizarPartida(data) {
+        this.scene.start(CST.SCENES.FinScene, {
             idJugador: this.localPlayer.idJugador,
+            idJugadorLoser: data.idJugadorLoser,
         });
     }
 
-    public async finalizarPartida(idJugador) {
-        let datosPartida = await RestClient.joinPartida();
-        console.log("antes de entrar al fin scene" + idJugador);
-        console.log(datosPartida);
-
-        this.scene.start(CST.SCENES.FIN, { ...datosPartida.data.partida, idJugador: idJugador });
-        /*let CantAviones = 0;
-        this.localPlayer.aviones.forEach((av) => {
-            if (av.getVida() > 0) {
-                CantAviones ++;
-            }
+    public notifyFinalizarPartida(): void {
+        WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_FINALIZADA, {
+            idJugadorLoser: this.localPlayer.idJugador,
         });
+    }
 
-        this.scene.start(CST.SCENES.FIN, {
-            idJugador: idJugador ,
-           // VidaDepositoCombustible : this.localPlayer.depositoCombustible.getVida(),
-           // VidaDepositoExplosivos : this.localPlayer.depositoExplosivos.getVida(),
-           // VidaTorreta: this.localPlayer.torreta.getVida(),
-           // CantAviones: CantAviones,
-            color: null,
-            desdeCrear: false });*/
+    public finalizarPartida() {
+        this.scene.start(CST.SCENES.FinScene, {
+            idJugador: this.localPlayer.idJugador,
+            idJugadorLoser: this.localPlayer.idJugador,
+        });
     }
 
     public updatePartidaDetenida = (data): void => {
@@ -159,6 +140,13 @@ export class PlayScene extends Phaser.Scene {
         this.TieneBombaAvion.setVisible(false);
         this.add.image(100, 680, CST.IMAGENES.TABLERO).setScale(0.2).setDepth(5);
         this.pausar = this.add.text(10, 70, "Pausar", { font: "20px Courier" }).setDepth(10).setVisible(false);
+        this.pausar.on("pointerup", () => {
+            this.scene.pause();
+            WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_DETENIDA, {});
+            alert("Partida detenida..., ¿desea reanudarla?");
+            WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
+            this.scene.resume();
+        });
         this.camara = this.cameras.add(0, 510, 90, 90, true).setZoom(1.5).setVisible(false);
         //this.camara.ignore(this.vistalateral)
         this.delayLateral = 1;
@@ -365,8 +353,8 @@ export class PlayScene extends Phaser.Scene {
                 .on("pointerup", async () => {
                     const c = confirm("¿Desea abandonar la partida?");
                     if (c) {
-                        this.finalizarPartida(this.localPlayer.idJugador);
-                        this.notifyfinalizarPartida();
+                        this.notifyFinalizarPartida();
+                        this.finalizarPartida();
                     }
                 });
         }
@@ -467,20 +455,9 @@ export class PlayScene extends Phaser.Scene {
             }
         }
 
-        this.pausar.on("pointerup", () => {
-            this.scene.pause();
-            WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_DETENIDA, {});
-            alert("Partida detenida..., desea reanudarla?");
-            WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
-            this.scene.resume();
-        });
-
-        //controlo los compontentes vivios del jugador local
         if (this.perdioPartida()) {
-            console.log("se termino el juego");
-
-            this.finalizarPartida(this.localPlayer.idJugador);
-            this.notifyfinalizarPartida();
+            this.notifyFinalizarPartida();
+            this.finalizarPartida();
         }
     }
 

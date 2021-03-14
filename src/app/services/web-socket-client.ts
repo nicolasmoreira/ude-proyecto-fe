@@ -22,7 +22,6 @@ export const addObjecthandler = (event, handler) => {
 export async function initWebSocket() {
     retry = true;
     return new Promise((resolve) => {
-        ws = new WebsocketBuilder(environment.WS_BASE_URL);
         ws = new WebsocketBuilder(environment.WS_BASE_URL)
             .onOpen((i, ev) => {
                 console.log("WebSocket is connected");

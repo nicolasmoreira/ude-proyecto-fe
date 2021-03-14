@@ -5,7 +5,7 @@ export const CST = {
         PLAY: "PLAY",
         LobbyScene: "LobbyScene",
         LateralScene: "LateralScene",
-        FIN: "FinScene"
+        FinScene: "FinScene",
     },
 
     IMAGENES: {
@@ -21,9 +21,9 @@ export const CST = {
         ARTILLERIA: "artilleria.png",
         BASE: "base.png",
         COMBUSTIBLE: "gas.png",
-        COMBUSTIBLELATERAL:"gasLateral.png",
+        COMBUSTIBLELATERAL: "gasLateral.png",
         EXPLOSIVO: "explosivos.png",
-        EXPLOSIVOLATERAL:"explosivoLateral.png",
+        EXPLOSIVOLATERAL: "explosivoLateral.png",
         TORRETA: "torreta.png",
         CONO: "cono.png",
         PROYECTIL: "proyectil.png",
@@ -40,7 +40,7 @@ export const CST = {
     SPRITES: {
         AVIONTEST: "aviontest.png",
         avionROJO: "avionROJO.png",
-        PRUEBAANIMACION:"prueba.png",
+        PRUEBAANIMACION: "prueba.png",
         gas: "gas.png",
     },
 };
