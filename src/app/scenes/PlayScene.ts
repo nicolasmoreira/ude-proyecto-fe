@@ -35,6 +35,7 @@ export class PlayScene extends Phaser.Scene {
     protected delayLateral: number;
     protected vistalateral: Phaser.GameObjects.Image;
     protected camara: Phaser.Cameras.Scene2D.Camera;
+    public explocion: boolean | Phaser.Animations.Animation
     protected cursorkeys: {
         left: any;
         right: any;
@@ -90,10 +91,24 @@ export class PlayScene extends Phaser.Scene {
         this.localPlayer.idJugador = this.initData.idJugador;
     }
 
-    preload() {}
+    preload() {
+
+        this.anims.create({
+            key: "explotar",
+            frameRate: 24,
+            repeat: -1,
+            frames: "explocion"
+    
+    
+        });
+        
+    }
 
     async create() {
         this.physics.world.setBoundsCollision();
+      
+    
+            
 
         this.salvarPartida = this.add.text(100, 0, "SALVAR PARTIDA", {font: "20px Arial",color: "black",}).setDepth(10).setVisible(false)
             .setInteractive()
@@ -109,7 +124,6 @@ export class PlayScene extends Phaser.Scene {
         this.combustibleRestante = this.add.text(32, 660, "Gas", { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(false)
         this.TieneBombaAvion = this.add.text(32, 680, "Bomba", { font: "20px Arial", color: "black" }).setDepth(10).setVisible(false);
         this.vidarestante = this.add.text(32, 700, "Vida", { font: "20px Arial", color: "black" }).setDepth(10).setVisible(false);
-
         this.add.image(95, 692, CST.IMAGENES.TABLERO).setScale(0.15).setDepth(5);
         this.pausar = this.add.text(0, 0, "PAUSAR", { font: "20px Arial" }).setDepth(10).setVisible(false).setColor("black");
         this.pausar.on("pointerup", () => {
@@ -119,7 +133,7 @@ export class PlayScene extends Phaser.Scene {
             WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
             this.scene.resume();
         });
-        this.camara = this.cameras.add(0, 510, 90, 90, true).setZoom(1.5).setVisible(false);
+        this.camara = this.cameras.add(0, 530, 90, 90, true).setZoom(1.5).setVisible(false);
         //this.camara.ignore(this.vistalateral)
         this.delayLateral = 1;
         this.anims.create(DISPARARANIMS);
