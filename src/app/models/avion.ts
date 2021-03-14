@@ -111,7 +111,7 @@ export class Avion extends Componente implements Synchronizable {
         this.toqueShift = x;
     }
     public destruirAvion() {
-        this.setTexture(this.sprite, 2).setDepth(1);
+        this.setTexture(this.sprite, 2).setDepth(0);
         this.fotoLateral.setVisible(false);
         this.scene.add.sprite(this.x, 820, this.sprite, 2).setScale(0.2);
         this.bomba.setVisible(false)
