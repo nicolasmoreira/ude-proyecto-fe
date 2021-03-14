@@ -18,7 +18,6 @@ export const CST = {
         CARGARPARTIDA: "cargarPartida.png",
         ESPERA: "esperandoPlayer2.png",
         FONDOPLAY: "fondoplay.jpg",
-        ARTILLERIA: "artilleria.png",
         BASE: "base.png",
         COMBUSTIBLE: "gas.png",
         COMBUSTIBLELATERAL: "gasLateral.png",
@@ -26,7 +25,6 @@ export const CST = {
         EXPLOSIVOLATERAL: "explosivoLateral.png",
         TORRETA: "torreta.png",
         CONO: "cono.png",
-        PROYECTIL: "proyectil.png",
         BALA: "bala.png",
         FONDOLATERAL: "fondolateral.png",
         AVIONLATERAL: "avionlateral.png",
@@ -34,6 +32,10 @@ export const CST = {
         TABLERO: "papiro.png",
         torretaRota: "torretaRota.png",
         torreta: "torreta.png",
+        GANAPL1: "ganaPlayer1.png",
+        GANAPL2: "ganaPlayer2.png",
+        PIERDEPL1: "pierdePlayer1.png",
+        PIERDEPL2: "pierdePlayer2.png",
     },
 
     AUDIO: {

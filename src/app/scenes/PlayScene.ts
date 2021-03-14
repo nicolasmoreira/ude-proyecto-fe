@@ -99,11 +99,9 @@ export class PlayScene extends Phaser.Scene {
         this.physics.world.setBoundsCollision();
 
         this.salvarPartida = this.add
-            .text(10, 120, "SALVAR PARTIDA", {
-                font: "16px Courier",
-                color: "#264085",
-                align: "center",
-                backgroundColor: "#fff",
+            .text(100, 0, "SALVAR PARTIDA", {
+                font: "20px Arial",
+                color: "black",
             })
             .setDepth(10)
             .setVisible(false)
@@ -117,29 +115,27 @@ export class PlayScene extends Phaser.Scene {
 
         //abandonar partida
         this.abandonarPartida = this.add
-            .text(10, 90, "ABANDONAR PARTIDA", {
-                font: "16px Courier",
-                color: "#264085",
-                align: "center",
-                backgroundColor: "#fff",
+            .text(300, 0, "ABANDONAR PARTIDA", {
+                font: "20px Arial",
+                color: "black",
             })
             .setDepth(10)
             .setVisible(false);
 
         this.combustibleRestante = this.add.text(10, 640, "Combustible", { font: "20px Courier" }).setDepth(10);
         this.combustibleRestante.setFill("white");
-        //this.combustibleRestante.setBackgroundColor("black");
+
         this.combustibleRestante.setVisible(false);
         this.vidarestante = this.add.text(10, 700, "Vida", { font: "20px Courier" }).setDepth(10);
         this.vidarestante.setFill("white");
-        //this.vidarestante.setBackgroundColor("black");
+
         this.vidarestante.setVisible(false);
         this.TieneBombaAvion = this.add.text(10, 680, "Tiene bomba", { font: "20px Courier" }).setDepth(10);
         this.TieneBombaAvion.setFill("white");
-        //this.TieneBombaAvion.setBackgroundColor("black");
+
         this.TieneBombaAvion.setVisible(false);
         this.add.image(100, 680, CST.IMAGENES.TABLERO).setScale(0.2).setDepth(5);
-        this.pausar = this.add.text(10, 70, "Pausar", { font: "20px Courier" }).setDepth(10).setVisible(false);
+        this.pausar = this.add.text(0, 0, "PAUSAR", { font: "20px Arial" }).setDepth(10).setVisible(false).setColor("black");
         this.pausar.on("pointerup", () => {
             this.scene.pause();
             WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_DETENIDA, {});
