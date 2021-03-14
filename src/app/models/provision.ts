@@ -103,49 +103,36 @@ export class Provision extends Componente implements Synchronizable {
         if (!this.vivo) {
             this.destruir();
         }
-        // if (this.vida > 0){
         var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
         objectos.forEach((ob) => {
             if (this.selectable) {
-                //verificar esto
                 if (ob.gameObject.tipoComponente == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                     if (ob.gameObject.tieneBomba == true) {
-                        //if(CONFIG.TOQUESHIFT)//esta no anda
                         {
                             if (ob.gameObject.toqueShift) {
                                 this.setBomba(true);
                                 this.setVida(0);
-                                //console.log("tire bomba");
-                                ob.gameObject.setTieneBomba(false); //esta no anda
+                                ob.gameObject.setTieneBomba(false); 
                                 this.setVida(0);
                                 this.setEstado(false);
-                                this.destruir(); //lo pongo aca porque el notify hace un llamado circular
-                                //console.log("mi vida provision " + this.vida);
-                                //console.log("mi estado provision " + this.getEstado());
+                                this.destruir(); 
                             }
                         }
                     }
                 }
             }
         });
-
-        // if (!this.vivo) {
-        //     this.destruir();
-        // }
-        this.notifyPosition(); // descomentar una vez solucionado el websocket
-        //}
+        this.notifyPosition(); 
     }
 
     public cambiarTextura(x: string) {
         this.setTexture(x);
     }
     public destruir() {
-        // console.log("fui destruido");
         if (this.tipoProvision == TIPO_PROVISION_EXPLOSIVOS) {
             this.vida = 0;
             this.vivo = false;
             this.setTexture(this.sprite, 4);
-            //console.log("cambie textura de explosivo");
             this.spriteLateral.setVisible(false);
             this.scene.add.sprite(this.x, 800, this.sprite, 4).setScale(0.9);
         } else {
@@ -157,7 +144,6 @@ export class Provision extends Componente implements Synchronizable {
 
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
-            //console.log("entrooooo");
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setVida(data.vida);

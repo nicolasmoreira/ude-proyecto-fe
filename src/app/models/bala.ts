@@ -2,8 +2,6 @@ import { CST } from "../../CST";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../common/events";
 import CONFIG from "../common/config";
-import { TIPO_AVION } from "./avion";
-import { Sound } from "phaser";
 export const TIPO_BALA = "BALA";
 
 export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable {
@@ -16,7 +14,6 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     public impacto: boolean;
     public cadencia;
     public name = TIPO_BALA; //"bala";
-    //public impacto: boolean;
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {
         super(scene, x, y, CST.IMAGENES.BALA);
@@ -33,11 +30,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.impacto = false;
         this.sonido = "disparar.mp3";
         this.cadencia=-1
-
         this.scene.sound.volume = CONFIG.SONIDO_VOLUMEN;
         this.scene.sound.add(this.sonido, { loop: false });
-
-        // this.impacto = false;
         WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_AVION, this.updateLocalPosition);
     }
 
@@ -71,7 +65,6 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             var desvio = Phaser.Math.Between(10, rotation - 10);
             desvio = desvio / 150;
             this.scene.physics.velocityFromRotation(rotation + desvio, 9 * CONFIG.FLY_SPEED, this.body.velocity);
-            //this.scene.sound.play(this.sonido);
         }
     }
 
@@ -80,9 +73,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.y = y;
         console.log("porque no se va");
     }
-    /*public setImpacto(x: boolean) {
-        this.impacto = x;
-    }*/
+
     public getAltitudAlta() {
         return this.altitudAlta;
     }
@@ -97,25 +88,12 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setCadencia(150)
             var desviox = Phaser.Math.Between(-50, 50);
             var desvioy = Phaser.Math.Between(-50, 50);
-            //desvio=desvio
             this.scene.physics.moveTo(this, xobj + desviox, yobj + desvioy, 4.5 * CONFIG.FLY_SPEED);
-           // this.scene.sound.play(this.sonido);
         }
     }
     preUpdate(time, delta) {
         this.rango = this.rango - delta;
         this.cadencia=this.cadencia-1
-
-    
-       
-        /* if (this.impacto) {
-            this.x = 2280;
-            this.y = 1720;
-            this.setActive(false);
-            this.setVisible(false);
-            this.setRango(0);
-            this.impacto = false;
-        }*/
         if (this.rango < 0) {
             this.x = 2280;
             this.y = 1720;
@@ -133,12 +111,9 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         if (this.active == false) {
             this.scene.sound.play(this.sonido);
         }
-        // console.log(this.body.onCollide);
 
         var objectos = this.scene.physics.overlapCirc(this.x, this.y, 5, true, false);
         objectos.forEach((ob) => {
-            // if (ob.gameObject.name == "avion") {
-            //console.log("vala hija deputa");
             if (ob.gameObject.idJugador != this.idJugador) {
                 if (ob.gameObject.altitudAlta == this.altitudAlta && !ob.gameObject.morir) {
                     {
@@ -163,7 +138,6 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
 
     public updateLocalPosition = (data): void => {
         if (this.idComponente == data.idComponente) {
-            //console.log("entro");
             this.setX(data.ubicacionX);
             this.setY(data.ubicacionY);
             this.setVisible(data.visible);
