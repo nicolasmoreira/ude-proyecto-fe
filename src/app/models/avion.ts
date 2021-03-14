@@ -141,7 +141,7 @@ export class Avion extends Componente implements Synchronizable {
         this.toqueShift = x;
     }
     public destruirAvion() {
-        console.log("fui destruido");
+        //console.log("fui destruido");
         this.setTexture(this.sprite, 2).setDepth(1);
         this.fotoLateral.setVisible(false);
         this.scene.add.sprite(this.x, 820, this.sprite, 2).setScale(0.2);
@@ -252,20 +252,7 @@ export class Avion extends Componente implements Synchronizable {
         return this.idJugador;
     }
 
-    move(x, y) {
-        if (Math.abs(x) > 0) {
-            //se mueve verticalmente
-            //this.anims.play("volar", true);
-        } //se mueve horizontalmente
-        else {
-            if (Math.abs(y) > 0) {
-                // this.anims.play("volar", true);
-            } else {
-                this.anims.stop();
-            }
-        }
-        this.setVelocity(x * CONFIG.FLY_SPEED, y * CONFIG.FLY_SPEED);
-    }
+    
 
     disparar(x, y, rotation) {
         this.bala.disparoAvion(x, y, rotation, this.idJugador, this.altitudAlta);
@@ -456,13 +443,26 @@ export class Avion extends Componente implements Synchronizable {
             var objectos = this.scene.physics.overlapCirc(this.x, this.y, 25, true, false);//lo cambie de 15
             objectos.forEach((ob) => {
                 if (this.selectable) {
+                    if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
+                        if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida > 0) {
+                            console.log("chocaron");
+                            //console.log(this.semueve)
+                            if(this.semueve && ob.gameObject.semueve)
+                            {
+                                this.setVida(0);
+
+                            }
+                            
+                    
+                        }
+                    }
                     if (ob.gameObject.name == TIPO_BALA) {
                         if (ob.gameObject.idJugador != this.idJugador) {
                             if (ob.gameObject.altitudAlta == this.altitudAlta) {
                                 if (this.imunidad < 0) {
                                     this.bajarVida(1);
                                     ob.gameObject.setImpacto(true);
-                                    this.imunidad = 15;
+                                    this.imunidad = 20;
                                     ob.gameObject.x = 2720;
                                     ob.gameObject.y = 1720;
                                 }
@@ -475,27 +475,9 @@ export class Avion extends Componente implements Synchronizable {
                                     }*/
                             }
                         }
-                    } else {
-                        if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
-                            if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida > 0) {
-                                console.log("chocaron");
-                                if(this.semueve && ob.gameObject.semueve)
-                                {
-                                    this.setVida(0);
-
-                                }
-                                
-                                //this.destruirAvion()
-                                //bajarVida(5);
-                                //ob.gameObject.bajarVida(5);
-                                /*this.x = 2720;
-                                    this.y = 1720;*/
-                                //ob.gameObject.x = 2720;
-                                //ob.gameObject.y = 1720;
-                                //this.destroy()
-                            }
-                        }
-                    }
+                    } 
+                        
+                    
                     if (ob.gameObject.tipoProvision == "COMBUSTIBLE" && this.altitudAlta == false) {
                         if (ob.gameObject.getIdJugador() == this.idJugador) {
                             if (ob.gameObject.getEstado()) {
@@ -555,7 +537,7 @@ export class Avion extends Componente implements Synchronizable {
                     if (ob.gameObject.tipoDefensa == "ARTILLERIA") {
                         //console.log(ob.gameObject.recibiBomba);
                         if (ob.gameObject.recibiBomba && !ob.gameObject.morir) {
-                             console.log(" TE SACO LA BOMBA Artilleria");
+                             //console.log(" TE SACO LA BOMBA Artilleria");
                             this.tieneBomba = false;
                             //CONFIG.EXPLOTOARTILLERIA = true;
                         }

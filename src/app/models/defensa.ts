@@ -101,7 +101,7 @@ export class Defensa extends Componente implements Synchronizable {
             this.idComponente + 100,
             this.idJugador,
             this.notifyServer
-        ).setScale(0.15);
+        ).setScale(0.12);
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_TORRETA, this.updateLocalPosition);
         //console.log("el sprite de la defensa " + this.sprite);
         this.visible = selectable;
@@ -280,7 +280,7 @@ export class Defensa extends Componente implements Synchronizable {
                         }
                         if (this.enfocado && CONFIG.QUIEROMOVER && !CONFIG.TOQUEAVION) {
                             {
-                                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 185, true, false);
+                                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 165, true, false);
                                 objectos.forEach((ob) => {
                                     if (
                                         ob.gameObject.name == TIPO_AVION &&
