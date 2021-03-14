@@ -113,6 +113,7 @@ export class Defensa extends Componente implements Synchronizable {
             this.setVida(this.vida);
             this.setEstado(data.vivo);
             this.setBomba(data.recibiBomba);
+            this.setMorir(data.morir)
 
             //this.setVida(data.vida);
         }
@@ -120,6 +121,9 @@ export class Defensa extends Componente implements Synchronizable {
 
     public setVida(x: integer) {
         this.vida = x;
+    }
+    public setMorir(x:boolean){
+        this.morir=x
     }
     public setBomba(x: boolean) {
         this.recibiBomba = x;
@@ -141,21 +145,25 @@ export class Defensa extends Componente implements Synchronizable {
             //console.log("cambie textura de torreta");
             this.fotoLateral.setVisible(false);
             this.scene.add.sprite(this.x, 800, this.sprite, 0).setScale(0.3);
+            this.setBomba(false)
         } else {
             this.vida = 0;
             this.vivo = false;
             this.setTexture(this.sprite, 8);
             //console.log("cambie textura de artilleria");
             this.fotoLateral.setVisible(false);
-            this.scene.add.sprite(this.x, 800, this.sprite, 8).setScale(0.2);
+            this.fotoLateral.destroy()
+            this.scene.add.sprite(this.x, 800, this.sprite, 8).setScale(0.2).setDepth(1);
         }
     }
     public destruirSprite() {
         if (this.tipoDefensa == TIPO_DEFENSA_TORRETA) {
             this.setTexture(this.sprite, 0);
+            this.fotoLateral.setTexture(this.sprite, 0);
            // console.log("cambie textura de torreta");
         } else {
             this.setTexture(this.sprite, 8);
+            this.fotoLateral.setTexture(this.sprite, 8);
            // console.log("cambie textura de artilleria");
         }
     }
@@ -202,6 +210,7 @@ export class Defensa extends Componente implements Synchronizable {
                 spriteLateral: "ASDADASDAD",
                 vivo: this.vivo,
                 recibiBomba: this.recibiBomba,
+                morir:this.morir
             });
         }
     }
@@ -209,7 +218,7 @@ export class Defensa extends Componente implements Synchronizable {
     create() {}
     preUpdate() {
         if (this.vida > 0) {
-            if (CONFIG.DEMORAMOVER > 0) {
+            if (CONFIG.DEMORAMOVER > -2) {
                 CONFIG.DEMORAMOVER = CONFIG.DEMORAMOVER - 1;
                 //console.log(CONFIG.DEMORAMOVER);
             } else {
@@ -279,7 +288,7 @@ export class Defensa extends Componente implements Synchronizable {
                             }
                             if (CONFIG.PERMISOPARAMOVERSE) {
                                 if (this.idJugador == 1) {
-                                    if (target.x < 640) {
+                                    if (target.x < 640 && CONFIG.DEMORAMOVER<0) {
                                         // this.x=3000
                                         // this.y=3000
                                         CONFIG.DEMORAMOVER = 1600;
@@ -288,7 +297,7 @@ export class Defensa extends Componente implements Synchronizable {
                                         this.body.reset(target.x, target.y);
                                     }
                                 } else {
-                                    if (target.x > 640 && !CONFIG.TOQUEAVION) {
+                                    if (target.x > 640 && !CONFIG.TOQUEAVION && CONFIG.DEMORAMOVER<0)  {
                                         // this.x=3000
                                         // this.y=3000
                                         CONFIG.DEMORAMOVER = 1600;
@@ -399,8 +408,13 @@ export class Defensa extends Componente implements Synchronizable {
             }
         } else {
             this.setVida(0);
-            if (!this.morir) this.destruir();
-            this.morir = false;
+            if (!this.morir)
+            {
+
+                this.destruir();
+                this.setMorir(true)
+            }
+             
         }
 
         this.notifyPosition();

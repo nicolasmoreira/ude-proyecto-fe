@@ -373,6 +373,12 @@ export class PlayScene extends Phaser.Scene {
                     this.combustibleRestante.setVisible(true);
                     this.vidarestante.setVisible(true);
                     this.TieneBombaAvion.setVisible(true);
+                    if(this.avionActual.getVida()<0)
+                    {
+                        this.combustibleRestante.setVisible(false);
+                        this.vidarestante.setVisible(false);
+                        this.TieneBombaAvion.setVisible(false);
+                    }
                 }
 
                 //aca estaba el pause

@@ -51,7 +51,7 @@ export class FinScene extends Phaser.Scene {
 
         this.playAgain = this.add
             .image(150, 10, CST.IMAGENES.JUGAROTRAVEZ).setScale(0.4).setDepth(1)
-            .setVisible(true)
+            .setVisible(true).setInteractive()
         this.input.on("gameobjectdown", async () => {
             try {
                 await RestClient.finalizarPartida();

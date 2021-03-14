@@ -8,7 +8,7 @@ var CONFIG = {
     CAMBIE: false,
     SONIDO_VOLUMEN: 0.2, //en 0 apagamos el sonido del juego
     QUIEROMOVER: false,
-    DEMORAMOVER: 0,
+    DEMORAMOVER: -1,
     TOQUEAVION: false,
     TOQUEARTILLERIA: false,
     PERMISOPARAMOVERSE: true,
