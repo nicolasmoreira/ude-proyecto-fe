@@ -35,8 +35,8 @@ export class FinScene extends Phaser.Scene {
     }
 
     init(data: any) {
-        this.idJugadorWinner = data.idJugador; //esto(data.idJugador) viene de play, no confundirme
-        this.idJugadorLoser = data.idJugadorLoser; //esto(data.idJugadorLoser) viene de play, no confundirme
+        this.idJugadorWinner = data.idJugador;
+        this.idJugadorLoser = data.idJugadorLoser;
     }
 
     async create() {
@@ -58,8 +58,8 @@ export class FinScene extends Phaser.Scene {
             }
         });
 
-        this.ganaPlayer1 = this.add.image(450, 450, CST.IMAGENES.GANAPL1).setScale(0.9).setDepth(1).setVisible(false);
-        this.ganaPlayer2 = this.add.image(450, 450, CST.IMAGENES.GANAPL2).setScale(0.9).setDepth(1).setVisible(false);
+        this.ganaPlayer1 = this.add.image(350, 300, CST.IMAGENES.GANAPL1).setScale(0.9).setDepth(1).setVisible(false);
+        this.ganaPlayer2 = this.add.image(755, 300, CST.IMAGENES.GANAPL2).setScale(0.9).setDepth(1).setVisible(false);
 
         //Fetch data from server
         this.partidaData = await RestClient.joinPartida();

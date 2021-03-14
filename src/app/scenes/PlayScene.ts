@@ -35,8 +35,8 @@ export class PlayScene extends Phaser.Scene {
     protected delayLateral: number;
     protected vistalateral: Phaser.GameObjects.Image;
     protected camara: Phaser.Cameras.Scene2D.Camera;
-    public explocion: boolean | Phaser.Animations.Animation
-    protected deselecionar: Phaser.Input.Keyboard.Key
+    public explocion: boolean | Phaser.Animations.Animation;
+    protected deselecionar: Phaser.Input.Keyboard.Key;
     protected cursorkeys: {
         left: any;
         right: any;
@@ -54,10 +54,10 @@ export class PlayScene extends Phaser.Scene {
 
         WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_DETENIDA, this.updatePartidaDetenida);
         WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_REANUDADA, this.updatePartidaReanudada);
-        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_FINALIZADA, this.updatefinalizarPartida.bind(this));
+        WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_FINALIZADA, this.updateFinalizarPartida.bind(this));
     }
 
-    public updatefinalizarPartida(data) {
+    public updateFinalizarPartida(data) {
         this.scene.start(CST.SCENES.FinScene, {
             idJugador: this.localPlayer.idJugador,
             idJugadorLoser: data.idJugadorLoser,
@@ -93,25 +93,20 @@ export class PlayScene extends Phaser.Scene {
     }
 
     preload() {
-
         this.anims.create({
             key: "explotar",
             frameRate: 24,
             repeat: -1,
-            frames: "explocion"
-    
-    
+            frames: "explocion",
         });
-        
     }
 
     async create() {
         this.physics.world.setBoundsCollision();
-      
-    
-            
-
-        this.salvarPartida = this.add.text(100, 0, "SALVAR PARTIDA", {font: "20px Arial",color: "black",}).setDepth(10).setVisible(false)
+        this.salvarPartida = this.add
+            .text(100, 0, "SALVAR PARTIDA", { font: "20px Arial", color: "black" })
+            .setDepth(10)
+            .setVisible(false)
             .setInteractive()
             .on("pointerup", async () => {
                 const c = confirm("¿Desea guardar la partida actual?");
@@ -120,13 +115,29 @@ export class PlayScene extends Phaser.Scene {
                 }
             });
 
-        this.abandonarPartida = this.add.text(297, 0, "ABANDONAR PARTIDA", { font: "20px Arial", color: "black",}).setDepth(10).setVisible(false);
+        this.abandonarPartida = this.add
+            .text(297, 0, "ABANDONAR PARTIDA", { font: "20px Arial", color: "black" })
+            .setDepth(10)
+            .setVisible(false);
 
-        this.combustibleRestante = this.add.text(32, 660, "Gas", { font: "20px Arial" , color: "black"}).setDepth(10).setVisible(false)
-        this.TieneBombaAvion = this.add.text(32, 680, "Bomba", { font: "20px Arial", color: "black" }).setDepth(10).setVisible(false);
-        this.vidarestante = this.add.text(32, 700, "Vida", { font: "20px Arial", color: "black" }).setDepth(10).setVisible(false);
+        this.combustibleRestante = this.add
+            .text(32, 660, "Gas", { font: "20px Arial", color: "black" })
+            .setDepth(10)
+            .setVisible(false);
+        this.TieneBombaAvion = this.add
+            .text(32, 680, "Bomba", { font: "20px Arial", color: "black" })
+            .setDepth(10)
+            .setVisible(false);
+        this.vidarestante = this.add
+            .text(32, 700, "Vida", { font: "20px Arial", color: "black" })
+            .setDepth(10)
+            .setVisible(false);
         this.add.image(95, 692, CST.IMAGENES.TABLERO).setScale(0.15).setDepth(5);
-        this.pausar = this.add.text(0, 0, "PAUSAR", { font: "20px Arial" }).setDepth(10).setVisible(false).setColor("black");
+        this.pausar = this.add
+            .text(0, 0, "PAUSAR", { font: "20px Arial" })
+            .setDepth(10)
+            .setVisible(false)
+            .setColor("black");
         this.pausar.on("pointerup", () => {
             this.scene.pause();
             WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_DETENIDA, {});
@@ -138,15 +149,12 @@ export class PlayScene extends Phaser.Scene {
         //this.camara.ignore(this.vistalateral)
         this.delayLateral = 1;
         this.anims.create(DISPARARANIMS);
-        
+
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
         this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL);
         this.physics.world.setBounds(0, 0, 1280, 768);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
-            //intentar crear el objeto jugador 1 y jugador 2
-            //Aviones
-
             j.aviones.forEach((a, i) => {
                 let info = {
                     ...a,
@@ -186,7 +194,7 @@ export class PlayScene extends Phaser.Scene {
                 }
             });
 
-            //Depositos de combustible 
+            //Depositos de combustible
             let infoDepositoCombustible = {
                 ...j.depositoCombustible,
                 idJugador: j.idJugador,
@@ -304,13 +312,7 @@ export class PlayScene extends Phaser.Scene {
                     infoAr.notifyServer,
                     infoAr.selectable
                 );
-
-                /*if(artilleria.getIdJugador()==this.localPlayer.idJugador)
-                    artilleria.setInteractive();
-                */
                 artilleria.setScale(0.3);
-                if (infoAr.enfocado) {
-                }
                 if (j.idJugador === this.localPlayer.idJugador) {
                     this.localPlayer.artillerias.push(<Defensa>artilleria);
                 }
@@ -332,11 +334,8 @@ export class PlayScene extends Phaser.Scene {
                 });
         }
     }
- 
-    
 
     update(time: number, delta: number) {
-       
         this.delayLateral = this.delayLateral - 1;
         //delta 16.666 a 60fps
         var seleccionadoAvion = CONFIG.avionEnfocado;
@@ -353,10 +352,9 @@ export class PlayScene extends Phaser.Scene {
 
             if (this.avionActual != null && this.avionActual.getIdJugador() == this.localPlayer.idJugador) {
                 this.avionActual.setEnfocado(true);
-                //if (!this.scene.isActive("LateralScene")) {
 
                 //desenfocar avion
-                this.deselecionar=this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.X)
+                this.deselecionar = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.X);
                 if (this.deselecionar.isDown) {
                     // || this.input.keyboard.checkDown(this.cursorkeys.esc))
                     CONFIG.avionEnfocado = -1;
@@ -368,19 +366,7 @@ export class PlayScene extends Phaser.Scene {
                         av.setEnfocado(false);
                     }
                 });
-                //this.avionActual.body.stop()
-                //  -----------------------------
-                //    ESTO ESTA BUENISIMO PERO GENERA LAG...ABAJO IMPLEMENTACION A HUEVO
-                /*
-                if (this.delayLateral < 0) {
-                    this.scene.run("LateralScene", this.avionActual);
-                    this.delayLateral = 60;
-                }
-                */
-                //  -----------------------------
 
-                //console.log("mostre la vista lateral");
-                // }
                 if (CONFIG.avionEnfocado != -1) {
                     this.combustibleRestante.setText("Gas " + this.avionActual.getBarraCombustible().toFixed(1));
                     this.vidarestante.setText("Vida " + this.avionActual.getVida());
@@ -392,17 +378,12 @@ export class PlayScene extends Phaser.Scene {
                     this.combustibleRestante.setVisible(true);
                     this.vidarestante.setVisible(true);
                     this.TieneBombaAvion.setVisible(true);
-                    if(this.avionActual.getVida()<0)
-                    {
+                    if (this.avionActual.getVida() < 0) {
                         this.combustibleRestante.setVisible(false);
                         this.vidarestante.setVisible(false);
                         this.TieneBombaAvion.setVisible(false);
                     }
                 }
-
-                //aca estaba el pause
-            } else {
-                //this.scene.stop("LateralScene");
             }
         }
         if (CONFIG.artilleriaEnfocada != -1) {
@@ -433,25 +414,25 @@ export class PlayScene extends Phaser.Scene {
                 this.camara.centerOn(this.avionActual.x, this.avionActual.y);
             }
         }
+    }
 
+    postUpdate() {
         if (this.perdioPartida()) {
-            this.notifyFinalizarPartida();
-            this.finalizarPartida();
+            setTimeout(() => {
+                this.notifyFinalizarPartida();
+                this.finalizarPartida();
+            }, 1000);
         }
     }
 
     public perdioPartida(): boolean {
-        //controlo la cantidad de componenetes vivos
         let perdio = false;
         let cantVivos = 0;
-        //aviones
         this.localPlayer.aviones.forEach((av) => {
             if (av.getVida() > 0) cantVivos++;
         });
-        //si no hay aviones vivos y de la base no hay componentes en estado true
         if (
             cantVivos == 0 ||
-            //controlo la base
             !(
                 this.localPlayer.depositoCombustible.getEstado() ||
                 this.localPlayer.depositoExplosivos.getEstado() ||
@@ -462,6 +443,4 @@ export class PlayScene extends Phaser.Scene {
         }
         return perdio;
     }
-
-    
 }
