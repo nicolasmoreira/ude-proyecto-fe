@@ -66,7 +66,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             var desvio = Phaser.Math.Between(10, rotation - 10);
             desvio = desvio / 150;
             this.scene.physics.velocityFromRotation(rotation + desvio, 9 * CONFIG.FLY_SPEED, this.body.velocity);
-            this.scene.sound.play(this.sonido);
+            //this.scene.sound.play(this.sonido);
         }
     }
 
@@ -93,7 +93,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
 
             //desvio=desvio
             this.scene.physics.moveTo(this, xobj + desvio, yobj + desvio, 4 * CONFIG.FLY_SPEED);
-            this.scene.sound.play(this.sonido);
+           // this.scene.sound.play(this.sonido);
         }
     }
     preUpdate(time, delta) {
