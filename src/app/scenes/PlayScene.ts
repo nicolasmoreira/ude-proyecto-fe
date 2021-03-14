@@ -288,6 +288,7 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.vida,
                 infoTorreta.sprite,
                 infoTorreta.sonido,
+                4,
                 infoTorreta.tipoDefensa,
                 infoTorreta.rangoDisparo,
                 infoTorreta.demoraDesplazamiento,
@@ -297,7 +298,7 @@ export class PlayScene extends Phaser.Scene {
                 infoTorreta.notifyServer,
                 infoTorreta.selectable
             );
-            torreta.setScale(0.15);
+            torreta.setScale(1).setCircle(25,1,1);
             this.localPlayer.torreta = torreta;
 
             //Artillerias
@@ -321,6 +322,7 @@ export class PlayScene extends Phaser.Scene {
                     infoAr.vida,
                     infoAr.sprite,
                     infoAr.sonido,
+                    0,
                     infoAr.tipoDefensa,
                     infoAr.rangoDisparo,
                     infoAr.demoraDesplazamiento,
@@ -371,7 +373,8 @@ export class PlayScene extends Phaser.Scene {
             this.avionActual = this.localPlayer.aviones.find((av) => av.getIdComponente() == seleccionadoAvion);
             this.camara.centerOn(this.avionActual.x, this.avionActual.y);
             if (this.avionActual.getVida() == 0) {
-                this.camara.setVisible(false);
+                //this.camara.setVisible(false);
+                this.camara.centerOn(20,20)
             } else {
                 this.camara.setVisible(true);
             }
