@@ -288,7 +288,7 @@ export class Defensa extends Componente implements Synchronizable {
                             }
                             if (CONFIG.PERMISOPARAMOVERSE) {
                                 if (this.idJugador == 1) {
-                                    if (target.x < 640 && CONFIG.DEMORAMOVER<0) {
+                                    if (target.x < 640 && CONFIG.DEMORAMOVER<0 && target.x>300) {
                                         // this.x=3000
                                         // this.y=3000
                                         CONFIG.DEMORAMOVER = 1600;
@@ -297,7 +297,7 @@ export class Defensa extends Componente implements Synchronizable {
                                         this.body.reset(target.x, target.y);
                                     }
                                 } else {
-                                    if (target.x > 640 && !CONFIG.TOQUEAVION && CONFIG.DEMORAMOVER<0)  {
+                                    if (target.x > 640 && !CONFIG.TOQUEAVION && CONFIG.DEMORAMOVER<0 && target.x<980)  {
                                         // this.x=3000
                                         // this.y=3000
                                         CONFIG.DEMORAMOVER = 1600;

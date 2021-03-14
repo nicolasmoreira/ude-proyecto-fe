@@ -36,6 +36,7 @@ export class PlayScene extends Phaser.Scene {
     protected vistalateral: Phaser.GameObjects.Image;
     protected camara: Phaser.Cameras.Scene2D.Camera;
     public explocion: boolean | Phaser.Animations.Animation
+    protected deselecionar: Phaser.Input.Keyboard.Key
     protected cursorkeys: {
         left: any;
         right: any;
@@ -352,7 +353,8 @@ export class PlayScene extends Phaser.Scene {
                 //if (!this.scene.isActive("LateralScene")) {
 
                 //desenfocar avion
-                if (this.input.activePointer.rightButtonDown()) {
+                this.deselecionar=this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.X)
+                if (this.deselecionar.isDown) {
                     // || this.input.keyboard.checkDown(this.cursorkeys.esc))
                     CONFIG.avionEnfocado = -1;
                     this.avionActual.setEnfocado(false);

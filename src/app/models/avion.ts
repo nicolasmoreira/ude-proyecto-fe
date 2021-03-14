@@ -146,7 +146,7 @@ export class Avion extends Componente implements Synchronizable {
         this.bomba.setVisible(false)
         //this.scene.anims.play("explotar",this)
         
-        this.play("explotar")
+        //this.play("explotar")
     }
 
     /*public setTiempoShift(x:null,ber)
