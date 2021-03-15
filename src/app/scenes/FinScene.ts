@@ -68,6 +68,7 @@ export class FinScene extends Phaser.Scene {
         this.vidaDepositoCombustiblePlayer1 = this.partidaData.data.partida.jugadores[0].depositoCombustible.vida;
         this.vidaDepositoExplosivosPlayer1 = this.partidaData.data.partida.jugadores[0].depositoExplosivos.vida;
         this.vidaTorretaPlayer1 = this.partidaData.data.partida.jugadores[0].torreta.vida;
+        this.cantAvionesPlayer1 = 0;
         this.partidaData.data.partida.jugadores[0].aviones.forEach((av) => {
             if (av.vida > 0) {
                 this.cantAvionesPlayer1++;
@@ -78,18 +79,19 @@ export class FinScene extends Phaser.Scene {
         this.vidaDepositoCombustiblePlayer2 = this.partidaData.data.partida.jugadores[1].depositoCombustible.vida;
         this.vidaDepositoExplosivosPlayer2 = this.partidaData.data.partida.jugadores[1].depositoExplosivos.vida;
         this.vidaTorretaPlayer2 = this.partidaData.data.partida.jugadores[1].torreta.vida;
+        this.cantAvionesPlayer2 = 0;
         this.partidaData.data.partida.jugadores[1].aviones.forEach((av) => {
             if (av.vida > 0) {
                 this.cantAvionesPlayer2++;
             }
         });
 
-        if (this.idJugadorWinner === 1) {
-            this.ganaPlayer1.setVisible(true);
+        if (this.idJugadorLoser === 1) {
+            this.ganaPlayer2.setVisible(true);
         }
 
-        if (this.idJugadorWinner === 2) {
-            this.ganaPlayer2.setVisible(true);
+        if (this.idJugadorLoser === 2) {
+            this.ganaPlayer1.setVisible(true);
         }
 
         //PLAYER 1
