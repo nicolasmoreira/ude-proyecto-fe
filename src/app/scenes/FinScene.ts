@@ -58,8 +58,8 @@ export class FinScene extends Phaser.Scene {
             }
         });
 
-        this.ganaPlayer1 = this.add.image(500, 350, CST.IMAGENES.GANAPL1).setScale(0.9).setDepth(1).setVisible(false);
-        this.ganaPlayer2 = this.add.image(900, 350, CST.IMAGENES.GANAPL2).setScale(0.9).setDepth(1).setVisible(false);
+        this.ganaPlayer1 = this.add.image(480, 370, CST.IMAGENES.GANAPL1).setScale(0.9).setDepth(1).setVisible(false);
+        this.ganaPlayer2 = this.add.image(890, 370, CST.IMAGENES.GANAPL2).setScale(0.9).setDepth(1).setVisible(false);
 
         //Fetch data from server
         this.partidaData = await RestClient.joinPartida();
@@ -96,7 +96,7 @@ export class FinScene extends Phaser.Scene {
 
         //PLAYER 1
         this.textoCombustiblePlayer1 = this.add
-            .text(350, 500, " Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer1 + " ", {
+            .text(330, 520, " Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer1 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -104,7 +104,7 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoExplosivosPlayer1 = this.add
-            .text(350, 520, " Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer1 + " ", {
+            .text(330, 540, " Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer1 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -112,12 +112,12 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoTorretaPlayer1 = this.add
-            .text(350, 540, " Vida torreta: " + this.vidaTorretaPlayer1 + " ", { font: "20px Arial", color: "black" })
+            .text(330, 560, " Vida torreta: " + this.vidaTorretaPlayer1 + " ", { font: "20px Arial", color: "black" })
             .setDepth(10)
             .setVisible(true)
             .setBackgroundColor("white");
         this.textocantAvionesPlayer1 = this.add
-            .text(350, 560, " Cantidad de aviones vivos: " + this.cantAvionesPlayer1 + " ", {
+            .text(330, 580, " Cantidad de aviones vivos: " + this.cantAvionesPlayer1 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -127,7 +127,7 @@ export class FinScene extends Phaser.Scene {
 
         //PLAYER 2
         this.textoCombustiblePlayer2 = this.add
-            .text(755, 500, " Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer2 + " ", {
+            .text(755, 520, " Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer2 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -135,7 +135,7 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoExplosivosPlayer2 = this.add
-            .text(755, 520, " Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer2 + " ", {
+            .text(755, 540, " Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer2 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -143,12 +143,12 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoTorretaPlayer2 = this.add
-            .text(755, 540, " Vida torreta: " + this.vidaTorretaPlayer2 + " ", { font: "20px Arial", color: "black" })
+            .text(755, 560, " Vida torreta: " + this.vidaTorretaPlayer2 + " ", { font: "20px Arial", color: "black" })
             .setDepth(10)
             .setVisible(true)
             .setBackgroundColor("white");
         this.textocantAvionesPlayer2 = this.add
-            .text(755, 560, " Cantidad de aviones vivos: " + this.cantAvionesPlayer2 + " ", {
+            .text(755, 580, " Cantidad de aviones vivos: " + this.cantAvionesPlayer2 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
