@@ -358,7 +358,7 @@ export class Avion extends Componente implements Synchronizable {
                     if (ob.gameObject.tipoProvision == TIPO_PROVISION_COMBUSTIBLE && this.altitudAlta == false) {
                         if (ob.gameObject.getIdJugador() == this.idJugador) {
                             if (ob.gameObject.getEstado()) {
-                                this.setBarraCombustible(260);
+                                this.setBarraCombustible(120);
                             }
                         } else {
                             if (this.tieneBomba) {

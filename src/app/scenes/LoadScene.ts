@@ -30,8 +30,6 @@ export class LoadScene extends Phaser.Scene {
         this.load.setPath("./assets/sprites");
         for (let sprite in CST.SPRITES) {
             //@ts-ignore
-            //this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite],105, 157);
-            //this.load.spritesheet(CST.SPRITES[sprite],CST.SPRITES[sprite]);
         }
     }
 
