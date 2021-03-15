@@ -149,7 +149,9 @@ export class PlayScene extends Phaser.Scene {
         //this.camara.ignore(this.vistalateral)
         this.delayLateral = 1;
         this.anims.create(DISPARARANIMS);
-
+        this.sound.stopAll()
+        let musica =this.sound.add(CST.AUDIO.JUGAR,{loop: true},)
+        musica.play()
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
         this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL);
         this.physics.world.setBounds(0, 0, 1280, 768);

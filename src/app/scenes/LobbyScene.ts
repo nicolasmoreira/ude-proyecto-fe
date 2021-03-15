@@ -31,6 +31,7 @@ export class LobbyScene extends Phaser.Scene {
         this.add.image(this.game.renderer.width / 2, 300, CST.IMAGENES.ESPERA).setScale(1.2);
         WebSocketClient.addObjecthandler(GAME_EVENTS.PARTIDA_INICIADA, this.iniciarPartidaHandler);
         await WebSocketClient.initWebSocket();
+        
     }
 
     iniciarPartidaHandler = async () => {
