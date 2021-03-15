@@ -1,10 +1,11 @@
 import { Componente } from "./componente";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../../app/common/events";
-import { Bala } from "./bala";
+import { Bala, TIPO_BALA } from "./bala";
 import CONFIG from "../common/config";
 import { TIPO_AVION } from "./avion";
 import { GameObjects } from "phaser";
+import { CST } from "../../CST";
 
 export const TIPO_DEFENSA_TORRETA = "TORRETA";
 export const TIPO_DEFENSA_ARTILLERIA = "ARTILLERIA";
@@ -309,11 +310,13 @@ export class Defensa extends Componente implements Synchronizable {
                             if (ob.gameObject.tieneBomba) {
                                 if (ob.gameObject.toqueShift) {
                                     if (this.tipoDefensa == "ARTILLERIA") {
+                                        this.scene.sound.play(CST.AUDIO.BOMBA)
                                         this.setBomba(true);
                                         this.setVida(0);
                                         this.setEstado(false);
                                     }
                                     if (this.tipoDefensa == "TORRETA") {
+                                        this.scene.sound.play(CST.AUDIO.BOMBA)
                                         this.setEstado(false);
                                         this.setBomba(true);
                                         this.setVida(0);
@@ -379,6 +382,14 @@ export class Defensa extends Componente implements Synchronizable {
                     && ob.gameObject.memiran==false
                 ) {
                     ob.gameObject.setVisible(false);
+                }
+                
+
+                if(ob.gameObject.impacto ==true/* && ob.gameObject.memiran==false*/)
+                {
+                   
+                    ob.gameObject.setVisible(false);
+                    
                 }
             });
    

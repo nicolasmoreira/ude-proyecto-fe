@@ -1,5 +1,6 @@
 import { CST } from "./../../CST";
 import * as RestClient from "../services/rest-client";
+import CONFIG from "../common/config";
 const COLOR_ROJO = "ROJO";
 const COLOR_AZUL = "AZUL";
 export class MenuScene extends Phaser.Scene {
@@ -20,7 +21,8 @@ export class MenuScene extends Phaser.Scene {
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
         this.add.image(this.game.renderer.width / 2, 150, CST.IMAGENES.TITULO).setScale(1.2);
         this.add.image(this.game.renderer.width / 2, 330, CST.IMAGENES.INICIAR).setScale(0.9);
-
+        let musica=this.sound.add(CST.AUDIO.ESCENAS,{loop: true,volume:CONFIG.SONIDO_VOLUMEN})
+        musica.play()
         this.playButtonRojo = this.add
             .image(450, 450, CST.IMAGENES.BANDOROJO)
             .setScale(0.9)

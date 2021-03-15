@@ -390,6 +390,7 @@ export class Avion extends Componente implements Synchronizable {
                             if (this.tieneBomba) {
                                 if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTECOMBUSTIBLE) {
                                     this.tieneBomba = false;
+                                    this.scene.sound.play(CST.AUDIO.BOMBA)
                                     CONFIG.EXPLOTECOMBUSTIBLE = true;
                                 }
                             }
@@ -406,6 +407,7 @@ export class Avion extends Componente implements Synchronizable {
                             if (this.tieneBomba) {
                                 if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTEMUNICION) {
                                     this.tieneBomba = false;
+                                    this.scene.sound.play(CST.AUDIO.BOMBA)
                                     CONFIG.EXPLOTEMUNICION = true;
                                 } 
                             }
@@ -415,18 +417,20 @@ export class Avion extends Componente implements Synchronizable {
                     if (ob.gameObject.tipoDefensa == "TORRETA" && this.idJugador != ob.gameObject.idJugador) {
                         if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTOTORRETA) {
                             this.tieneBomba = false;
+                            this.scene.sound.play(CST.AUDIO.BOMBA)
                             CONFIG.EXPLOTOTORRETA = true;
                         }
                     }
                 }
             });
 
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 1, true, true);
+            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 10, true, true);
             objectos.forEach((ob) => {
                 if (ob.gameObject.idJugador != this.idJugador)
                     if (ob.gameObject.tipoDefensa == "ARTILLERIA") {
                         if (ob.gameObject.recibiBomba && !ob.gameObject.morir) {
                             this.tieneBomba = false;
+                            this.scene.sound.play(CST.AUDIO.BOMBA)
                         }
                     }
             });
@@ -497,6 +501,12 @@ export class Avion extends Componente implements Synchronizable {
                 obc.gameObject.selectable === false &&
                 this.idJugador !== obc.gameObject.idJugador
             ) {
+                obc.gameObject.setVisible(true);
+                obc.gameObject.memiran=true
+            }
+            if(obc.gameObject.impacto== false)
+            {
+                
                 obc.gameObject.setVisible(true);
                 obc.gameObject.memiran=true
             }

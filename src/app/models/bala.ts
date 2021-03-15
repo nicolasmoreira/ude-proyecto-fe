@@ -13,6 +13,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     protected sonido: string;
     public impacto: boolean;
     public cadencia;
+    public memiran;
+
     public name = TIPO_BALA; //"bala";
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {
@@ -23,12 +25,14 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         this.rango = 300;
         this.visible = false;
+        this.memiran=false
         this.active = false;
         this.notifyServer = notifyServer;
         this.setScale(0.3);
         this.setDepth(10);
         this.impacto = false;
         this.sonido = "disparar.mp3";
+        
         this.cadencia=-1
         this.scene.sound.volume = CONFIG.SONIDO_VOLUMEN;
         this.scene.sound.add(this.sonido, { loop: false });
@@ -40,6 +44,10 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     }
     public setImpacto(x: boolean) {
         this.impacto = x;
+    }
+    public setmeMiran(x:boolean)
+    {
+        this.memiran=x
     }
     public getImpacto() {
         return this.impacto;
@@ -92,6 +100,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         }
     }
     preUpdate(time, delta) {
+        this.memiran=false
         this.rango = this.rango - delta;
         this.cadencia=this.cadencia-1
         if (this.rango < 0) {
@@ -147,6 +156,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setRotation(data.rotation);
             this.setImpacto(data.impacto);
             this.setCadencia(data.cadencia)
+            this.setmeMiran(data.meMiran)
         }
     };
 
@@ -163,7 +173,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
                 altitudAlta: this.altitudAlta,
                 rotation: this.rotation,
                 impacto: this.impacto,
-                cadencia:this.cadencia
+                cadencia:this.cadencia,
+                meMiran:this.memiran
             });
         }
     }
