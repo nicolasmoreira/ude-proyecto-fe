@@ -58,11 +58,13 @@ export class PlayScene extends Phaser.Scene {
     }
 
     public updateFinalizarPartida(data) {
-        this.scene.stop();
-        this.scene.start(CST.SCENES.FinScene, {
-            idJugador: this.localPlayer.idJugador,
-            idJugadorLoser: data.idJugadorLoser,
-        });
+        setTimeout(() => {
+            this.scene.stop();
+            this.scene.start(CST.SCENES.FinScene, {
+                idJugador: this.localPlayer.idJugador,
+                idJugadorLoser: data.idJugadorLoser,
+            });
+        }, 1000);
     }
 
     public notifyFinalizarPartida(): void {
@@ -72,11 +74,13 @@ export class PlayScene extends Phaser.Scene {
     }
 
     public finalizarPartida() {
-        this.scene.stop();
-        this.scene.start(CST.SCENES.FinScene, {
-            idJugador: this.localPlayer.idJugador,
-            idJugadorLoser: this.localPlayer.idJugador,
-        });
+        setTimeout(() => {
+            this.scene.stop();
+            this.scene.start(CST.SCENES.FinScene, {
+                idJugador: this.localPlayer.idJugador,
+                idJugadorLoser: this.localPlayer.idJugador,
+            });
+        }, 1000);
     }
 
     public updatePartidaDetenida = (data): void => {
@@ -418,10 +422,8 @@ export class PlayScene extends Phaser.Scene {
         }
 
         if (this.perdioPartida()) {
-            setTimeout(() => {
-                this.notifyFinalizarPartida();
-                this.finalizarPartida();
-            }, 500);
+            this.notifyFinalizarPartida();
+            this.finalizarPartida();
         }
     }
 
