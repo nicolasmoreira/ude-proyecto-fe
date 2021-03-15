@@ -83,7 +83,7 @@ export class Avion extends Componente implements Synchronizable {
             this.idJugador,
             this.notifyServer
         ).setScale(0.07);
-        if (this.idJugador == 1) {
+        if (sprite.toLowerCase().indexOf("rojo") !== -1) {
             this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
         } else {
             this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2);
