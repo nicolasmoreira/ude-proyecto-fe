@@ -96,7 +96,7 @@ export class FinScene extends Phaser.Scene {
 
         //PLAYER 1
         this.textoCombustiblePlayer1 = this.add
-            .text(350, 500, "Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer1, {
+            .text(350, 500, " Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer1 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -104,7 +104,7 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoExplosivosPlayer1 = this.add
-            .text(350, 520, "Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer1, {
+            .text(350, 520, " Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer1 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -112,27 +112,22 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoTorretaPlayer1 = this.add
-            .text(350, 540, "Vida torreta: " + this.vidaTorretaPlayer1, { font: "20px Arial", color: "black" })
+            .text(350, 540, " Vida torreta: " + this.vidaTorretaPlayer1 + " ", { font: "20px Arial", color: "black" })
             .setDepth(10)
             .setVisible(true)
             .setBackgroundColor("white");
         this.textocantAvionesPlayer1 = this.add
-            .text(350, 560, "Cantidad de aviones vivos: " + this.cantAvionesPlayer1, {
+            .text(350, 560, " Cantidad de aviones vivos: " + this.cantAvionesPlayer1 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
             .setDepth(10)
             .setVisible(true)
             .setBackgroundColor("white");
-        console.log("vidaDepositoCombustiblePlayer1: " + this.vidaDepositoCombustiblePlayer1);
-        console.log("vidaDepositoCombustiblePlayer1: " + this.vidaDepositoCombustiblePlayer1);
-        console.log("vidaDepositoExplosivosPlayer1: " + this.vidaDepositoExplosivosPlayer1);
-        console.log("vidaTorretaPlayer1: " + this.vidaTorretaPlayer1);
-        console.log("cantAvionesPlayer1: " + this.cantAvionesPlayer1);
 
         //PLAYER 2
         this.textoCombustiblePlayer2 = this.add
-            .text(755, 500, "Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer2, {
+            .text(755, 500, " Vida depósito combustible: " + this.vidaDepositoCombustiblePlayer2 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -140,7 +135,7 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoExplosivosPlayer2 = this.add
-            .text(755, 520, "Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer2, {
+            .text(755, 520, " Vida depósito explosivos: " + this.vidaDepositoExplosivosPlayer2 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
@@ -148,21 +143,17 @@ export class FinScene extends Phaser.Scene {
             .setVisible(true)
             .setBackgroundColor("white");
         this.textoTorretaPlayer2 = this.add
-            .text(755, 540, "Vida torreta: " + this.vidaTorretaPlayer2, { font: "20px Arial", color: "black" })
+            .text(755, 540, " Vida torreta: " + this.vidaTorretaPlayer2 + " ", { font: "20px Arial", color: "black" })
             .setDepth(10)
             .setVisible(true)
             .setBackgroundColor("white");
         this.textocantAvionesPlayer2 = this.add
-            .text(755, 560, "Cantidad de aviones vivos: " + this.cantAvionesPlayer2, {
+            .text(755, 560, " Cantidad de aviones vivos: " + this.cantAvionesPlayer2 + " ", {
                 font: "20px Arial",
                 color: "black",
             })
             .setDepth(10)
             .setVisible(true)
             .setBackgroundColor("white");
-        console.log("vidaDepositoCombustiblePlayer2: " + this.vidaDepositoCombustiblePlayer2);
-        console.log("vidaDepositoExplosivosPlayer2: " + this.vidaDepositoExplosivosPlayer2);
-        console.log("vidaTorretaPlayer2: " + this.vidaTorretaPlayer2);
-        console.log("cantAvionesPlayer2: " + this.cantAvionesPlayer2);
     }
 }

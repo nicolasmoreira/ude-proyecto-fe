@@ -5,8 +5,9 @@ import { Componente } from "./componente";
 import { Game, GameObjects, Scene } from "phaser";
 import { Bala } from "./bala";
 import { TIPO_BALA } from "./bala";
-import { TIPO_PROVISION_EXPLOSIVOS } from "./provision";
+import { TIPO_PROVISION_COMBUSTIBLE, TIPO_PROVISION_EXPLOSIVOS } from "./provision";
 import { CST } from "../../CST";
+import { TIPO_DEFENSA_ARTILLERIA, TIPO_DEFENSA_TORRETA } from "./defensa";
 export const TIPO_AVION = "AVION";
 
 export class Avion extends Componente implements Synchronizable {
@@ -21,7 +22,7 @@ export class Avion extends Componente implements Synchronizable {
     private spriteLateral: Phaser.GameObjects.Sprite;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
     private semueve: boolean;
-    public name = this.tipoComponente; //"avion";
+    public name = this.tipoComponente;
     public imunidad: number;
     private bala: Bala;
     private vivo: Boolean;
@@ -30,7 +31,7 @@ export class Avion extends Componente implements Synchronizable {
     protected morir: boolean;
     protected bomba: GameObjects.Sprite;
     public memiran: boolean;
-    public meChocaste:boolean;
+    public meChocaste: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -66,11 +67,11 @@ export class Avion extends Componente implements Synchronizable {
         this.setData("speed", 200);
         this.setDepth(10);
         this.vivo = true;
-        this.memiran=false
+        this.memiran = false;
         this.toqueShift = false;
         this.morir = false;
         this.imunidad = 0;
-        this.meChocaste=false
+        this.meChocaste = false;
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
@@ -88,21 +89,14 @@ export class Avion extends Componente implements Synchronizable {
             this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2);
             this.setAngle(180);
         }
-        this.bomba=this.scene.add.sprite(this.x,this.y-3,CST.IMAGENES.BOMBA).setDepth(-1).setScale(0.1)
-        this.setCollideWorldBounds(true, 1, 1);     
+        this.bomba = this.scene.add
+            .sprite(this.x, this.y - 3, CST.IMAGENES.BOMBA)
+            .setDepth(-1)
+            .setScale(0.1);
+        this.setCollideWorldBounds(true, 1, 1);
         this.semueve = false;
         this.visible = selectable;
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
-    }
-    collisionHandler(arg0: string, collisionHandler: any) {
-        throw new Error("Method not implemented.");
-    }
-    preload()
-    {
-   
-    }
-    create() {  
-
     }
 
     public getIdComponente() {
@@ -116,18 +110,15 @@ export class Avion extends Componente implements Synchronizable {
         this.setTexture(this.sprite, 2).setDepth(0);
         this.fotoLateral.setVisible(false);
         this.scene.add.sprite(this.x, 820, this.sprite, 2).setScale(0.2);
-        this.bomba.setVisible(false)
+        this.bomba.setVisible(false);
     }
 
     public bajarVida(x: number) {
         this.vida = this.vida - x;
-        console.log("mi vida bajo a " + this.vida);
         if (this.vida == 0) {
             this.vivo = false;
-            //this.visible = false;
             this.destruirAvion();
             this.vida = this.vida - 1;
-
         }
     }
 
@@ -137,16 +128,14 @@ export class Avion extends Componente implements Synchronizable {
             this.destruirAvion();
             this.vida = this.vida - 1;
         }
-       
     }
 
     public getVida() {
         return this.vida;
     }
 
-    public setSeMueve(x:boolean)
-    {
-        this.semueve=x
+    public setSeMueve(x: boolean) {
+        this.semueve = x;
     }
 
     public getBarraCombustible() {
@@ -208,25 +197,19 @@ export class Avion extends Componente implements Synchronizable {
         return this.idJugador;
     }
 
-    
-
     disparar(x, y, rotation) {
         this.bala.disparoAvion(x, y, rotation, this.idJugador, this.altitudAlta);
     }
-    
+
     preUpdate(time, delta) {
-        if(this.meChocaste)
-        {
-            this.setVida(0)
+        if (this.meChocaste) {
+            this.setVida(0);
         }
-        this.memiran=false
-        if(!this.semueve)
-        {   
-            this.setDepth(1)
-        }
-        else
-        {
-            this.setDepth(2)
+        this.memiran = false;
+        if (!this.semueve) {
+            this.setDepth(1);
+        } else {
+            this.setDepth(2);
         }
 
         if (this.visible && this.vida > 0) {
@@ -251,19 +234,14 @@ export class Avion extends Componente implements Synchronizable {
 
         this.imunidad = this.imunidad - 1;
         if (this.vida > 0 && this.barraCombustible > 0 && this.vivo) {
-            if(this.tieneBomba)
-            {
-                this.bomba.setDepth(3)
-                this.bomba.x=this.x
-                this.bomba.y=785
-                
-              
+            if (this.tieneBomba) {
+                this.bomba.setDepth(3);
+                this.bomba.x = this.x;
+                this.bomba.y = 785;
+            } else {
+                this.bomba.setDepth(-1);
             }
-            else
-            {
-                this.bomba.setDepth(-1)
-            }
-           
+
             if (this.semueve == true) {
                 if (this.altitudAlta == false) {
                     if (this.tieneBomba) {
@@ -297,11 +275,11 @@ export class Avion extends Componente implements Synchronizable {
             }
             this.on("pointerdown", function seleccionar() {
                 CONFIG.TOQUEAVION = true;
-                CONFIG.avionEnfocado = this.idComponente;
+                CONFIG.AVION_ENFOCADO = this.idComponente;
                 CONFIG.QUIEROMOVER = false;
                 this.semueve = true;
             });
-            if (CONFIG.avionEnfocado == this.idComponente && this.enfocado) {
+            if (CONFIG.AVION_ENFOCADO == this.idComponente && this.enfocado) {
                 if (this.cursorKeys.left.isDown) {
                     this.semueve = true;
                     if (this.altitudAlta == true) {
@@ -353,17 +331,13 @@ export class Avion extends Componente implements Synchronizable {
                 }
             }
             this.notifyPosition();
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 10, true, false);//lo cambie de 15
+            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 10, true, false); //lo cambie de 15
             objectos.forEach((ob) => {
                 if (this.selectable) {
                     if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                         if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida > 0) {
-                            console.log("chocaron");
-                            //ob.gameObject.meChocaste=true
-                            if(this.semueve && ob.gameObject.semueve)
-                            {
+                            if (this.semueve && ob.gameObject.semueve) {
                                 this.setVida(0);
-
                             }
                         }
                     }
@@ -379,9 +353,9 @@ export class Avion extends Componente implements Synchronizable {
                                 }
                             }
                         }
-                    } 
-                        
-                    if (ob.gameObject.tipoProvision == "COMBUSTIBLE" && this.altitudAlta == false) {
+                    }
+
+                    if (ob.gameObject.tipoProvision == TIPO_PROVISION_COMBUSTIBLE && this.altitudAlta == false) {
                         if (ob.gameObject.getIdJugador() == this.idJugador) {
                             if (ob.gameObject.getEstado()) {
                                 this.setBarraCombustible(260);
@@ -390,7 +364,7 @@ export class Avion extends Componente implements Synchronizable {
                             if (this.tieneBomba) {
                                 if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTECOMBUSTIBLE) {
                                     this.tieneBomba = false;
-                                    this.scene.sound.play(CST.AUDIO.BOMBA)
+                                    this.scene.sound.play(CST.AUDIO.BOMBA);
                                     CONFIG.EXPLOTECOMBUSTIBLE = true;
                                 }
                             }
@@ -407,17 +381,20 @@ export class Avion extends Componente implements Synchronizable {
                             if (this.tieneBomba) {
                                 if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTEMUNICION) {
                                     this.tieneBomba = false;
-                                    this.scene.sound.play(CST.AUDIO.BOMBA)
+                                    this.scene.sound.play(CST.AUDIO.BOMBA);
                                     CONFIG.EXPLOTEMUNICION = true;
-                                } 
+                                }
                             }
                         }
                     }
 
-                    if (ob.gameObject.tipoDefensa == "TORRETA" && this.idJugador != ob.gameObject.idJugador) {
+                    if (
+                        ob.gameObject.tipoDefensa == TIPO_DEFENSA_TORRETA &&
+                        this.idJugador != ob.gameObject.idJugador
+                    ) {
                         if (ob.gameObject.recibiBomba && !CONFIG.EXPLOTOTORRETA) {
                             this.tieneBomba = false;
-                            this.scene.sound.play(CST.AUDIO.BOMBA)
+                            this.scene.sound.play(CST.AUDIO.BOMBA);
                             CONFIG.EXPLOTOTORRETA = true;
                         }
                     }
@@ -427,10 +404,10 @@ export class Avion extends Componente implements Synchronizable {
             var objectos = this.scene.physics.overlapCirc(this.x, this.y, 10, true, true);
             objectos.forEach((ob) => {
                 if (ob.gameObject.idJugador != this.idJugador)
-                    if (ob.gameObject.tipoDefensa == "ARTILLERIA") {
+                    if (ob.gameObject.tipoDefensa == TIPO_DEFENSA_ARTILLERIA) {
                         if (ob.gameObject.recibiBomba && !ob.gameObject.morir) {
                             this.tieneBomba = false;
-                            this.scene.sound.play(CST.AUDIO.BOMBA)
+                            this.scene.sound.play(CST.AUDIO.BOMBA);
                         }
                     }
             });
@@ -460,8 +437,8 @@ export class Avion extends Componente implements Synchronizable {
             this.setTieneBomba(data.tieneBomba);
             this.setScale(data.scale);
             this.setShift(data.toqueShift);
-            this.setDepth(data.depth)
-            this.setSeMueve(data.semueve)
+            this.setDepth(data.depth);
+            this.setSeMueve(data.semueve);
         }
     };
 
@@ -483,15 +460,15 @@ export class Avion extends Componente implements Synchronizable {
                 rangoDisparo: this.rangoDisparo,
                 scale: this.scale,
                 toqueShift: this.toqueShift,
-                bomba:this.bomba,
-                depth:this.depth,
-                semueve:this.semueve
+                bomba: this.bomba,
+                depth: this.depth,
+                semueve: this.semueve,
             });
         }
     }
 
     public calcularVision(): void {
-        let todos = this.scene.physics.overlapRect(0,0,1280,851,true,true)
+        let todos = this.scene.physics.overlapRect(0, 0, 1280, 851, true, true);
         let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 200, true, true);
         cercanos.forEach((obc) => {
             if (
@@ -502,13 +479,11 @@ export class Avion extends Componente implements Synchronizable {
                 this.idJugador !== obc.gameObject.idJugador
             ) {
                 obc.gameObject.setVisible(true);
-                obc.gameObject.memiran=true
+                obc.gameObject.memiran = true;
             }
-            if(obc.gameObject.impacto== false)
-            {
-                
+            if (obc.gameObject.impacto == false) {
                 obc.gameObject.setVisible(true);
-                obc.gameObject.memiran=true
+                obc.gameObject.memiran = true;
             }
         });
     }

@@ -1,5 +1,4 @@
 import { CST } from "../../CST";
-import CONFIG from "../common/config";
 
 class LateralScene extends Phaser.Scene {
     public combustible;
@@ -33,8 +32,6 @@ class LateralScene extends Phaser.Scene {
             });
         }
     }
-
-    update() {}
 }
 
 export default LateralScene;

@@ -15,7 +15,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     public cadencia;
     public memiran;
 
-    public name = TIPO_BALA; //"bala";
+    public name = TIPO_BALA;
 
     constructor(scene, x, y, idComponente, idJugador, notifyServer) {
         super(scene, x, y, CST.IMAGENES.BALA);
@@ -25,15 +25,15 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
         this.rango = 300;
         this.visible = false;
-        this.memiran=false
+        this.memiran = false;
         this.active = false;
         this.notifyServer = notifyServer;
         this.setScale(0.3);
         this.setDepth(10);
         this.impacto = false;
         this.sonido = "disparar.mp3";
-        
-        this.cadencia=-1
+
+        this.cadencia = -1;
         this.scene.sound.volume = CONFIG.SONIDO_VOLUMEN;
         this.scene.sound.add(this.sonido, { loop: false });
         WebSocketClient.addObjecthandler(GAME_EVENTS.DISPARO_AVION, this.updateLocalPosition);
@@ -45,15 +45,14 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     public setImpacto(x: boolean) {
         this.impacto = x;
     }
-    public setmeMiran(x:boolean)
-    {
-        this.memiran=x
+    public setmeMiran(x: boolean) {
+        this.memiran = x;
     }
     public getImpacto() {
         return this.impacto;
     }
-    public setCadencia(x:number){
-        this.cadencia=x
+    public setCadencia(x: number) {
+        this.cadencia = x;
     }
 
     public setAltitudAlta(a: boolean) {
@@ -79,42 +78,38 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
     public test(x, y) {
         this.x = x;
         this.y = y;
-        console.log("porque no se va");
     }
 
     public getAltitudAlta() {
         return this.altitudAlta;
     }
     public disparoArtilleria(x, y, xobj, yobj, rotation) {
-        if (this.active == false && this.cadencia<0) {
+        if (this.active == false && this.cadencia < 0) {
             this.altitudAlta = false;
             this.body.reset(x, y);
             this.rango = 750;
             this.setActive(true);
             this.setVisible(true);
             this.setRotation(rotation);
-            this.setCadencia(150)
+            this.setCadencia(150);
             var desviox = Phaser.Math.Between(-50, 50);
             var desvioy = Phaser.Math.Between(-50, 50);
             this.scene.physics.moveTo(this, xobj + desviox, yobj + desvioy, 4.5 * CONFIG.FLY_SPEED);
         }
     }
     preUpdate(time, delta) {
-        this.memiran=false
+        this.memiran = false;
         this.rango = this.rango - delta;
-        this.cadencia=this.cadencia-1
+        this.cadencia = this.cadencia - 1;
         if (this.rango < 0) {
             this.x = 2280;
             this.y = 1720;
-            if(this.cadencia<0)
-                {
-                    this.setActive(false);
+            if (this.cadencia < 0) {
+                this.setActive(false);
+            }
 
-                }
-            
             this.setVisible(false);
             this.body.stop();
-
         }
 
         if (this.active == false) {
@@ -126,12 +121,11 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             if (ob.gameObject.idJugador != this.idJugador) {
                 if (ob.gameObject.altitudAlta == this.altitudAlta && !ob.gameObject.morir) {
                     {
-                       /* this.body.stop()
+                        /* this.body.stop()
                         this.x=-5
                         this.y=-5*/
                     }
                     if (this.impacto) {
-                        // console.log(this.impacto);
                         //this.body.reset(2780, 1240);
                         //this.setVisible(false);
                     }
@@ -155,8 +149,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
             this.setAltitudAlta(data.altitudAlta);
             this.setRotation(data.rotation);
             this.setImpacto(data.impacto);
-            this.setCadencia(data.cadencia)
-            this.setmeMiran(data.meMiran)
+            this.setCadencia(data.cadencia);
+            this.setmeMiran(data.meMiran);
         }
     };
 
@@ -173,8 +167,8 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
                 altitudAlta: this.altitudAlta,
                 rotation: this.rotation,
                 impacto: this.impacto,
-                cadencia:this.cadencia,
-                meMiran:this.memiran
+                cadencia: this.cadencia,
+                meMiran: this.memiran,
             });
         }
     }

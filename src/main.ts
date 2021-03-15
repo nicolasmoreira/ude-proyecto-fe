@@ -7,7 +7,7 @@ import LateralScene from "./app/scenes/LateralScene";
 import { FinScene } from "./app/scenes/FinScene";
 
 const config: Phaser.Types.Core.GameConfig = {
-    title: "*** BATALLA AEREA WORLD WAR I ***",
+    title: "*** BATALLA AÉREA WORLD WAR I ***",
     parent: "game",
     scale: {
         mode: Phaser.Scale.FIT,

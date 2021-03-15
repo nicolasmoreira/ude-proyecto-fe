@@ -24,7 +24,7 @@ export class Defensa extends Componente implements Synchronizable {
     public fotoLateral: GameObjects.Sprite;
     public recibiBomba: boolean;
     public morir: boolean;
-    public memiran: boolean
+    public memiran: boolean;
 
     constructor(
         scene: Phaser.Scene,
@@ -52,7 +52,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
         this.morir = false;
-        this.memiran=false
+        this.memiran = false;
         this.notifyServer = notifyServer;
         this.recibiBomba = false;
         this.scene.add.existing(this);
@@ -110,15 +110,15 @@ export class Defensa extends Componente implements Synchronizable {
             this.setVida(this.vida);
             this.setEstado(data.vivo);
             this.setBomba(data.recibiBomba);
-            this.setMorir(data.morir)
+            this.setMorir(data.morir);
         }
     };
 
     public setVida(x: integer) {
         this.vida = x;
     }
-    public setMorir(x:boolean){
-        this.morir=x
+    public setMorir(x: boolean) {
+        this.morir = x;
     }
     public setBomba(x: boolean) {
         this.recibiBomba = x;
@@ -139,13 +139,13 @@ export class Defensa extends Componente implements Synchronizable {
             this.setTexture(this.sprite, 0);
             this.fotoLateral.setVisible(false);
             this.scene.add.sprite(this.x, 800, this.sprite, 0).setScale(0.3);
-            this.setBomba(false)
+            this.setBomba(false);
         } else {
             this.vida = 0;
             this.vivo = false;
             this.setTexture(this.sprite, 8);
             this.fotoLateral.setVisible(false);
-            this.fotoLateral.destroy()
+            this.fotoLateral.destroy();
             this.scene.add.sprite(this.x, 800, this.sprite, 8).setScale(0.2).setDepth(1);
         }
     }
@@ -175,7 +175,6 @@ export class Defensa extends Componente implements Synchronizable {
             this.vivo = false;
             this.setActive(false);
         }
-        console.log(this.vida);
     }
 
     public notifyPosition(): void {
@@ -193,20 +192,18 @@ export class Defensa extends Componente implements Synchronizable {
                 tipoDefensa: this.tipoDefensa,
                 rangoDisparo: this.rangoDisparo,
                 demoraDesplazamiento: this.demoraDesplazamiento,
-                spriteLateral: "ASDADASDAD",
+                spriteLateral: "",
                 vivo: this.vivo,
                 recibiBomba: this.recibiBomba,
-                morir:this.morir
+                morir: this.morir,
             });
         }
     }
 
-   
-
     create() {}
     preUpdate() {
-        this.memiran=false
-        this.calcularNOVision()
+        this.memiran = false;
+        this.calcularNOVision();
         if (this.vida > 0) {
             if (CONFIG.DEMORAMOVER > -2) {
                 CONFIG.DEMORAMOVER = CONFIG.DEMORAMOVER - 1;
@@ -222,30 +219,26 @@ export class Defensa extends Componente implements Synchronizable {
                 this.fotoLateral.setVisible(false);
             }
 
-            if (!this.vivo)
-                this.destruirSprite();
+            if (!this.vivo) this.destruirSprite();
 
-            
             this.on("pointerdown", function seleccionar() {
                 if (this.selectable || !this.enfocado) {
                     CONFIG.PERMISOPARAMOVERSE = true;
-                    CONFIG.artilleriaEnfocada = this.idComponente;
+                    CONFIG.ARTILLERIA_ENFOCADA = this.idComponente;
                     CONFIG.QUIEROMOVER = false;
                     CONFIG.TOQUEAVION = false;
                     CONFIG.TOQUEARTILLERIA = true;
-                   
                 } else {
-                   
                 }
             });
-            if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
+            if (CONFIG.ARTILLERIA_ENFOCADA == this.idComponente && this.enfocado) {
                 this.scene.input.on(
                     "pointerdown",
                     function (pointer) {
                         var target = new Phaser.Math.Vector2();
                         target.x = pointer.x;
                         target.y = pointer.y;
-                        if (CONFIG.artilleriaEnfocada == this.idComponente && this.enfocado) {
+                        if (CONFIG.ARTILLERIA_ENFOCADA == this.idComponente && this.enfocado) {
                             CONFIG.QUIEROMOVER = true;
                         }
                         if (this.enfocado && CONFIG.QUIEROMOVER && !CONFIG.TOQUEAVION) {
@@ -264,13 +257,18 @@ export class Defensa extends Componente implements Synchronizable {
                             }
                             if (CONFIG.PERMISOPARAMOVERSE) {
                                 if (this.idJugador == 1) {
-                                    if (target.x < 640 && CONFIG.DEMORAMOVER<0 && target.x>300) {
+                                    if (target.x < 640 && CONFIG.DEMORAMOVER < 0 && target.x > 300) {
                                         CONFIG.DEMORAMOVER = 1600;
                                         this.setVisible(false);
                                         this.body.reset(target.x, target.y);
                                     }
                                 } else {
-                                    if (target.x > 640 && !CONFIG.TOQUEAVION && CONFIG.DEMORAMOVER<0 && target.x<980)  {
+                                    if (
+                                        target.x > 640 &&
+                                        !CONFIG.TOQUEAVION &&
+                                        CONFIG.DEMORAMOVER < 0 &&
+                                        target.x < 980
+                                    ) {
                                         CONFIG.DEMORAMOVER = 1600;
                                         this.setVisible(false);
                                         this.body.reset(target.x, target.y);
@@ -300,7 +298,7 @@ export class Defensa extends Componente implements Synchronizable {
                                 }
                             }
                         }
-                    } 
+                    }
                 });
 
                 var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
@@ -309,21 +307,20 @@ export class Defensa extends Componente implements Synchronizable {
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
                             if (ob.gameObject.tieneBomba) {
                                 if (ob.gameObject.toqueShift) {
-                                    if (this.tipoDefensa == "ARTILLERIA") {
-                                        this.scene.sound.play(CST.AUDIO.BOMBA)
+                                    if (this.tipoDefensa == TIPO_DEFENSA_ARTILLERIA) {
+                                        this.scene.sound.play(CST.AUDIO.BOMBA);
                                         this.setBomba(true);
                                         this.setVida(0);
                                         this.setEstado(false);
                                     }
-                                    if (this.tipoDefensa == "TORRETA") {
-                                        this.scene.sound.play(CST.AUDIO.BOMBA)
+                                    if (this.tipoDefensa == TIPO_DEFENSA_TORRETA) {
+                                        this.scene.sound.play(CST.AUDIO.BOMBA);
                                         this.setEstado(false);
                                         this.setBomba(true);
                                         this.setVida(0);
                                         this.notifyPosition();
                                     }
                                 }
-
                             }
                         }
                     }
@@ -335,13 +332,10 @@ export class Defensa extends Componente implements Synchronizable {
             }
         } else {
             this.setVida(0);
-            if (!this.morir)
-            {
-
+            if (!this.morir) {
                 this.destruir();
-                this.setMorir(true)
+                this.setMorir(true);
             }
-             
         }
 
         this.notifyPosition();
@@ -353,7 +347,7 @@ export class Defensa extends Componente implements Synchronizable {
 
     public calcularVision(): void {
         let cercanos = this.scene.physics.overlapCirc(this.x, this.y, 100, true, true);
-       
+
         cercanos.forEach((obc) => {
             if (
                 "visible" in obc.gameObject &&
@@ -365,36 +359,26 @@ export class Defensa extends Componente implements Synchronizable {
                 obc.gameObject.setVisible(true);
             }
         });
-
-       
     }
     public calcularNOVision(): void {
-        let todos = this.scene.physics.overlapRect(0,0,1280,851,true,true)
-        if(this.tipoDefensa=="TORRETA")
-        {
+        let todos = this.scene.physics.overlapRect(0, 0, 1280, 851, true, true);
+        if (this.tipoDefensa == "TORRETA") {
             todos.forEach((ob) => {
                 if (
                     "visible" in ob.gameObject &&
                     "selectable" in ob.gameObject &&
                     "idJugador" in ob.gameObject &&
                     ob.gameObject.selectable === false &&
-                    this.idJugador !== ob.gameObject.idJugador
-                    && ob.gameObject.memiran==false
+                    this.idJugador !== ob.gameObject.idJugador &&
+                    ob.gameObject.memiran == false
                 ) {
                     ob.gameObject.setVisible(false);
                 }
-                
 
-                if(ob.gameObject.impacto ==true/* && ob.gameObject.memiran==false*/)
-                {
-                   
+                if (ob.gameObject.impacto == true /* && ob.gameObject.memiran==false*/) {
                     ob.gameObject.setVisible(false);
-                    
                 }
             });
-   
-        
         }
     }
-
 }

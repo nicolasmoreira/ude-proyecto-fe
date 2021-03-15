@@ -1,9 +1,7 @@
-import CONFIG from "../common/config";
 import { CST } from "../../CST";
 import { Componente } from "./componente";
 import * as WebSocketClient from "../services/web-socket-client";
 import { GAME_EVENTS } from "../common/events";
-import { Juego } from "../../main";
 import { TIPO_AVION } from "./avion";
 
 export const TIPO_PROVISION_COMBUSTIBLE = "COMBUSTIBLE";
@@ -18,7 +16,7 @@ export class Provision extends Componente implements Synchronizable {
     protected spriteLateral;
     protected tiempoShift: number;
     public recibiBomba: boolean;
-    public memiran
+    public memiran;
     private cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
 
     constructor(
@@ -48,7 +46,7 @@ export class Provision extends Componente implements Synchronizable {
         this.scene.physics.world.enableBody(this, 0);
         this.notifyServer = notifyServer;
         this.selectable = selectable;
-        this.memiran=false
+        this.memiran = false;
         this.tiempoShift = 0;
         this.visible = selectable;
         this.recibiBomba = false;
@@ -69,9 +67,8 @@ export class Provision extends Componente implements Synchronizable {
 
     public setEstado(x: boolean) {
         this.vivo = x;
-        // if (!this.vivo) //si no esta vivo destruye el sprite
-        //     this.destruir();
     }
+
     public setBomba(x: boolean) {
         this.recibiBomba = x;
     }
@@ -94,7 +91,7 @@ export class Provision extends Componente implements Synchronizable {
     }
 
     preUpdate(time, delta) {
-        this.memiran=false
+        this.memiran = false;
         if (this.visible) {
             this.spriteLateral.setVisible(true);
         } else {
@@ -112,22 +109,23 @@ export class Provision extends Componente implements Synchronizable {
                             if (ob.gameObject.toqueShift) {
                                 this.setBomba(true);
                                 this.setVida(0);
-                                ob.gameObject.setTieneBomba(false); 
+                                ob.gameObject.setTieneBomba(false);
                                 this.setVida(0);
                                 this.setEstado(false);
-                                this.destruir(); 
+                                this.destruir();
                             }
                         }
                     }
                 }
             }
         });
-        this.notifyPosition(); 
+        this.notifyPosition();
     }
 
     public cambiarTextura(x: string) {
         this.setTexture(x);
     }
+
     public destruir() {
         if (this.tipoProvision == TIPO_PROVISION_EXPLOSIVOS) {
             this.vida = 0;

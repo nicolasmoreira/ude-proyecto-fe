@@ -1,6 +1,5 @@
 import { CST } from "../../CST";
 import CONFIG from "../common/config";
-import DISPARARANIMS from "../common/dispararanim";
 import { GAME_EVENTS } from "../common/events";
 import { Avion } from "../models/avion";
 import { Defensa } from "../models/defensa";
@@ -59,7 +58,6 @@ export class PlayScene extends Phaser.Scene {
 
     public updateFinalizarPartida(data) {
         setTimeout(() => {
-            this.scene.stop();
             this.scene.start(CST.SCENES.FinScene, {
                 idJugador: this.localPlayer.idJugador,
                 idJugadorLoser: data.idJugadorLoser,
@@ -75,7 +73,6 @@ export class PlayScene extends Phaser.Scene {
 
     public finalizarPartida() {
         setTimeout(() => {
-            this.scene.stop();
             this.scene.start(CST.SCENES.FinScene, {
                 idJugador: this.localPlayer.idJugador,
                 idJugadorLoser: this.localPlayer.idJugador,
@@ -93,7 +90,6 @@ export class PlayScene extends Phaser.Scene {
     };
 
     init(data: any) {
-        console.log(data);
         this.initData = data;
         this.localPlayer.idJugador = this.initData.idJugador;
     }
@@ -124,7 +120,14 @@ export class PlayScene extends Phaser.Scene {
         this.abandonarPartida = this.add
             .text(297, 0, "ABANDONAR PARTIDA", { font: "20px Arial", color: "black" })
             .setDepth(10)
-            .setVisible(false);
+            .setInteractive()
+            .on("pointerup", async () => {
+                const c = confirm("¿Desea abandonar la partida?");
+                if (c) {
+                    this.notifyFinalizarPartida();
+                    this.finalizarPartida();
+                }
+            });
 
         this.combustibleRestante = this.add
             .text(32, 660, "Gas", { font: "20px Arial", color: "black" })
@@ -152,12 +155,10 @@ export class PlayScene extends Phaser.Scene {
             this.scene.resume();
         });
         this.camara = this.cameras.add(0, 530, 90, 90, true).setZoom(1.5).setVisible(false);
-        //this.camara.ignore(this.vistalateral)
         this.delayLateral = 1;
-        this.anims.create(DISPARARANIMS);
-        this.sound.stopAll()
-        let musica =this.sound.add(CST.AUDIO.JUGAR,{loop: true},)
-        musica.play()
+        this.sound.stopAll();
+        let musica = this.sound.add(CST.AUDIO.JUGAR, { loop: true });
+        musica.play();
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
         this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL);
         this.physics.world.setBounds(0, 0, 1280, 768);
@@ -330,26 +331,16 @@ export class PlayScene extends Phaser.Scene {
         if (this.localPlayer.idJugador === 1) {
             this.pausar.setInteractive().setVisible(true);
             this.salvarPartida.setVisible(true);
-            this.abandonarPartida
-                .setInteractive()
-                .setVisible(true)
-                .on("pointerup", async () => {
-                    const c = confirm("¿Desea abandonar la partida?");
-                    if (c) {
-                        this.notifyFinalizarPartida();
-                        this.finalizarPartida();
-                    }
-                });
         }
     }
 
     update(time: number, delta: number) {
         this.delayLateral = this.delayLateral - 1;
         //delta 16.666 a 60fps
-        var seleccionadoAvion = CONFIG.avionEnfocado;
-        var seleccionadoArtilleria = CONFIG.artilleriaEnfocada;
+        var seleccionadoAvion = CONFIG.AVION_ENFOCADO;
+        var seleccionadoArtilleria = CONFIG.ARTILLERIA_ENFOCADA;
 
-        if (CONFIG.avionEnfocado != -1) {
+        if (CONFIG.AVION_ENFOCADO != -1) {
             this.avionActual = this.localPlayer.aviones.find((av) => av.getIdComponente() == seleccionadoAvion);
             this.camara.centerOn(this.avionActual.x, this.avionActual.y);
             if (this.avionActual.getVida() == 0) {
@@ -364,8 +355,7 @@ export class PlayScene extends Phaser.Scene {
                 //desenfocar avion
                 this.deselecionar = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.X);
                 if (this.deselecionar.isDown) {
-                    // || this.input.keyboard.checkDown(this.cursorkeys.esc))
-                    CONFIG.avionEnfocado = -1;
+                    CONFIG.AVION_ENFOCADO = -1;
                     this.avionActual.setEnfocado(false);
                 }
 
@@ -375,7 +365,7 @@ export class PlayScene extends Phaser.Scene {
                     }
                 });
 
-                if (CONFIG.avionEnfocado != -1) {
+                if (CONFIG.AVION_ENFOCADO != -1) {
                     this.combustibleRestante.setText("Gas " + this.avionActual.getBarraCombustible().toFixed(1));
                     this.vidarestante.setText("Vida " + this.avionActual.getVida());
                     if (this.avionActual.getTieneBomba()) {
@@ -394,7 +384,7 @@ export class PlayScene extends Phaser.Scene {
                 }
             }
         }
-        if (CONFIG.artilleriaEnfocada != -1) {
+        if (CONFIG.ARTILLERIA_ENFOCADA != -1) {
             this.artilleriaActual = this.localPlayer.artillerias.find(
                 (ar) => ar.getIdComponente() == seleccionadoArtilleria
             );
