@@ -58,8 +58,8 @@ export class FinScene extends Phaser.Scene {
             }
         });
 
-        this.ganaPlayer1 = this.add.image(350, 300, CST.IMAGENES.GANAPL1).setScale(0.9).setDepth(1).setVisible(false);
-        this.ganaPlayer2 = this.add.image(755, 300, CST.IMAGENES.GANAPL2).setScale(0.9).setDepth(1).setVisible(false);
+        this.ganaPlayer1 = this.add.image(500, 350, CST.IMAGENES.GANAPL1).setScale(0.9).setDepth(1).setVisible(false);
+        this.ganaPlayer2 = this.add.image(900, 350, CST.IMAGENES.GANAPL2).setScale(0.9).setDepth(1).setVisible(false);
 
         //Fetch data from server
         this.partidaData = await RestClient.joinPartida();

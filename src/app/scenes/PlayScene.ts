@@ -414,9 +414,7 @@ export class PlayScene extends Phaser.Scene {
                 this.camara.centerOn(this.avionActual.x, this.avionActual.y);
             }
         }
-    }
 
-    postUpdate() {
         if (this.perdioPartida()) {
             setTimeout(() => {
                 this.notifyFinalizarPartida();
