@@ -353,13 +353,13 @@ export class Avion extends Componente implements Synchronizable {
                 }
             }
             this.notifyPosition();
-            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 5, true, false);//lo cambie de 15
+            var objectos = this.scene.physics.overlapCirc(this.x, this.y, 10, true, false);//lo cambie de 15
             objectos.forEach((ob) => {
                 if (this.selectable) {
                     if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                         if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida > 0) {
                             console.log("chocaron");
-                            ob.gameObject.meChocaste=true
+                            //ob.gameObject.meChocaste=true
                             if(this.semueve && ob.gameObject.semueve)
                             {
                                 this.setVida(0);
