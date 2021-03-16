@@ -421,7 +421,7 @@ export class Avion extends Componente implements Synchronizable {
                     }
                     if (ob.gameObject.name == TIPO_BALA) {
                         if (ob.gameObject.idJugador != this.idJugador) {
-                            if (ob.gameObject.altitudAlta == this.altitudAlta) {
+                            if (ob.gameObject.altitudAlta == this.altitudAlta && this.semueve) {
                                 if (this.imunidad < 0) {
                                     this.bajarVida(1);
                                     ob.gameObject.setImpacto(true);
