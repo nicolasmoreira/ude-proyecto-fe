@@ -59,6 +59,7 @@ export class PlayScene extends Phaser.Scene {
 
     public updateFinalizarPartida(data) {
         setTimeout(() => {
+            
             this.scene.start(CST.SCENES.FinScene, {
                 idJugador: this.localPlayer.idJugador,
                 idJugadorLoser: data.idJugadorLoser,
@@ -73,6 +74,7 @@ export class PlayScene extends Phaser.Scene {
     }
 
     public finalizarPartida() {
+        this.sound.stopAll();
         setTimeout(() => {
             this.scene.start(CST.SCENES.FinScene, {
                 idJugador: this.localPlayer.idJugador,

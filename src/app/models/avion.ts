@@ -424,6 +424,7 @@ export class Avion extends Componente implements Synchronizable {
                     }
             });
         } else {
+            this.fotoLateral.setVisible(false);
             this.vivo = false;
             this.body.stop();
             if (!this.morir) {
