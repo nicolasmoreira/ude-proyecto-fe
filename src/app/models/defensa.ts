@@ -315,7 +315,7 @@ export class Defensa extends Componente implements Synchronizable {
                     }
                 });
 
-                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
+                var objectos = this.scene.physics.overlapCirc(this.x, this.y, 45, true, false);
                 objectos.forEach((ob) => {
                     if (ob.gameObject.name == TIPO_AVION && this.selectable) {
                         if (ob.gameObject.altitudAlta == false && ob.gameObject.idJugador != this.idJugador) {
