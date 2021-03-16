@@ -18,6 +18,7 @@ var CONFIG = {
     EXPLOTOTORRETA: false,
     EXPLOTOTORRETA2: false,
     EXPLOTOARTILLERIA: false,
+    COLOR:"no se"
 };
 
 export default CONFIG;

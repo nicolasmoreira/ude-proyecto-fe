@@ -36,6 +36,7 @@ export class PlayScene extends Phaser.Scene {
     protected camara: Phaser.Cameras.Scene2D.Camera;
     public explocion: boolean | Phaser.Animations.Animation;
     protected deselecionar: Phaser.Input.Keyboard.Key;
+    protected marco
     protected cursorkeys: {
         left: any;
         right: any;
@@ -154,13 +155,14 @@ export class PlayScene extends Phaser.Scene {
             WebSocketClient.notifyServer(GAME_EVENTS.PARTIDA_REANUDADA, {});
             this.scene.resume();
         });
-        this.camara = this.cameras.add(0, 530, 90, 90, true).setZoom(1.5).setVisible(false);
+        this.camara = this.cameras.add(5, 540, 80, 80, true).setZoom(1).setVisible(false);
+        this.marco=this.add.image(0,535,CST.IMAGENES.MARCOCAMARA).setDepth(5).setOrigin(0,0).setScale(0.4).setVisible(false)
         this.delayLateral = 1;
         this.sound.stopAll();
         let musica = this.sound.add(CST.AUDIO.JUGAR, { loop: true });
         musica.play();
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-        this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL);
+        this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL).setDepth(5);
         this.physics.world.setBounds(0, 0, 1280, 768);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
@@ -229,7 +231,7 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoCombustible.selectable,
                 infoDepositoCombustible.spriteLateral
             );
-            depositoCombustible.setScale(0.9);
+            depositoCombustible.setScale(1.1);
             this.localPlayer.depositoCombustible = depositoCombustible;
 
             //Depositos de explosivos
@@ -257,7 +259,7 @@ export class PlayScene extends Phaser.Scene {
                 infoDepositoExplosivos.selectable,
                 infoDepositoExplosivos.spriteLateral
             );
-
+            depositoExplosivos.setScale(1.2)
             this.localPlayer.depositoExplosivos = depositoExplosivos;
 
             //Torretas
@@ -343,8 +345,11 @@ export class PlayScene extends Phaser.Scene {
         if (CONFIG.AVION_ENFOCADO != -1) {
             this.avionActual = this.localPlayer.aviones.find((av) => av.getIdComponente() == seleccionadoAvion);
             this.camara.centerOn(this.avionActual.x, this.avionActual.y);
+            this.marco.setVisible(true)
+            
             if (this.avionActual.getVida() == 0) {
                 this.camara.centerOn(20, 20);
+                this.marco.setVisible(false)
             } else {
                 this.camara.setVisible(true);
             }

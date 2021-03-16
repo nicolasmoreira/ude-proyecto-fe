@@ -56,6 +56,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.notifyServer = notifyServer;
         this.recibiBomba = false;
         this.scene.add.existing(this);
+        this.setDepth(1)
 
         if (this.idJugador == 1) {
             if (this.tipoDefensa == TIPO_DEFENSA_ARTILLERIA) {
@@ -224,10 +225,14 @@ export class Defensa extends Componente implements Synchronizable {
             this.on("pointerdown", function seleccionar() {
                 if (this.selectable || !this.enfocado) {
                     CONFIG.PERMISOPARAMOVERSE = true;
+                    let toque =false
                     CONFIG.ARTILLERIA_ENFOCADA = this.idComponente;
                     CONFIG.QUIEROMOVER = false;
                     CONFIG.TOQUEAVION = false;
+                    //this.scene.sound.play(CST.AUDIO.CLICK);
+                   
                     CONFIG.TOQUEARTILLERIA = true;
+                    
                 } else {
                 }
             });

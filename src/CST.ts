@@ -36,6 +36,7 @@ export const CST = {
         PIERDEPL2: "pierdePlayer2.png",
         JUGAROTRAVEZ: "jugarOtraPartida.png",
         BOMBA: "bomba.png",
+        MARCOCAMARA:"FondoCamara.png",
     },
 
     AUDIO: {
@@ -43,6 +44,7 @@ export const CST = {
         disparar: "disparar.mp3",
         JUGAR: "background.mp3",
         BOMBA: "bomba.mp3",
+        CLICK: "click.mp3"
     },
 
     SPRITES: {

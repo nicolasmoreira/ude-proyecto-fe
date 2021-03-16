@@ -65,7 +65,7 @@ export class Avion extends Componente implements Synchronizable {
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
         this.setData("speed", 200);
-        this.setDepth(10);
+        //this.setDepth(1);
         this.vivo = true;
         this.memiran = false;
         this.toqueShift = false;
@@ -83,11 +83,18 @@ export class Avion extends Componente implements Synchronizable {
             this.idJugador,
             this.notifyServer
         ).setScale(0.07);
-        if (sprite.toLowerCase().indexOf("rojo") !== -1) {
-            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2);
-        } else {
-            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2);
+        this.setDepth(0)
+        if(this.idJugador==2)
+        {
             this.setAngle(180);
+        }
+    
+        if (sprite.toLowerCase().indexOf("rojo") !== -1) {
+            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2).setDepth(1);
+        } else {
+            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2).setDepth(1);
+            
+            
         }
         this.bomba = this.scene.add
             .sprite(this.x, this.y - 3, CST.IMAGENES.BOMBA)
@@ -209,7 +216,7 @@ export class Avion extends Componente implements Synchronizable {
         if (!this.semueve) {
             this.setDepth(1);
         } else {
-            this.setDepth(2);
+            //this.setDepth(2);
         }
 
         if (this.visible && this.vida > 0) {
@@ -252,6 +259,7 @@ export class Avion extends Componente implements Synchronizable {
                         );
                         this.barraCombustible = this.barraCombustible - 0.0277;
                         this.setScale(0.3 * CONFIG.SPRITE_SIZE);
+                        //this.setDepth(2)
                     } else {
                         this.scene.physics.velocityFromRotation(
                             this.rotation,
@@ -260,6 +268,7 @@ export class Avion extends Componente implements Synchronizable {
                         );
                         this.barraCombustible = this.barraCombustible - 0.01388;
                         this.setScale(0.3 * CONFIG.SPRITE_SIZE);
+                        //this.setDepth(3)
                     }
                 } else {
                     if (this.tieneBomba == false) {
@@ -282,6 +291,7 @@ export class Avion extends Componente implements Synchronizable {
             if (CONFIG.AVION_ENFOCADO == this.idComponente && this.enfocado) {
                 if (this.cursorKeys.left.isDown) {
                     this.semueve = true;
+                    this.setDepth(2)
                     if (this.altitudAlta == true) {
                         this.setAngularVelocity(-CONFIG.FLY_SPEED);
                     } else {
@@ -290,6 +300,7 @@ export class Avion extends Componente implements Synchronizable {
                 }
                 if (this.cursorKeys.right.isDown) {
                     this.semueve = true;
+                    this.setDepth(2)
                     if (this.altitudAlta == true) {
                         this.setAngularVelocity(1 * CONFIG.FLY_SPEED);
                     } else {
@@ -300,13 +311,13 @@ export class Avion extends Componente implements Synchronizable {
                     if (this.tieneBomba == false) {
                         this.semueve = true;
                         this.altitudAlta = true;
-                        this.setDepth(2);
+                        this.setDepth(3);
                     }
                 }
                 if (this.cursorKeys.down.isDown) {
                     this.semueve = true;
                     this.altitudAlta = false;
-                    this.setDepth(1);
+                    this.setDepth(2);
                 }
                 if (this.cursorKeys.left.isUp && this.cursorKeys.right.isUp) {
                     this.setAngularVelocity(0);
