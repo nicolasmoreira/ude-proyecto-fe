@@ -25,6 +25,7 @@ export class Defensa extends Componente implements Synchronizable {
     public recibiBomba: boolean;
     public morir: boolean;
     public memiran: boolean;
+    clic: Phaser.Sound.BaseSound;
 
     constructor(
         scene: Phaser.Scene,
@@ -43,7 +44,7 @@ export class Defensa extends Componente implements Synchronizable {
         spriteLateral: string,
         idJugador: integer,
         notifyServer: boolean,
-        selectable: boolean
+        selectable: boolean,
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.tipoDefensa = tipoDefensa;
@@ -52,6 +53,7 @@ export class Defensa extends Componente implements Synchronizable {
         this.spriteLateral = spriteLateral;
         this.idJugador = idJugador;
         this.morir = false;
+        this.clic=this.scene.sound.add(CST.AUDIO.CLICK)
         this.memiran = false;
         this.notifyServer = notifyServer;
         this.recibiBomba = false;
@@ -229,7 +231,10 @@ export class Defensa extends Componente implements Synchronizable {
                     CONFIG.ARTILLERIA_ENFOCADA = this.idComponente;
                     CONFIG.QUIEROMOVER = false;
                     CONFIG.TOQUEAVION = false;
-                    //this.scene.sound.play(CST.AUDIO.CLICK);
+                    //if(!this.clic.isPlaying){
+                       // this.scene.sound.play(CST.AUDIO.CLICK);
+                   // }
+                    
                    
                     CONFIG.TOQUEARTILLERIA = true;
                     

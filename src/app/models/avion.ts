@@ -90,9 +90,9 @@ export class Avion extends Componente implements Synchronizable {
         }
     
         if (sprite.toLowerCase().indexOf("rojo") !== -1) {
-            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2).setDepth(1);
+            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL).setScale(0.2).setDepth(5);
         } else {
-            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2).setDepth(1);
+            this.fotoLateral = this.scene.add.sprite(this.x, 765, CST.IMAGENES.AVIONLATERAL2).setScale(0.2).setDepth(5);
             
             
         }

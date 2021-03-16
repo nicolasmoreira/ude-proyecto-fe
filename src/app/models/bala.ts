@@ -113,6 +113,7 @@ export class Bala extends Phaser.Physics.Arcade.Sprite implements Synchronizable
         }
 
         if (this.active == false) {
+            
             this.scene.sound.play(this.sonido);
         }
 
