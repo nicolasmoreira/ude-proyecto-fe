@@ -40,6 +40,7 @@ export class FinScene extends Phaser.Scene {
     }
 
     async create() {
+        this.sound.stopAll();
         this.add.image(0, 0, CST.IMAGENES.FONDO).setOrigin(0).setDepth(0);
         this.add.image(this.game.renderer.width / 2, 150, CST.IMAGENES.TITULO).setScale(1.2);
 
