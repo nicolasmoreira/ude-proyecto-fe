@@ -137,6 +137,7 @@ export class Defensa extends Componente implements Synchronizable {
     }
     public destruir() {
         if (this.tipoDefensa == TIPO_DEFENSA_TORRETA) {
+            console.log("me hago para siempre destruir torreta")
             this.vida = 0;
             this.vivo = false;
             this.setTexture(this.sprite, 0);
@@ -144,6 +145,7 @@ export class Defensa extends Componente implements Synchronizable {
             this.scene.add.sprite(this.x, 800, this.sprite, 0).setScale(0.3);
             this.setBomba(false);
         } else {
+            console.log("me hago para siempre destruir artilleria")
             this.vida = 0;
             this.vivo = false;
             this.setTexture(this.sprite, 8);
@@ -266,8 +268,9 @@ export class Defensa extends Componente implements Synchronizable {
                                 });
                             }
                             if (CONFIG.PERMISOPARAMOVERSE) {
+                                
                                 if (this.idJugador == 1) {
-                                    if (target.x < 640 && CONFIG.DEMORAMOVER < 0 && target.x > 300) {
+                                    if (target.x < 640 && CONFIG.DEMORAMOVER < 0 && target.x > 250 && target.y<740) {
                                         CONFIG.DEMORAMOVER = 1600;
                                         this.setVisible(false);
                                         this.body.reset(target.x, target.y);
@@ -275,9 +278,10 @@ export class Defensa extends Componente implements Synchronizable {
                                 } else {
                                     if (
                                         target.x > 640 &&
+                                        target.y<740&&
                                         !CONFIG.TOQUEAVION &&
                                         CONFIG.DEMORAMOVER < 0 &&
-                                        target.x < 980
+                                        target.x < 1030
                                     ) {
                                         CONFIG.DEMORAMOVER = 1600;
                                         this.setVisible(false);

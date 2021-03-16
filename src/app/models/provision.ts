@@ -13,7 +13,7 @@ export class Provision extends Componente implements Synchronizable {
     protected notifyServer: boolean;
     protected idJugador: number;
     protected vivo: boolean;
-    protected spriteLateral;
+    protected spriteLateral: Phaser.GameObjects.Sprite;
     protected tiempoShift: number;
     public recibiBomba: boolean;
     public memiran;
@@ -91,28 +91,40 @@ export class Provision extends Componente implements Synchronizable {
     }
 
     preUpdate(time, delta) {
+        if(this.vida==-1)
+        {
+            this.setVida(0)
+            this.destruir();
+            console.log(this.vida)
+            
+        }
         this.memiran = false;
         if (this.visible) {
             this.spriteLateral.setVisible(true);
         } else {
             this.spriteLateral.setVisible(false);
         }
+        
         if (!this.vivo) {
-            this.destruir();
+            this.spriteLateral.setVisible(false);;
         }
+        
         var objectos = this.scene.physics.overlapCirc(this.x, this.y, 30, true, false);
         objectos.forEach((ob) => {
             if (this.selectable) {
                 if (ob.gameObject.tipoComponente == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
-                    if (ob.gameObject.tieneBomba == true) {
+                    if (ob.gameObject.tieneBomba == true &&this.vida>0) {
                         {
                             if (ob.gameObject.toqueShift) {
                                 this.setBomba(true);
-                                this.setVida(0);
+                                if(this.vida!=0)
+                                {
+                                    this.setVida(-1);
+
+                                }
                                 ob.gameObject.setTieneBomba(false);
-                                this.setVida(0);
                                 this.setEstado(false);
-                                this.destruir();
+                               
                             }
                         }
                     }
@@ -128,12 +140,14 @@ export class Provision extends Componente implements Synchronizable {
 
     public destruir() {
         if (this.tipoProvision == TIPO_PROVISION_EXPLOSIVOS) {
+            console.log("me hago para siempre destruir explosivo")
             this.vida = 0;
             this.vivo = false;
             this.setTexture(this.sprite, 4);
             this.spriteLateral.setVisible(false);
             this.scene.add.sprite(this.x, 800, this.sprite, 4).setScale(0.9);
         } else {
+            console.log("me hago para siempre destruir combustible")
             this.setTexture(this.sprite, 1);
             this.spriteLateral.setVisible(false);
             this.scene.add.sprite(this.x, 800, this.sprite, 1).setScale(0.9);

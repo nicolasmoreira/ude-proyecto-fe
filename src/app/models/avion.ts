@@ -129,6 +129,7 @@ export class Avion extends Componente implements Synchronizable {
         this.toqueShift = x;
     }
     public destruirAvion() {
+        console.log("me hago para siempre destruiravion")
         this.setTexture(this.sprite, 2).setDepth(0);
         this.fotoLateral.setVisible(false);
         this.scene.add.sprite(this.x, 820, this.sprite, 2).setScale(0.2).setDepth(5);
@@ -227,12 +228,14 @@ export class Avion extends Componente implements Synchronizable {
     preUpdate(time, delta) {
         if(this.espera>0)
         {
+            
             this.espera=this.espera-1
         }
         else
         {
-            if(this.espera==0)
+            if(this.espera==0 && !this.morir)
             {
+                console.log("me hago para siempre ser vida")
                 this.setVida(0);
             }
         }
@@ -390,7 +393,7 @@ export class Avion extends Componente implements Synchronizable {
                                 //console.log("yo lo vi?",this.teVi)
                               //  console.log("el me vio?",ob.gameObject.teVi)
                                 if(ob.gameObject.teVi &&this.teVi)
-                                {
+                                {console.log("me hago para siempre overlap")
                                     if(this.espera==-1)
                                     {
                                         this.espera=5
