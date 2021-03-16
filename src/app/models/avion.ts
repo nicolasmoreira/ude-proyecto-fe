@@ -103,6 +103,7 @@ export class Avion extends Componente implements Synchronizable {
         this.setCollideWorldBounds(true, 1, 1);
         this.semueve = false;
         this.visible = selectable;
+        this.setDepth(5)
         WebSocketClient.addObjecthandler(GAME_EVENTS.MOVIMIENTO_AVION, this.updateLocalPosition);
     }
 
@@ -116,7 +117,7 @@ export class Avion extends Componente implements Synchronizable {
     public destruirAvion() {
         this.setTexture(this.sprite, 2).setDepth(0);
         this.fotoLateral.setVisible(false);
-        this.scene.add.sprite(this.x, 820, this.sprite, 2).setScale(0.2);
+        this.scene.add.sprite(this.x, 820, this.sprite, 2).setScale(0.2).setDepth(5);
         this.bomba.setVisible(false);
     }
 

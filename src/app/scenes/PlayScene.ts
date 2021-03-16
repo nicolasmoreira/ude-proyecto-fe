@@ -162,7 +162,7 @@ export class PlayScene extends Phaser.Scene {
         let musica = this.sound.add(CST.AUDIO.JUGAR, { loop: true });
         musica.play();
         this.add.image(0, 0, CST.IMAGENES.FONDOPLAY).setOrigin(0).setDepth(0).setScale(1.05);
-        this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL).setDepth(5);
+        this.vistalateral = this.add.image(640, 803, CST.IMAGENES.FONDOLATERAL).setDepth(0);
         this.physics.world.setBounds(0, 0, 1280, 768);
         this.physics.world.setBoundsCollision();
         this.initData.jugadores.forEach((j) => {
