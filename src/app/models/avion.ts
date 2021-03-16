@@ -371,6 +371,7 @@ export class Avion extends Componente implements Synchronizable {
                 }
             } else {
                 if (this.enfocado == false && this.semueve) {
+                   // console.log("entre acaa")
                     this.setAngularVelocity(45);
                     this.scene.physics.velocityFromRotation(this.rotation, 20, this.body.velocity);
                 }
