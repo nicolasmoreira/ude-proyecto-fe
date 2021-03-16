@@ -32,6 +32,8 @@ export class Avion extends Componente implements Synchronizable {
     protected bomba: GameObjects.Sprite;
     public memiran: boolean;
     public meChocaste: boolean;
+    public teVi:boolean
+    espera: number
 
     constructor(
         scene: Phaser.Scene,
@@ -50,7 +52,7 @@ export class Avion extends Componente implements Synchronizable {
         enfocado: boolean,
         idJugador: integer,
         notifyServer: boolean,
-        selectable: boolean
+        selectable: boolean,
     ) {
         super(scene, idComponente, tipoComponente, ubicacionX, ubicacionY, rotacion, vida, sprite, sonido, frame);
         this.altitudAlta = altitudAlta;
@@ -64,17 +66,23 @@ export class Avion extends Componente implements Synchronizable {
         this.selectable = selectable;
         this.scene.sys.updateList.add(this);
         this.scene.sys.displayList.add(this);
+        this.espera=-1
         this.setData("speed", 200);
         //this.setDepth(1);
         this.vivo = true;
         this.memiran = false;
         this.toqueShift = false;
         this.morir = false;
+        this.teVi=false
+
         this.imunidad = 0;
         this.meChocaste = false;
         this.cursorKeys = this.scene.input.keyboard.createCursorKeys();
         this.scene.add.existing(this);
+        
         this.scene.physics.world.enableBody(this, Phaser.Physics.Arcade.DYNAMIC_BODY);
+        
+        //this.body.setCircle(300)
         this.bala = new Bala(
             this.scene,
             2280,
@@ -111,6 +119,12 @@ export class Avion extends Componente implements Synchronizable {
         return this.idComponente;
     }
 
+    public setTeVi(x:boolean)
+    {
+
+        this.teVi=x
+    }
+ 
     public setShift(x: boolean) {
         this.toqueShift = x;
     }
@@ -209,7 +223,23 @@ export class Avion extends Componente implements Synchronizable {
         this.bala.disparoAvion(x, y, rotation, this.idJugador, this.altitudAlta);
     }
 
+
     preUpdate(time, delta) {
+        if(this.espera>0)
+        {
+            this.espera=this.espera-1
+        }
+        else
+        {
+            if(this.espera==0)
+            {
+                this.setVida(0);
+            }
+        }
+
+
+        
+
         if (this.meChocaste) {
             this.setVida(0);
         }
@@ -343,13 +373,45 @@ export class Avion extends Componente implements Synchronizable {
                 }
             }
             this.notifyPosition();
+
+            
             var objectos = this.scene.physics.overlapCirc(this.x, this.y, 10, true, false); //lo cambie de 15
             objectos.forEach((ob) => {
                 if (this.selectable) {
                     if (ob.gameObject.name == TIPO_AVION && ob.gameObject.idJugador != this.idJugador) {
                         if (ob.gameObject.altitudAlta == this.altitudAlta && ob.gameObject.vida > 0) {
+                            this.teVi=true
+                            if(this.teVi)
+                            {
+                               // console.log("yo vi al jugador "+ob.gameObject.idJugador)
+                            }
                             if (this.semueve && ob.gameObject.semueve) {
-                                this.setVida(0);
+                               // console.log("el avion "+this.idJugador+" fue destruido")
+                                //console.log("yo lo vi?",this.teVi)
+                              //  console.log("el me vio?",ob.gameObject.teVi)
+                                if(ob.gameObject.teVi &&this.teVi)
+                                {
+                                    if(this.espera==-1)
+                                    {
+                                        this.espera=5
+                                    }
+                                  
+                                   
+                                    if(this.espera>0)
+                                    {
+                                        
+                                       // console.log(this.espera)
+                                    }
+                                    else
+                                    {
+                                       // this.setVida(0);
+
+                                    }
+                                    //this.scene.tweens.add({targets:this,delay:999999,ease:this.setVida(0),onStart:console.log("HORA DE CHOCAR")});
+                                    
+                                  //  this.setVida(0);
+                                }
+                                
                             }
                         }
                     }
@@ -452,6 +514,7 @@ export class Avion extends Componente implements Synchronizable {
             this.setShift(data.toqueShift);
             this.setDepth(data.depth);
             this.setSeMueve(data.semueve);
+            this.setTeVi(data.teVi);
         }
     };
 
@@ -476,6 +539,7 @@ export class Avion extends Componente implements Synchronizable {
                 bomba: this.bomba,
                 depth: this.depth,
                 semueve: this.semueve,
+                teVi:this.teVi
             });
         }
     }
